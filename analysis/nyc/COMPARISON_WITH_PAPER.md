@@ -138,7 +138,7 @@ The two corrected-code rows come from separate runs (`run_fix_comparison.py`, 20
 - The paper's sampling error is estimated from *our* between-seed spread.
 - Our task set differs from the paper's (graph snapshot and almost certainly the instances), so NEO can only be expected to match in distribution.
 - We compare one panel (NYC) only.
-- NEO's runs depend on the software environment. An independent rerun of the same code and seeds on another machine (scipy 1.17.1 instead of 1.18.1; DEVIATIONS D4) gave bit-identical SP-novelty and Q-learning-novelty runs. NEO came out different, at AUC 54.4 instead of 52.2, most likely because ARPACK's eigenvectors differ between versions. The comparison with the paper holds for both reruns.
+- NEO's runs depend on the machine. Reruns of the same code and seeds on two other machines (PSI; a server with the authors' package versions) gave bit-identical SP-novelty and Q-learning-novelty runs, but different NEO runs. NEO's AUC was 54.4 and 50.5 there, against our 52.2. The cause is rounding: ARPACK's eigenvalues differ by about 1e-14 at the first option update, which changes the options, and the runs diverge from epoch ~26 ([C3_AUTHORS_ENV.md](C3_AUTHORS_ENV.md)). The comparison with the paper holds for all three.
 
 ## What would make it definitive
 1. Ask the authors for:

@@ -1,0 +1,26 @@
+## Per method, seeds 0-19: ref = results/nyc, other = results/authors_env
+
+| method | n | ref AUC | other AUC [95% CI] | PSI AUC (means only) | runs identical | other - ref, per seed | Wilcoxon p | corr(ref, other) |
+|---|---|---|---|---|---|---|---|---|
+| NEO | 20 | 52.2 | 50.5 [40.0, 61.2] | 54.4 | 0/20 | -1.7 (mean abs 13.2) | 0.575 | 0.70 |
+| NEO (first ev.) | 20 | 45.5 | 57.6 [49.5, 65.7] | 58.8 | 0/20 | +12.1 (mean abs 17.0) | 0.015 | 0.51 |
+| SP-novelty | 20 | 1.8 | 1.8 [0.0, 4.4] | 1.8 | 20/20 | +0.0 (mean abs 0.0) | - | 1.00 |
+| Q-learning-novelty | 20 | 0.0 | 0.0 [0.0, 0.0] | 0.0 | 20/20 | +0.0 (mean abs 0.0) | - | - |
+
+## Where the two machines part (NEO variants)
+
+| method | seeds | first option update with different eigenvalues | max eigenvalue difference there | first epoch with different node counts (median, range) |
+|---|---|---|---|---|
+| NEO | 20 | update 0: 20 | 8e-15 to 8e-14 | 26 (26-64) |
+| NEO (first ev.) | 20 | update 0: 20 | 6e-16 to 7e-14 | 27 (26-53) |
+
+## NEO - NEO (first ev.), paired by seed
+
+| runs | n | NEO | NEO (first ev.) | difference [95% CI] | NEO better | Wilcoxon p |
+|---|---|---|---|---|---|---|
+| ref | 20 | 52.2 | 45.5 | +6.7 [-3.4, +17.8] | 11/20 | 0.33 |
+| other | 20 | 50.5 | 57.6 | -7.2 [-14.0, -0.8] | 6/20 | 0.06 |
+| both machines, mean of the two runs per seed | 20 | 51.3 | 51.6 | -0.2 [-7.4, +7.2] | 9/20 | 0.84 |
+| PSI (summary.md, means only) | 20 | 54.4 | 58.8 | -4.4 | – | – |
+
+per-seed AUC written to analysis/nyc/authors_env_per_seed.csv
