@@ -22,5 +22,9 @@
 | other | 20 | 50.5 | 57.6 | -7.2 [-14.0, -0.8] | 6/20 | 0.06 |
 | both machines, mean of the two runs per seed | 20 | 51.3 | 51.6 | -0.2 [-7.4, +7.2] | 9/20 | 0.84 |
 | PSI (summary.md, means only) | 20 | 54.4 | 58.8 | -4.4 | – | – |
+| other, all seeds available (0-99) | 100 | 49.8 | 47.6 | +2.2 [-2.5, +6.9] | 49/100 | 0.46 |
+| all runs (0-99), mean of the available runs per seed | 100 | 50.0 | 46.3 | +3.6 [-1.0, +8.4] | 52/100 | 0.16 |
+
+other, seeds 0-99: both NEO variants at AUC 0 on seeds [98]; sd of the per-seed difference 24.1
 
 per-seed AUC written to analysis/nyc/authors_env_per_seed.csv

@@ -1,6 +1,6 @@
 # C3 on NYC: the authors' code rerun in an author-matched environment
 
-*8 Dec 2026. Seeds 0–19 are complete. Seeds 20–99 for NEO and NEO (first ev.) are running on the same server; this file will be updated when they finish.*
+*8–9 Dec 2026. The server ran all four methods on seeds 0–19, and NEO and NEO (first ev.) on seeds 20–99 as well, so C3 rests on 100 tasks.*
 
 ## Why we reran
 
@@ -23,12 +23,13 @@ SP-novelty and Q-learning-novelty matched between the two. We reran everything i
 - **Server env `neo-authors`** ([requirements_authors_env.txt](../../requirements_authors_env.txt)):
   - Matches the authors' reported versions: Python 3.11.9, numpy 1.26.4, networkx 3.3, pandas 2.2.3, osmnx 2.0.3, geopandas 1.0.1, shapely 2.1.1, pyproj 3.7.1, pyogrio 0.11.0.
   - scipy and BLAS are guesses, because the authors do not report them. scipy 1.15.3 was the latest release when they installed osmnx (May 2025).
-- **Code:** commit `c182c32`, `run_nyc.py`, frozen graph `data/nyc`, seeds 0–19, all four methods.
-- **Commands:**
-  - `./run_authors_env.sh "neo neo1 sp qlnov" 0 19` runs the experiments.
-  - `python compare_envs.py` compares them and writes [authors_env_output.txt](authors_env_output.txt) and the per-seed AUCs in [authors_env_per_seed.csv](authors_env_per_seed.csv).
+- **Code:** commit `c182c32`, `run_nyc.py`, frozen graph `data/nyc`.
+- **Runs:**
+  - all four methods, seeds 0–19: `./run_authors_env.sh "neo neo1 sp qlnov" 0 19`
+  - NEO and NEO (first ev.), seeds 20–99: `./run_authors_env.sh "neo neo1" 20 99`
+- **Comparison:** `python compare_envs.py` writes [authors_env_output.txt](authors_env_output.txt) and the per-seed AUCs in [authors_env_per_seed.csv](authors_env_per_seed.csv).
 
-## Results (seeds 0–19)
+## Results
 
 **1. The tasks are identical.** SP-novelty and Q-learning-novelty are bit-identical between the laptop and the server for all 20 seeds. That covers the full evaluation curve and the node counts. Graph, seeding, start/goal pairs and environment dynamics are therefore the same on both machines.
 
@@ -53,30 +54,35 @@ SP-novelty and Q-learning-novelty matched between the two. We reran everything i
 - NEO itself does not shift: −1.7 points, p = 0.58.
 - With three machines we cannot tell whether arm64/Accelerate pushes NEO (first ev.) down, or whether the laptop drew an unlucky set of runs.
 
-**4. C3: pooled over machines, NEO and NEO (first ev.) are level.**
+**4. C3: no reliable difference between NEO and NEO (first ev.), on 20 tasks or on 100.**
 
 | NEO − NEO (first ev.), paired by seed | n | difference [95% CI] | NEO better | Wilcoxon p |
 |---|---|---|---|---|
-| laptop | 20 | +6.7 [−3.4, +17.8] | 11/20 | 0.33 |
-| server | 20 | −7.2 [−14.0, −0.8] | 6/20 | 0.06 |
-| PSI (means only) | 20 | −4.4 | – | – |
-| laptop + server, mean of the two runs per seed | 20 | **−0.2 [−7.4, +7.2]** | 9/20 | 0.84 |
+| laptop, seeds 0–19 | 20 | +6.7 [−3.4, +17.8] | 11/20 | 0.33 |
+| server, seeds 0–19 | 20 | −7.2 [−14.0, −0.8] | 6/20 | 0.06 |
+| PSI, seeds 0–19 (means only) | 20 | −4.4 | – | – |
+| laptop + server, seeds 0–19, mean of the two runs per seed | 20 | −0.2 [−7.4, +7.2] | 9/20 | 0.84 |
+| **server, seeds 0–99** | 100 | **+2.2 [−2.5, +6.9]** | 49/100 | 0.46 |
+| all runs, seeds 0–99 (0–19: mean of laptop and server) | 100 | +3.6 [−1.0, +8.4] | 52/100 | 0.16 |
+
+- Over 100 tasks on one machine, NEO averages 49.8 and NEO (first ev.) 47.6. Four seeds are ties, and only seed 98 is a task neither variant ever solves.
+- Per seed, the paired difference has a standard deviation of 24 AUC points. A 20-seed estimate therefore has a standard error of about 5 points. Swings of ±7 between the four 20-seed estimates above are what noise alone produces.
 
 ## What this means
 
-- **C3 is not supported on NYC.**
+- **C3 is not confirmed on NYC.**
   - The paper does not plot NEO (first ev.) for NYC. It claims the benefit of several eigenvectors from its other domains.
-  - On NYC, averaged over machines, four eigenvectors per update do no better than one.
-  - The earlier "+6.7" and "−4.4" are two noisy draws of the same quantity, not a contradiction.
+  - On NYC, over 100 tasks, four eigenvectors per update beat one by +2.2 AUC points [−2.5, +6.9], which is not significant.
+  - If there is a benefit, it is small: the data rule out more than about 7 points.
+  - The earlier "+6.7" and "−4.4" are noisy 20-seed draws of the same quantity, not a contradiction.
 - **The machine acts as part of the random seed for NEO.** A 20-seed mean of a NEO variant can move by several points from one machine to another. Every NEO number in the report carries this extra noise. NEO's C2 result is not affected: 52.2, 54.4 and 50.5 are all far above the baselines and consistent with each other.
 - **Bit-exact reproduction of the authors' NEO runs is out of reach.** Even with their package versions, the results depend on BLAS and CPU, and the authors do not report those. A reproducible NEO result has to be stated as a distribution over seeds and machines.
 
 ## Open
 
-- Seeds 20–99, NEO and NEO (first ev.), server: running (`./run_authors_env.sh "neo neo1" 20 99`). This gives a paired C3 estimate on 100 tasks from one machine.
-- Céline's per-seed PSI files would add a third run per task. Only the means are in the repo (`plots_fix_comparison/summary.md`).
+- Céline's per-seed PSI files would add a third run for seeds 0–19. Only the means are in the repo (`plots_fix_comparison/summary.md`).
 - Limits:
   - scipy 1.15.3 and OpenBLAS are guesses.
   - The laptop's thread count was not set.
-  - Each machine ran every seed once.
-  - Only NYC was tested.
+  - Each machine ran every seed once, and seeds 20–99 ran on the server only.
+  - Only NYC was tested, and only with the authors' code. The corrected-code gap (+16.9 on 20 seeds, PSI) has not been rerun on more tasks.

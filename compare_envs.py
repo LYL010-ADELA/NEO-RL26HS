@@ -130,8 +130,19 @@ def main():
     allo = {m: load(a.other, m, range(0, 1000)) for m in ('neo', 'neo1')}
     so = sorted(set(allo['neo']) & set(allo['neo1']))
     if len(so) > len(ss):
-        row(f'other, all seeds available ({so[0]}-{so[-1]})',
-            np.array([auc(allo['neo'][s]) for s in so]), np.array([auc(allo['neo1'][s]) for s in so]))
+        on_all = np.array([auc(allo['neo'][s]) for s in so])
+        on1_all = np.array([auc(allo['neo1'][s]) for s in so])
+        row(f'other, all seeds available ({so[0]}-{so[-1]})', on_all, on1_all)
+        # every run we have: where a seed also ran on the first machine, average its two runs
+        pn, pn1 = on_all.copy(), on1_all.copy()
+        for i, s in enumerate(so):
+            if s in R['neo'] and s in R['neo1']:
+                pn[i] = (pn[i] + auc(R['neo'][s])) / 2
+                pn1[i] = (pn1[i] + auc(R['neo1'][s])) / 2
+        row(f'all runs ({so[0]}-{so[-1]}), mean of the available runs per seed', pn, pn1)
+        both0 = [s for s, x, y in zip(so, on_all, on1_all) if x == 0 and y == 0]
+        print(f'\nother, seeds {so[0]}-{so[-1]}: both NEO variants at AUC 0 on seeds {both0}; '
+              f'sd of the per-seed difference {np.std(on_all - on1_all, ddof=1):.1f}')
 
     os.makedirs(os.path.dirname(a.csv), exist_ok=True)
     with open(a.csv, 'w', newline='') as f:
@@ -142,6 +153,9 @@ def main():
                 w.writerow([m, s, f'{auc(R[m][s]):.2f}', f'{auc(O[m][s]):.2f}',
                             int(np.array_equal(R[m][s]['eval_returns'], O[m][s]['eval_returns'])
                                 and np.array_equal(R[m][s]['node_counts'], O[m][s]['node_counts']))])
+        for m in ('neo', 'neo1'):   # seeds only the second machine ran
+            for s in sorted(set(allo[m]) - set(common[m])):
+                w.writerow([m, s, '', f'{auc(allo[m][s]):.2f}', ''])
     print(f'\nper-seed AUC written to {a.csv}')
 
 
