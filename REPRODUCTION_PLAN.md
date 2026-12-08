@@ -95,13 +95,13 @@ Suggested split: one person leads, and a second person independently checks the 
 | Item | Value (paper / code) | Note |
 |---|---|---|
 | Agent | Q-learning, α = 0.4, γ = 0.99, ε = 0.1, reverse-episode replay | |
-| Options | initP = 0.1; 4 new per update; cap 64; SMDP Q-updates | NEO-first-ev: 1 per update |
+| Options | random option with prob. 0.1 at every decision (code; paper: ε · initP); 4 new per update; cap 64; SMDP Q-updates | NEO-first-ev: 1 per update |
 | Option discovery period H | 5 × #nodes = 50,000 steps | about 4 updates per run (§3.13) |
 | NEO scaling | δ = 0.5, k = 64 | |
 | Novelty bonus | 0.01/√n(s,a) | main text vs. appendix (§3.10) |
 | Episode horizon | #nodes = 10,000 | |
 | Budget | 250,000 steps | |
-| Evaluation | every 2,000 steps, one greedy episode (ε = 0, no option exploration) | |
+| Evaluation | every 2,000 steps, one episode, option exploration off, primitive ε = 0.1 still on | code; paper says ε = 0 (DEVIATIONS B4) |
 | Seeds | **20** (seed = run index), same start/goal across methods | code default is 1 (§3.7) |
 | Start/goal | as in the NYC code (random start, farthest reachable goal) | differs from paper text (§3.9); document it |
 | Graph | frozen snapshot (WP0) | §3.8 |

@@ -1,0 +1,27 @@
+{
+ "source": "NEO_paper.pdf, page 8, Fig. 3 panel k",
+ "crop_box": [
+  1200,
+  1360,
+  1720,
+  1880
+ ],
+ "x_px_per_epoch": 3.4111111111111097,
+ "y_px_per_unit": 3.275000000000002,
+ "gridline_fit_residual_px": 0.44444444444457076,
+ "legend_box_px": [
+  36,
+  387,
+  293,
+  479
+ ],
+ "legend_epochs": [
+  0,
+  71.85667752443001
+ ],
+ "legend_top_value": 14.111232279171205,
+ "band_half_width_measured": {
+  "all_three_epochs_3_20": 18.767720828789514,
+  "sp_epochs_80_120": 18.484187568157026
+ }
+}

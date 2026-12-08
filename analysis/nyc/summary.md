@@ -1,6 +1,6 @@
 # NYC reproduction: summary
 
-Evaluation every 2,000 steps, greedy (epsilon = 0), 250k steps, frozen graph `data/nyc`. AUC = mean evaluation return over the run, with a 95% bootstrap CI over seeds.
+Evaluation every 2,000 steps, epsilon = 0.1 (as in the original code), 250k steps, frozen graph `data/nyc`. AUC = mean evaluation return over the run, with a 95% bootstrap CI over seeds.
 
 | method | n | AUC (mean eval return) | sigma of AUC | final return (last 20k steps) | seeds ever solving eval | first solved eval (k steps, median) | final coverage (nodes) | wall clock (min, mean) |
 |---|---|---|---|---|---|---|---|---|

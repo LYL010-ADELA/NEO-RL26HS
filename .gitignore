@@ -6,3 +6,4 @@
 logs/
 .venv/
 results/
+!analysis/nyc/paper_fig3k_meta.json

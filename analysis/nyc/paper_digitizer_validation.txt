@@ -1,0 +1,7 @@
+case | series | visible epochs | share within 1 unit | max error (visible) | occluded epochs | max error (occluded)
+A_ours_seeds0-9 | neo | 98 | 1.0 | 1.0 | 27 | 20.0
+A_ours_seeds0-9 | qlnov | 4 | 1.0 | 1.0 | 121 | 10.0
+A_ours_seeds0-9 | sp | 95 | 0.989 | 2.0 | 30 | 20.0
+B_crossing_curves | neo | 73 | 1.0 | 1.0 | 52 | 25.0
+B_crossing_curves | qlnov | 92 | 0.957 | 9.0 | 33 | 25.0
+B_crossing_curves | sp | 118 | 1.0 | 1.0 | 7 | 20.0
