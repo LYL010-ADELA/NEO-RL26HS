@@ -10,3 +10,19 @@ NYC_Street_Evals.ipynb for the NYC domain.
 After running the code, plots are created in the file:
 Plots.ipynb
 
+
+----------------------------------------------------------------------
+Reproduction notes (RL26HS student project)
+
+Corrections to the authors' code:
+We found several bugs in the authors' code (see DEVIATIONS.md, B1-B12). The original files are left
+unchanged, so that our reproduction runs what the authors ran. A corrected version is in neo_fixes.py:
+  B1  an option that is running when an episode ends no longer continues in the next episode
+  B2  SP-novelty: nodes that cannot reach the target get the worst distance (was 0 = the target's value)
+  B3  the goal or dead end an episode ends in is counted as visited
+  B4  evaluation is greedy (epsilon = 0), as stated in the paper (was 0.1)
+  B5  option value update: discount gamma^tau (was gamma^(tau+1)), no bootstrap from the goal
+  B6  reaching the goal does not start a new option
+Each fix, with the original and corrected code, the evidence and its effect, is explained in
+README_corrections.md. The comparison of both versions on NYC (20 seeds) is run with
+run_fix_comparison.sh and plotted with plot_fix_comparison.py (figures in plots_fix_comparison/).

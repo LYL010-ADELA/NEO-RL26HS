@@ -51,7 +51,7 @@ def find_furthest_states(G: nx.Graph):
 def get_street_graph(
     center_point=(40.7128, -74.0060),  # New York City Hall
     desired_nodes=10000,
-    initial_radius=7000,               # meters; adjust to hit ~6000 nodes
+    initial_radius=7000,               # meters; chosen per city so the largest component has >= desired_nodes
     network_type='drive',
     simplify=True
 ):
@@ -119,7 +119,7 @@ def get_start_and_goal_state(run, gw, G):
     # 2) pick a random source from that filtered list
     source = random.choice(nodes_with_succ)
     print(f"Source node: {source}")
-    # 3) compute shortest‐path lengths (in meters)
+    # 3) compute shortest-path lengths; weight='None' is not an edge attribute, so every edge counts 1 (hops, not meters)
     lengths = nx.single_source_dijkstra_path_length(G, source, weight='None')
     if len(lengths) == 1:
         # only itself is reachable!
@@ -127,7 +127,7 @@ def get_start_and_goal_state(run, gw, G):
     # 4) find the furthest‐away reachable node
     target, max_dist = max(lengths.items(), key=lambda item: item[1])
     print(f"Furthest node: {target}")
-    print(f"Distance      : {max_dist:.1f} meters")
+    print(f"Distance      : {max_dist:.0f} hops")
 
     return source, target
 
@@ -273,7 +273,18 @@ def get_save_name(option_name, city, RW_LAP=True, nsa_greedy=False, det_option_p
     seeds = '' if instances == 1 else '_seeds' + str(instances)
     return os.path.join(os.environ.get('NEO_RESULTS_DIR', '.'), 'NEO_n_' + option_name + '_street_' + city.replace(' ', '_') + '_' + str(RW_LAP) + '_' + str(nsa_greedy) + '_' + str(det_option_policy) + '__' + str(num_options) + '_' + str(option_eps) + seeds + '.pkl')
 
-def main(instances=1):
+# method -> (option name in the code, options per update, plot label); same keys as run_nyc.py
+METHODS = {
+    'neo':   ('hotspot_options', 4, 'NEO'),
+    'neo1':  ('hotspot_options', 1, 'NEO (first ev.)'),  # NEO with only the first eigenvector per update
+    'sp':    ('oracle', 4, 'SP-novelty'),
+    'qlnov': ('Qlearning-novelty', 4, 'Q-learning-novelty'),  # no options; num_options only enters the file name
+}
+# the paper's colours: chart_utils.color_ls in the method order of plots.ipynb
+# (NEO, Cover, Eigen, NEO(first-ev), SP-novelty, Qlearning-novelty)
+METHOD_COLORS = {'neo': '#76a77d', 'neo1': '#5e5e5e', 'sp': '#a9c1d5', 'qlnov': '#e6a984'}
+
+def main(instances=1, methods=tuple(METHODS)):
     env_names = ['street']
     #option_name = 'Qlearning'
     #option_name = 'hotspot_options' (we refer to our NEO options as hotspot_options in code)
@@ -281,9 +292,7 @@ def main(instances=1):
     #option_name = 'cover_options'
     #option_name = 'eigen_options'
     #option_name = 'Qlearning-novelty'
-    option_sets = [4]
     reward_eval_set = [True]
-    option_names = ['hotspot_options','oracle','Qlearning-novelty']
     nsa_greedy = False
     stochastic = False
     det_option_policy = True
@@ -294,29 +303,42 @@ def main(instances=1):
         # build the street graph once per city so every method runs on the same graph
         city_G = get_street_graph(center_point=CITIES[city]['center'], initial_radius=CITIES[city]['initial_radius'])
         for reward_eval in reward_eval_set:
-            for option_name in option_names:
+            for method in methods:
+                option_name, num_options, _ = METHODS[method]
                 for option_eps in option_eps_set:
-                    for num_options in option_sets:
-                        for env_name in env_names:
-                            print(f"Running training on environment: {env_name}")
-                            print('option_eps: ', option_eps)
-                            # Train & get results for each environment
-                            instance_list, eval_instance_list, node_instance_list, edge_instance_list, last_agent, visitation_mat, info_instance_list = run_training_on_env(city_G, env_name, option_name=option_name, num_options=num_options, directed=False, option_eps=option_eps, nsa_greedy=nsa_greedy, det_option_policy=det_option_policy, reward_eval=reward_eval, RW_LAP=RW_LAP, instances=instances)
-                            results['env_results'][(city, option_name)] = {'city': city, 'node_instance_list:': node_instance_list, 'edge_instance_list': edge_instance_list, 'stochastic': stochastic, 'option_name': option_name,'num_options': num_options, 'training_returns': instance_list,'eval_returns': eval_instance_list,'final_agent': last_agent,'visitation_mat': visitation_mat,'info_instance_list': info_instance_list}
-                            for k in range(len(eval_instance_list)):
-                                print('eval_instance_list: ', np.shape(instance_list[k]))
-                            save_name = get_save_name(option_name, city, RW_LAP, nsa_greedy, det_option_policy, num_options, option_eps, instances)
-                            with open(save_name, "wb") as f:
-                                pickle.dump({'env_results': {(city, option_name): results['env_results'][(city, option_name)]}}, f)
+                    for env_name in env_names:
+                        print(f"Running training on environment: {env_name}")
+                        print('option_eps: ', option_eps)
+                        # Train & get results for each environment
+                        # one seed at a time with NumPy seeded first, exactly as run_nyc.py does per process
+                        # (the original code seeds only `random`; see DEVIATIONS.md D5), so runs are repeatable
+                        instance_list, eval_instance_list, node_instance_list, edge_instance_list, info_instance_list = [], [], [], [], []
+                        for seed in range(instances):
+                            np.random.seed(seed)
+                            random.seed(seed)
+                            train, evals, nodes, edges, last_agent, visitation_mat, info = run_training_on_env(city_G, env_name, option_name=option_name, num_options=num_options, directed=False, option_eps=option_eps, nsa_greedy=nsa_greedy, det_option_policy=det_option_policy, reward_eval=reward_eval, RW_LAP=RW_LAP, seeds=[seed])
+                            instance_list += train
+                            eval_instance_list += evals
+                            node_instance_list += nodes
+                            edge_instance_list += edges
+                            info_instance_list += info
+                        results['env_results'][(city, option_name)] = {'city': city, 'node_instance_list:': node_instance_list, 'edge_instance_list': edge_instance_list, 'stochastic': stochastic, 'option_name': option_name,'num_options': num_options, 'training_returns': instance_list,'eval_returns': eval_instance_list,'final_agent': last_agent,'visitation_mat': visitation_mat,'info_instance_list': info_instance_list}
+                        for k in range(len(eval_instance_list)):
+                            print('eval_instance_list: ', np.shape(instance_list[k]))
+                        save_name = get_save_name(option_name, city, RW_LAP, nsa_greedy, det_option_policy, num_options, option_eps, instances)
+                        with open(save_name, "wb") as f:
+                            pickle.dump({'env_results': {(city, option_name): results['env_results'][(city, option_name)]}}, f)
         
 if __name__ == "__main__":
-    # python Many_Streets_Eval.py                              -> all cities, 1 seed
-    # python Many_Streets_Eval.py "Cape Town" Zurich --instances 5  -> only these cities, 5 seeds each
+    # python Many_Streets_Eval.py                              -> all cities, all methods, 1 seed
+    # python Many_Streets_Eval.py "Cape Town" Zurich --instances 20 -> only these cities, seeds 0-19 each
+    # python Many_Streets_Eval.py --methods neo1                -> only NEO (first ev.)
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('cities', nargs='*', default=list(CITIES))
     parser.add_argument('--instances', type=int, default=1, help='number of seeds (each with its own start/goal)')
+    parser.add_argument('--methods', nargs='+', choices=list(METHODS), default=list(METHODS))
     args = parser.parse_args()
     cities = args.cities
-    main(instances=args.instances)
+    main(instances=args.instances, methods=args.methods)
 

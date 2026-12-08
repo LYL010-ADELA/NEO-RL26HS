@@ -2,15 +2,17 @@
 # Extra figures for the Many_Streets_Eval results.
 # Usage: python viz_many_streets.py                 (all cities that have results)
 #        python viz_many_streets.py Paris London
-#        python viz_many_streets.py --instances 5   (which multi-seed results to use for seeds/, default 5)
+#        python viz_many_streets.py --instances 5   (which multi-seed results to use for seeds/, default 20)
 # Writes into plots_many_streets/:
 #   maps/city_maps.pdf                          street graph of every city, with start, goal and requested city center
 #   discovery/neo_discovery_all_cities.pdf      NEO: % of states discovered vs training steps, one line per city
 #   discovery/discovery_per_city.pdf            all methods, one panel per city
+#   reward/reward_per_city.pdf                  evaluation return vs epoch (as in the paper; epsilon = 0.1, DEVIATIONS.md B4), one panel per city
 #   coverage/final_coverage.pdf                 % of states discovered at the end of training
 #   visitation/visitation_<city>.pdf            where each method spent its steps, drawn on the map
 #   options/neo_eigenvalues.pdf                 eigenvalues of NEO's modified Laplacian at every option update
 #   seeds/discovery_per_city_seeds<N>.pdf       mean and 95% CI over N seeds (needs the multi-seed runs)
+#   seeds/reward_per_city_seeds<N>.pdf          evaluation return vs epoch, mean and 95% CI over N seeds
 #   seeds/final_coverage_seeds<N>.pdf           final coverage over N seeds, one dot per seed
 import os
 import sys
@@ -30,15 +32,12 @@ from matplotlib.lines import Line2D
 import numpy as np
 from scipy import stats
 from Many_Streets_Eval import CITIES, get_save_name, get_start_and_goal_state
+from Many_Streets_Eval import METHODS as RUN_METHODS, METHOD_COLORS  # method -> (option name, options per update, label)
 
 EVAL_INTERVAL = 2000  # node counts are recorded every eval_interval training steps (run_training_on_env default)
 OUT_ROOT = 'plots_many_streets'
 
-METHODS = {  # option name in code -> (label, color)
-    'hotspot_options': ('NEO', '#2a78d6'),
-    'oracle': ('SP-novelty', '#eb6834'),
-    'Qlearning-novelty': ('Qlearning-novelty', '#1baf7a'),
-}
+METHODS = {m: (RUN_METHODS[m][2], METHOD_COLORS[m]) for m in RUN_METHODS}  # method -> (label, color), paper colours
 # fixed color per city (follows the city, not its rank)
 CITY_COLORS = dict(zip(CITIES, ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6']))
 SEQ_BLUE = LinearSegmentedColormap.from_list('seq_blue', ['#cde2fb', '#9ec5f4', '#6da7ec', '#3987e5', '#256abf', '#184f95', '#0d366b'])
@@ -59,12 +58,12 @@ plt.rcParams.update({
 def load_results(cities, instances=1):
     results = {}
     for city in cities:
-        for option_name in METHODS:
-            save_name = get_save_name(option_name, city, instances=instances)
+        for method, (option_name, num_options, _) in RUN_METHODS.items():
+            save_name = get_save_name(option_name, city, num_options=num_options, instances=instances)
             if not os.path.exists(save_name):
                 continue
             with open(save_name, 'rb') as f:
-                results.setdefault(city, {})[option_name] = pickle.load(f)['env_results'][(city, option_name)]
+                results.setdefault(city, {})[method] = pickle.load(f)['env_results'][(city, option_name)]
     return results
 
 
@@ -88,6 +87,12 @@ def discovered_fraction(res, G):
     counts = np.array(res['node_instance_list:'], dtype=float)
     steps = np.arange(counts.shape[1]) * EVAL_INTERVAL
     return steps, 100 * counts / len(G)
+
+
+def eval_reward(res):
+    # -> epochs (n_points,), evaluation return (n_seeds, n_points): 100 = goal reached in that evaluation, else 0
+    r = np.array(res['eval_returns'], dtype=float)
+    return np.arange(r.shape[1]), r
 
 
 def mean_ci(x, level=0.95):
@@ -181,9 +186,9 @@ def plot_neo_all_cities(results):
     fig, ax = plt.subplots(figsize=(7.5, 4.5))
     ends = []
     for city, city_res in results.items():
-        if 'hotspot_options' not in city_res:
+        if 'neo' not in city_res:
             continue
-        steps, frac = discovered_fraction(city_res['hotspot_options'], city_graph(city_res))
+        steps, frac = discovered_fraction(city_res['neo'], city_graph(city_res))
         ax.plot(steps / 1000, frac[0], color=CITY_COLORS[city], label=city)
         ends.append((steps[-1] / 1000, frac[0][-1], city))
     label_line_ends(ax, ends, min_gap=3.5)
@@ -196,55 +201,62 @@ def plot_neo_all_cities(results):
     save(fig, 'discovery', 'neo_discovery_all_cities.pdf')
 
 
-def plot_discovery_per_city(results, subdir='discovery', suffix=''):
+def plot_curves_per_city(results, metric='states', subdir='discovery', suffix=''):
     # one panel per city; with several seeds: mean line and 95% CI band
+    # metric 'states': % of states discovered vs training steps; 'reward': evaluation return vs epoch, as in the paper
     cities = list(results)
     fig, axes = grid_axes(len(cities), 3.4, 2.8, sharex=True, sharey=True)
     n_seeds = 1
     for ax, city in zip(axes.flat, cities):
         G = city_graph(results[city])
-        for option_name, (label, color) in METHODS.items():
-            if option_name not in results[city]:
+        for method, (label, color) in METHODS.items():
+            if method not in results[city]:
                 continue
-            steps, frac = discovered_fraction(results[city][option_name], G)
-            n_seeds = frac.shape[0]
-            m, ci = mean_ci(frac)
-            ax.plot(steps / 1000, m, color=color)
+            if metric == 'states':
+                steps, y = discovered_fraction(results[city][method], G)
+                x = steps / 1000
+            else:
+                x, y = eval_reward(results[city][method])
+            n_seeds = y.shape[0]
+            m, ci = mean_ci(y)
+            ax.plot(x, m, color=color)
             if n_seeds > 1:
-                ax.fill_between(steps / 1000, np.clip(m - ci, 0, 100), np.clip(m + ci, 0, 100), color=color, alpha=0.18, linewidth=0)
+                ax.fill_between(x, np.clip(m - ci, 0, 100), np.clip(m + ci, 0, 100), color=color, alpha=0.18, linewidth=0)
         ax.set_title(city, loc='left')
-        ax.set_ylim(0, 100)
+        ax.set_ylim(0, 100) if metric == 'states' else ax.set_ylim(-3, 103)
     n = len(cities)
     for i, ax in enumerate(axes.flat[:n]):
         if i % axes.shape[1] == 0:
-            ax.set_ylabel('States discovered (%)')
+            ax.set_ylabel('States discovered (%)' if metric == 'states' else 'Reward')
         if i + axes.shape[1] >= n:  # lowest visible panel of its column
-            ax.set_xlabel('Training steps (thousands)')
+            ax.set_xlabel('Training steps (thousands)' if metric == 'states' else 'Epoch')
             ax.xaxis.set_tick_params(labelbottom=True)
     fig.tight_layout()
     method_legend(fig)
+    note = '' if metric == 'states' else 'reward: evaluation (epsilon = 0.1, as in the original code) every 2000 training steps (= 1 epoch), 100 if the goal is reached, else 0'
     if n_seeds > 1:
-        fig.text(0.5, -0.01, f'line: mean over {n_seeds} seeds (each seed has its own start and goal) · band: 95% confidence interval',
-                 ha='center', va='top', fontsize=9, color=TEXT_2)
-    save(fig, subdir, f'discovery_per_city{suffix}.pdf')
+        note = ' · '.join(filter(None, [f'line: mean over {n_seeds} seeds (each seed has its own start and goal), band: 95% confidence interval', note]))
+    if note:
+        fig.text(0.5, -0.01, note, ha='center', va='top', fontsize=9, color=TEXT_2)
+    save(fig, subdir, f"{'discovery' if metric == 'states' else 'reward'}_per_city{suffix}.pdf")
 
 
 # ---------------------------------------------------------------- 3) final coverage
 def plot_final_coverage(results, subdir='coverage', suffix=''):
     cities = list(results)
-    fig, ax = plt.subplots(figsize=(7.5, 0.75 * len(cities) + 1.2))
-    bar_h = 0.26
+    fig, ax = plt.subplots(figsize=(7.5, 0.9 * len(cities) + 1.2))
+    bar_h = 0.8 / len(METHODS) - 0.03
     n_seeds = 1
-    for i, (option_name, (label, color)) in enumerate(METHODS.items()):
+    for i, (method, (label, color)) in enumerate(METHODS.items()):
         for j, city in enumerate(cities):
-            if option_name not in results[city]:
+            if method not in results[city]:
                 continue
-            _, frac = discovered_fraction(results[city][option_name], city_graph(results[city]))
+            _, frac = discovered_fraction(results[city][method], city_graph(results[city]))
             final = frac[:, -1]
             n_seeds = len(final)
             m, ci = mean_ci(final[:, None])
-            y = j + (i - 1) * (bar_h + 0.03)
-            ax.barh(y, m[0], height=bar_h, color=color, label=label if j == 0 else None)
+            y = j + (i - (len(METHODS) - 1) / 2) * (bar_h + 0.03)
+            ax.barh(y, m[0], height=bar_h, color=color, label=label if label not in ax.get_legend_handles_labels()[1] else None)
             if n_seeds > 1:
                 # a percentage can't leave [0, 100], so clip the CI there
                 lo, hi = max(0, m[0] - ci[0]), min(100, m[0] + ci[0])
@@ -266,7 +278,7 @@ def plot_final_coverage(results, subdir='coverage', suffix=''):
     if n_seeds > 1:
         title += f'  (mean of {n_seeds} seeds, 95% CI, dots = single seeds)'
     ax.set_title(title, loc='left')
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.1 - 0.4 / len(cities)), ncol=len(METHODS), fontsize=9)
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.1 - 0.4 / len(cities)), ncol=len(METHODS), fontsize=9, columnspacing=1.2)
     save(fig, subdir, f'final_coverage{suffix}.pdf')
 
 
@@ -277,12 +289,12 @@ def plot_visitation(results, city):
     pos = nx_pos(G)
     vmax = max(r['visitation_mat'].max() for r in city_res.values())
     norm = LogNorm(vmin=1, vmax=max(vmax, 10))
-    fig, axes = plt.subplots(1, len(METHODS), figsize=(4.2 * len(METHODS), 4.8))
+    fig, axes = plt.subplots(1, len(METHODS), figsize=(3.8 * len(METHODS), 4.6))
     sc = None
-    for ax, (option_name, (label, _)) in zip(axes, METHODS.items()):
+    for ax, (method, (label, _)) in zip(axes, METHODS.items()):
         draw_streets(ax, G)
-        if option_name in city_res:
-            vm = city_res[option_name]['visitation_mat']
+        if method in city_res:
+            vm = city_res[method]['visitation_mat']
             idx = np.flatnonzero(vm > 0)
             idx = idx[np.argsort(vm[idx])]  # most visited drawn on top
             xy = np.array([pos[n] for n in idx])
@@ -302,10 +314,10 @@ def plot_visitation(results, city):
 # ---------------------------------------------------------------- 5) NEO option updates
 def plot_neo_eigenvalues(results):
     # info_instance_list[seed] = [[eigenvalues, visit-count quantiles, step], ...] at every NEO option update
-    cities = [c for c in results if 'hotspot_options' in results[c]]
+    cities = [c for c in results if 'neo' in results[c]]
     fig, axes = grid_axes(len(cities), 3.4, 2.8, sharex=True)
     for ax, city in zip(axes.flat, cities):
-        info = results[city]['hotspot_options']['info_instance_list'][0]
+        info = results[city]['neo']['info_instance_list'][0]
         steps = np.array([u[2] for u in info]) / 1000
         eig = np.array([np.asarray(u[0])[:len(EIG_COLORS)] for u in info])
         for k in range(eig.shape[1]):
@@ -332,7 +344,7 @@ def plot_neo_eigenvalues(results):
 if __name__ == '__main__' or INTERACTIVE:
     parser = argparse.ArgumentParser()
     parser.add_argument('cities', nargs='*', default=list(CITIES))
-    parser.add_argument('--instances', type=int, default=5, help='number of seeds of the multi-seed runs used in seeds/')
+    parser.add_argument('--instances', type=int, default=20, help='number of seeds of the multi-seed runs used in seeds/')
     args = parser.parse_args([] if INTERACTIVE else None)
 
     results = load_results(args.cities)
@@ -342,7 +354,8 @@ if __name__ == '__main__' or INTERACTIVE:
     if results:
         plot_city_maps(results)
         plot_neo_all_cities(results)
-        plot_discovery_per_city(results)
+        plot_curves_per_city(results)
+        plot_curves_per_city(results, metric='reward', subdir='reward')
         plot_final_coverage(results)
         plot_neo_eigenvalues(results)
         for city in results:
@@ -351,7 +364,8 @@ if __name__ == '__main__' or INTERACTIVE:
     seed_results = load_results(args.cities, instances=args.instances)
     if seed_results:
         suffix = f'_seeds{args.instances}'
-        plot_discovery_per_city(seed_results, subdir='seeds', suffix=suffix)
+        plot_curves_per_city(seed_results, subdir='seeds', suffix=suffix)
+        plot_curves_per_city(seed_results, metric='reward', subdir='seeds', suffix=suffix)
         plot_final_coverage(seed_results, subdir='seeds', suffix=suffix)
     else:
         print(f'no {args.instances}-seed results yet, skipping seeds/')

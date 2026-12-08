@@ -12,9 +12,9 @@ import matplotlib
 matplotlib.use('Agg')
 from matplotlib import pyplot as plt
 
-# fixed method order = fixed colour slot (categorical palette slots 1-4)
-METHODS = [('neo', 'NEO', '#2a78d6'), ('neo1', 'NEO (first ev.)', '#eb6834'),
-           ('sp', 'SP-novelty', '#1baf7a'), ('qlnov', 'Q-learning-novelty', '#eda100')]
+# fixed colour per method = the paper's colours (chart_utils.color_ls in the method order of plots.ipynb)
+METHODS = [('neo', 'NEO', '#76a77d'), ('neo1', 'NEO (first ev.)', '#5e5e5e'),
+           ('sp', 'SP-novelty', '#a9c1d5'), ('qlnov', 'Q-learning-novelty', '#e6a984')]
 INK, MUTED, GRID = '#1a1a19', '#6b6a63', '#e4e3dc'
 DELTA = 0.5  # NEO scaling delta; Algorithm text: eigenvectors with lambda < delta give gradients
 RNG = np.random.default_rng(0)
@@ -156,13 +156,13 @@ if __name__ == '__main__':
     runs = load(a.results, a.graph)
 
     curve_plot(runs, 'eval_returns', 'evaluation return (goal = 100)',
-               'NYC (directed): greedy evaluation return', os.path.join(a.out, 'returns.png'), ylim=(-2, 102))
+               'NYC (directed): evaluation return (epsilon = 0.1)', os.path.join(a.out, 'returns.png'), ylim=(-2, 102))
     curve_plot(runs, 'node_counts', 'unique nodes visited (of 10,000)',
                'NYC (directed): exploration coverage', os.path.join(a.out, 'coverage.png'), ylim=(0, 10000))
 
     rows, tests = summarise(runs)
     lines = ['# NYC reproduction: summary', '',
-             'Evaluation every 2,000 steps, greedy (epsilon = 0), 250k steps, frozen graph `data/nyc`. '
+             'Evaluation every 2,000 steps, epsilon = 0.1 (as in the original code), 250k steps, frozen graph `data/nyc`. '
              'AUC = mean evaluation return over the run, with a 95% bootstrap CI over seeds.', '']
     cols = list(rows[0])
     lines += ['| ' + ' | '.join(cols) + ' |', '|' + '---|' * len(cols)]

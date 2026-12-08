@@ -12,13 +12,18 @@
 #   mkdir -p logs && sbatch run_many_streets.sh
 # Single city only, e.g. Cape Town:  sbatch --array=3 run_many_streets.sh
 #
-# Resources measured on 1 seed (3 methods): <= 18 min, <= 3.9 GB, ~1 core busy.
-# Several seeds per city: runtime grows linearly, so also raise the time limit, e.g. 5 seeds:
-#   sbatch --partition=standard --time=02:30:00 --export=ALL,INSTANCES=5 run_many_streets.sh
+# Only some methods (neo, neo1, sp, qlnov; default all four):
+#   sbatch --export=ALL,METHODS="neo1" run_many_streets.sh
+#
+# Resources measured: 1 seed of neo+sp+qlnov <= 18 min, 5 seeds <= 1.5 h, <= 4.2 GB, ~1 core busy.
+# Runtime grows linearly with seeds and methods, so raise the time limit for more.
+# 20 seeds (as run_nyc.py): one array per method, so each job stays well below the 12 h limit:
+#   for m in neo neo1 sp qlnov; do sbatch --partition=standard --time=06:00:00 --export=ALL,INSTANCES=20,METHODS=$m run_many_streets.sh; done
 
 CITIES=("New York" "Zurich" "Beijing" "Cape Town" "New Delhi" "London" "Paris")
 CITY="${CITIES[$SLURM_ARRAY_TASK_ID]}"
 INSTANCES=${INSTANCES:-1}
+METHODS=${METHODS:-"neo neo1 sp qlnov"}
 
 # keep numpy/scipy from grabbing every core on the node
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
@@ -34,8 +39,8 @@ export NEO_RESULTS_DIR=${NEO_RESULTS_DIR:-/work/cewallar/PhD_UZH/Reinforcement_L
 mkdir -p "$NEO_RESULTS_DIR"
 
 cd "$SLURM_SUBMIT_DIR"
-echo "City: $CITY  seeds: $INSTANCES  node: $(hostname)  start: $(date)"
-python -u Many_Streets_Eval.py "$CITY" --instances "$INSTANCES"
+echo "City: $CITY  seeds: $INSTANCES  methods: $METHODS  node: $(hostname)  start: $(date)"
+python -u Many_Streets_Eval.py "$CITY" --instances "$INSTANCES" --methods $METHODS
 status=$?
 echo "end: $(date)  exit code: $status"
 exit $status
