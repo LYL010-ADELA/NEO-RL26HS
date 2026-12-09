@@ -30,6 +30,12 @@ Three follow-ups came out of the answers:
   - With all fixes, it reproduces `neo_fixes.py` for SP-novelty and NEO (first ev.), seed 0.
   - After the two follow-up switches were added, the default settings were checked again against the existing runs (Q-learning-novelty, and SP-novelty with only B3): identical.
   - `B3dead` gives the same run as `B3` on a task whose goal is never reached in training (SP-novelty and NEO (first ev.), seed 0), as it should.
+  - After Céline's change to B4 was merged (below), `neo_ablation.py` was aligned with it and checked again. Without B4 it gives the same runs as before. With all fixes it reproduces the new `neo_fixes.py` (SP-novelty and NEO (first ev.), seed 0).
+- **Céline's change to B4** (commit 90766f5). In evaluation, the corrected code now also skips the random option (p = 0.1) that the authors' code may pick when an option ends.
+  - Every run with B4 fixed and options was rerun with it: 320 runs, including the corrected NEO and NEO (first ev.) on all 100 tasks. Q-learning-novelty has no options and is unaffected. The tables below are the new runs.
+  - Evaluation now draws fewer random numbers, so training after the first evaluation follows a different random stream. Most runs therefore differ in training, but the corrected code's averages do not move: NEO's evaluation curves are identical on all 100 tasks, and NEO (first ev.) changes by 0.8 on 3 of 100 (36.3 either way).
+  - Runs that still contain the other bugs move much more per task. Only B4 fixed, NEO (first ev.): 34.8 → 43.1, with 15 of 20 tasks moving by −30 to +55 points (mean +8.3, SD 25, p = 0.32). All fixes but B1, SP-novelty: 9.6 → 11.8.
+  - That SD matches the run-to-run noise of a paired NEO difference (about 24 points). It is a reminder that 20-task differences of 10–20 points can come from noise alone.
 - **Runs.** `run_ablation_batch.sh`, 520 runs, about 2.5 h on 14 cores:
 
   | runs | what |
@@ -40,6 +46,8 @@ Three follow-ups came out of the answers:
   | 40 | Q-learning-novelty with the appendix's bonus, read two ways |
   | 40 | follow-up: `B3dead` for SP-novelty and NEO (first ev.) |
   | 20 | follow-up: Q-learning-novelty with optimistic initial Q-values |
+
+  After the merge of Céline's B4 change, the 320 runs with B4 fixed and options were rerun (about 1.5 h).
 
 - **Baseline.** The authors' code on the same machine and seeds. Every comparison is paired by seed, which fixes the start and goal.
 - **Statistics.**
@@ -56,8 +64,8 @@ Three follow-ups came out of the answers:
 | only B3 fixed, dead ends only (goal uncounted) | 10.2 [0.6, 23.4] | +8.3 [+0.3, +20.2], p = 0.017 | 9/20 |
 | only B2, B5 or B6 fixed | 1.8 | same AUC on every seed | 4/20 |
 | only B4 fixed | 1.1 | −0.8, p = 0.89 | 4/20 |
-| all fixes | 11.6 [2.0, 24.7] | +9.8 [+0.7, +21.7], p = 0.013 | 13/20 |
-| all fixes but B1 / B2 / B3 | 9.6 / 11.7 / 5.7 | | 10 / 13 / 10 of 20 |
+| all fixes | 11.6 [1.9, 24.7] | +9.8 [+0.5, +22.0], p = 0.013 | 13/20 |
+| all fixes but B1 / B2 / B3 | 11.8 / 11.8 / 5.7 | | 11 / 13 / 10 of 20 |
 
 Mean evaluation return per window of 25 epochs. An option update happens at the start of each window from epoch 25 on.
 
@@ -73,7 +81,7 @@ Mean evaluation return per window of 25 epochs. An option update happens at the 
   - Because of B1, the option that led into a dead end is never cleared, so it keeps running in every later episode.
   - With both bugs present, SP-novelty freezes after the first option update and never reaches the goal again.
 - **Fixing either bug breaks the loop.** B1 alone gives 15.9 and B3 alone 13.4, both at p ≈ 0.01.
-- **B2, B5 and B6 do not matter here.** B2, B5 or B6 alone leave every seed's AUC unchanged. The corrected code without the B2 fix scores 11.7, the same as with it.
+- **B2, B5 and B6 do not matter here.** B2, B5 or B6 alone leave every seed's AUC unchanged. The corrected code without the B2 fix scores 11.8, against 11.6 with it.
 - **The paper's 11.4 is matched by the corrected code (11.6), not by the published code (1.8).**
 - **The paper's drop at epoch 50 is not B1's signature.** The paper's SP curve drops from 20 to 10 at the second option update (epoch 50). None of our configurations drops there:
   - with B1 and B3 both present, the drop comes at the first update;
@@ -81,30 +89,32 @@ Mean evaluation return per window of 25 epochs. An option update happens at the 
 
   [COMPARISON_WITH_PAPER.md](COMPARISON_WITH_PAPER.md) had used that drop as evidence for "bugs plus one easy task". That argument no longer holds; the text there is updated.
 
-## 2. NEO (first ev.) with the corrected code: mostly the evaluation protocol (B4)
+## 2. NEO (first ev.) with the corrected code: the evaluation protocol (B4) and the uncounted dead ends (B3)
 
 | NEO (first ev.) | AUC [95 % CI] | change vs authors' code | final coverage |
 |---|---|---|---|
-| authors' code | 57.6 [49.6, 65.8] | – | 81 % |
-| only B4 fixed | **34.8** [24.3, 46.3] | **−22.9** [−36.7, −9.6], p = 0.006 | 87 % |
-| only B3 fixed | 47.6 [35.2, 59.5] | −10.0 [−17.7, −3.0], p = 0.008 | 83 % |
+| authors' code | 57.6 [49.5, 65.5] | – | 81 % |
+| only B4 fixed | **43.1** [31.5, 54.6] | **−14.6** [−27.7, −1.7], p = 0.076 | 85 % |
+| only B3 fixed | **47.6** [35.3, 59.8] | **−10.0** [−17.9, −3.1], p = 0.008 | 83 % |
 | only B3 fixed, dead ends only (goal uncounted) | 48.2 [35.4, 60.1] | −9.5 [−17.4, −2.4], p = 0.030 | 83 % |
-| only B1 fixed | 50.5 [39.1, 61.4] | −7.2 [−17.4, +2.5], p = 0.15 | 84 % |
+| only B1 fixed | 50.5 [39.0, 61.9] | −7.2 [−17.3, +2.6], p = 0.15 | 84 % |
 | only B2, B5 or B6 fixed | 57.6–57.9 | ≤ +0.3 | 81–82 % |
-| all fixes but B4 | 47.8 [34.6, 60.4] | −9.9 [−17.8, −2.3], p = 0.036 | 83 % |
-| all fixes | 40.8 [28.2, 53.7] | −16.9 [−29.4, −4.7], p = 0.030 | 85 % |
+| all fixes but B4 | 47.8 [34.9, 60.6] | −9.9 [−18.0, −2.2], p = 0.036 | 83 % |
+| all fixes | 40.8 [28.1, 53.7] | −16.8 [−29.3, −4.9], p = 0.030 | 85 % |
 
 - **B4 is about evaluation.**
   - The authors' code never switches `act_randomly` off, so it evaluates with ε = 0.1. The paper says ε = 0 (§6).
   - The fix uses ε = 0. It also makes the greedy choice skip options that would end immediately (otherwise ε = 0 loops forever) and masks options that do not exist yet. These two changes also apply during training.
-- **With ε = 0, NEO (first ev.) loses 23 points, but it does not explore worse.**
-  - Its final coverage rises from 81 % to 87 %.
+  - Since Céline's change, evaluation also never picks a random option when an option ends (Setup).
+- **With ε = 0, NEO (first ev.) loses 15 points, but it does not explore worse.**
+  - The loss is 14.6 [1.7, 27.7] points, p = 0.076. With the B4 fix before Céline's change it was 22.9 (p = 0.006); the two runs differ by noise (Setup).
+  - Its final coverage rises from 81 % to 85 %.
   - What changes is that the learned greedy policy reaches the goal less often than the same policy with 10 % random actions.
   - The effect appears before any option exists: epochs 0–24 drop from 8.6 to 5.2 for every method.
 - **NEO with four eigenvectors is much less sensitive.**
   - With all other fixes on, NEO scores 52.4 without the B4 fix and 48.4 with it.
-  - The corrected code as a whole moves NEO by only −2.0 [−14.1, +10.6].
-- **B3 alone costs NEO (first ev.) 10 points (p = 0.008).**
+  - The corrected code as a whole moves NEO by only −2.0 [−14.1, +10.3].
+- **B3 alone costs NEO (first ev.) 10 points (p = 0.008)**, about as much as B4 alone.
   - In the authors' code the goal is never counted either. On all 20 tasks its visit count stays 0, although NEO (first ev.) reaches it 42–746 times in training. With the fix, the count equals the number of goal hits.
   - So in the authors' code, the count term keeps treating the goal as unvisited.
   - **That is not what helps NEO (first ev.).** The follow-up `B3dead` counts the dead ends but leaves the goal at 0. It costs 9.5 points, almost as much as the full B3 fix (10.0). The effect comes from the uncounted dead ends.
@@ -114,17 +124,17 @@ Mean evaluation return per window of 25 epochs. An option update happens at the 
 
 | code | tasks | NEO | NEO (first ev.) | NEO − NEO (first ev.) [95 % CI] | NEO better | Wilcoxon p |
 |---|---|---|---|---|---|---|
-| authors' code | 0–19 | 50.5 | 57.6 | −7.2 [−13.7, −0.8] | 6/20 | 0.058 |
-| all fixes but B4 | 0–19 | 52.4 | 47.8 | +4.6 [−7.2, +17.0] | 9/20 | 0.84 |
-| all fixes | 0–19 | 48.4 | 40.8 | +7.7 [−3.1, +19.1] | 10/20 | 0.31 |
+| authors' code | 0–19 | 50.5 | 57.6 | −7.2 [−13.8, −0.8] | 6/20 | 0.058 |
+| all fixes but B4 | 0–19 | 52.4 | 47.8 | +4.6 [−7.4, +17.3] | 9/20 | 0.84 |
+| all fixes | 0–19 | 48.4 | 40.8 | +7.6 [−2.9, +19.0] | 10/20 | 0.31 |
 | authors' code | 0–99 | 49.8 | 47.6 | +2.2 [−2.5, +6.9] | 49/100 | 0.46 |
-| **all fixes** | **0–99** | **49.9** | **36.3** | **+13.6 [+8.1, +19.0]** | **65/100** | **5.5e-6** |
+| **all fixes** | **0–99** | **49.9** | **36.3** | **+13.6 [+8.1, +19.0]** | **64/100** | **6.1e-6** |
 
-- **With the corrected code, C3 holds on NYC.** Over 100 tasks, four eigenvectors beat one by 13.6 AUC points, p = 5.5e-6. NEO is better on 65 tasks; 8 are ties.
+- **With the corrected code, C3 holds on NYC.** Over 100 tasks, four eigenvectors beat one by 13.6 AUC points, p = 6.1e-6. NEO is better on 64 tasks; 8 are ties. Before Céline's B4 change it was the same +13.6 (65 tasks better, p = 5.5e-6).
 - **With the published code, it does not.** On the same 100 tasks the difference is +2.2, p = 0.46 ([C3_AUTHORS_ENV.md](C3_AUTHORS_ENV.md)).
-- **The bugs prop up NEO (first ev.) and leave NEO alone.** On 100 tasks, the corrected code changes NEO by +0.1 (p = 0.86) and NEO (first ev.) by −11.3 (p = 0.003). The two main causes are the ε = 0.1 evaluation (B4) and the uncounted dead ends (B3) (section 2).
+- **The bugs prop up NEO (first ev.) and leave NEO alone.** On 100 tasks, the corrected code changes NEO by +0.1 (p = 0.86) and NEO (first ev.) by −11.2 (p = 0.003). The two main causes are the ε = 0.1 evaluation (B4) and the uncounted dead ends (B3) (section 2).
 - **The PSI corrected-code run** gave +16.9 on tasks 0–19, so the sign is the same on two machines.
-- **On 20 tasks the sign looked like it flipped** (−7.2 with the authors' code, +7.7 with the corrected code), but neither value was significant. With 100 tasks, only the corrected-code difference is.
+- **On 20 tasks the sign looked like it flipped** (−7.2 with the authors' code, +7.6 with the corrected code), but neither value was significant. With 100 tasks, only the corrected-code difference is.
 
 ## 4. Q-learning-novelty: neither of the paper's bonuses reproduces 20.1
 
@@ -155,10 +165,10 @@ The five seeds were started together, after the batch.
 | seed | outcome | wall clock |
 |---|---|---|
 | 0 | `ArpackNoConvergence`: 0 of 4 eigenvectors converged after 52,251 iterations (SciPy's cap, 10 × nodes), at the option update at 100k steps | 6.3 h |
-| 1 | still running | > 10 h |
-| 2 | still running (last logged step 164k) | > 10 h |
+| 1 | still running | > 11.5 h |
+| 2 | still running (last logged step 164k) | > 11.5 h |
 | 3 | finished; never reached the goal (AUC 0.0), final coverage 73 % | 0.4 h |
-| 4 | still running | > 10 h |
+| 4 | still running | > 11.5 h |
 
 - **What the code does.** In the directed case, eigen-options replaces the Laplacian with its polar factor, which is a dense n × n matrix. It then asks ARPACK for the four eigenvalues with the smallest real part (`eigs(which='SR')`), without shift-invert.
   - Each update takes longer as the agent's graph grows. For seed 2, the first three updates started after 24 s, 7 min and 30 min.
@@ -170,7 +180,7 @@ The five seeds were started together, after the batch.
 
 - **SP-novelty.** The published code scores 1.8 because B1 and B3 together freeze it after the first option update. Fixing either bug gives 13–16, and the corrected code matches the paper's 11.4.
 - **C3.**
-  - With the corrected code, four eigenvectors beat one on NYC: +13.6 [+8.1, +19.0] over 100 tasks, p = 5.5e-6.
+  - With the corrected code, four eigenvectors beat one on NYC: +13.6 [+8.1, +19.0] over 100 tasks, p = 6.1e-6.
   - With the published code they do not: +2.2, p = 0.46.
   - The bugs prop up NEO (first ev.), not NEO. The main ones are the ε = 0.1 evaluation, which the paper does not describe (it says ε = 0), and the uncounted dead ends.
 - **NEO.** It does not depend on the bugs: the corrected code changes it by +0.1 over 100 tasks.
@@ -179,9 +189,9 @@ The five seeds were started together, after the batch.
 
 ## Open
 
-- **Eigen-options seeds 1, 2 and 4** were still running when this was written (10 h).
+- **Eigen-options seeds 1, 2 and 4** were still running when this was written (11.5 h).
 - **C3 with the corrected code** was run on one machine. Its NEO (first ev.) runs are machine-dependent like all NEO runs, although PSI's 20-task value has the same sign.
-- **Why greedy evaluation hurts NEO (first ev.) so much more than NEO** is not yet understood.
+- **Why greedy evaluation hurts NEO (first ev.) so much more than NEO** is not yet understood. How much B4 alone costs it is also uncertain: 14.6 points now, 22.9 before Céline's change, and the two differ only by noise.
 
 ## Reproduce
 
@@ -192,6 +202,7 @@ The five seeds were started together, after the batch.
 CODE=fixed ./run_authors_env.sh "neo neo1" 20 99     # corrected code on 80 more tasks (C3)
 ./run_authors_env.sh eigen 0 4                       # eigen-options; hours per seed, may not finish
 python analyze_ablation.py > analysis/nyc/ablation_output.txt
+# after a code change: keep the old runs (e.g. results/old_b4/) and compare each pair with check_identical.py
 
 # bit-identity checks of neo_ablation.py
 python run_ablation.py --fixes none --method sp --seed 0 --out results/validate

@@ -96,6 +96,8 @@ class AgentQ2Ablation(AgentQ2Fixed):
         self.active_option = -1
         if terminal and 'B6' in self.fixes:
             return -1  # [B6] the episode is over: do not start a new option at the goal
+        if 'B4' in self.fixes:  # [B4] in evaluation, the choice after an option ends is not a random option either
+            return self.option_action(state, getattr(self, 'option_explore', True))
         return self.option_action(state)
 
     # update_q_values: AgentQ2Fixed's, which passes terminal=True when an option ends at the goal;

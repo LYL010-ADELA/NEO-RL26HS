@@ -76,9 +76,9 @@ SP-novelty and Q-learning-novelty matched between the two. We reran everything i
   - With this code, any benefit is small: the data rule out more than about 7 points.
   - The earlier "+6.7" and "−4.4" are noisy 20-seed draws of the same quantity, not a contradiction.
 - **With the corrected code, C3 holds** (update, 9 Dec, [ABLATION.md](ABLATION.md)).
-  - The same 100 tasks on the same server give +13.6 [+8.1, +19.0], p = 5.5e-6, with NEO better on 65 of them.
-  - The corrected code leaves NEO unchanged (+0.1) and lowers NEO (first ev.) by 11.3 points.
-  - Mostly responsible: the published code evaluates with ε = 0.1, while the paper says ε = 0 (B4); and it never counts dead ends (B3).
+  - The same 100 tasks on the same server give +13.6 [+8.1, +19.0], p = 6.1e-6, with NEO better on 64 of them (rerun after Céline's B4 change; before it, the same +13.6).
+  - The corrected code leaves NEO unchanged (+0.1) and lowers NEO (first ev.) by 11.2 points.
+  - Mostly responsible, about equally: the published code evaluates with ε = 0.1, while the paper says ε = 0 (B4); and it never counts dead ends (B3).
 - **The machine acts as part of the random seed for NEO.** A 20-seed mean of a NEO variant can move by several points from one machine to another. Every NEO number in the report carries this extra noise. NEO's C2 result is not affected: 52.2, 54.4 and 50.5 are all far above the baselines and consistent with each other.
 - **Bit-exact reproduction of the authors' NEO runs is out of reach.** Even with their package versions, the results depend on BLAS and CPU, and the authors do not report those. A reproducible NEO result has to be stated as a distribution over seeds and machines.
 
