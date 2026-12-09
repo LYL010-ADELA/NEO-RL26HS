@@ -31,16 +31,18 @@ def t_conf_intervals(data, cumulative=False):
 # python plots_many_streets.py                         -> all cities, single-seed results
 # python plots_many_streets.py "New Delhi" --instances 20 -> only New Delhi, 20-seed results (mean + confidence band)
 # python plots_many_streets.py --metric reward           -> evaluation return vs epoch, as in the paper
+# python plots_many_streets.py --paper-settings --instances 20    -> the authors' code with the paper's settings, into plots_many_streets_paper_settings/
 import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument('cities', nargs='*', default=list(CITIES))
 parser.add_argument('--instances', type=int, default=1)
-parser.add_argument('--metric', choices=['states', 'reward'], default='states', help='states discovered, or evaluation return (epsilon = 0.1)')
+parser.add_argument('--metric', choices=['states', 'reward'], default='states', help='states discovered, or evaluation return')
+parser.add_argument('--paper-settings', action='store_true', help="results of Many_Streets_Eval.py --paper-settings")
 args = parser.parse_args([] if INTERACTIVE else None)
 cities_to_plot, instances, metric = args.cities, args.instances, args.metric
 
 folder = 'per_city' + ('_reward' if metric == 'reward' else '') + ('' if instances == 1 else f'_seeds{instances}')
-OUT_DIR = os.path.join('plots_many_streets', folder)
+OUT_DIR = os.path.join('plots_many_streets_paper_settings' if args.paper_settings else 'plots_many_streets', folder)
 os.makedirs(OUT_DIR, exist_ok=True)
 for city in cities_to_plot:
     print(f"City: {city}")
@@ -48,7 +50,7 @@ for city in cities_to_plot:
     alg = []
     colors = []
     for method, (option_name, num_options, label) in METHODS.items():
-        save_name = get_save_name(option_name, city, num_options=num_options, instances=instances)
+        save_name = get_save_name(option_name, city, num_options=num_options, instances=instances, paper_settings=args.paper_settings)
         if not os.path.exists(save_name):
             print(f"  missing {save_name}, skipping")
             continue

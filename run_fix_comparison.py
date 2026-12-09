@@ -1,7 +1,9 @@
 # One (version, method, seed) run of the "authors' code vs corrected code" comparison on the frozen NYC graph.
 # --version original: Many_Streets_Eval.run_training_on_env (the authors' loop, as in run_nyc.py)
 # --version fixed:    neo_fixes.run_training_on_env_fixed (bugs B1-B6 of DEVIATIONS.md fixed)
-# Seeding, graph and saved fields are the same as run_nyc.py, so both versions start from identical conditions.
+# --version paper_settings: paper_settings.run_training_on_env_paper_settings (the authors' loop with the paper's settings, S1-S4)
+# Seeding, graph and saved fields are the same as run_nyc.py, so all versions start from identical conditions
+# (except paper_settings, which picks start and goal by the paper's rule, S4).
 #
 # python run_fix_comparison.py --version fixed --method sp --seed 0 --out /work/.../fix_comparison
 import os
@@ -16,7 +18,7 @@ from run_nyc import METHODS
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--version', choices=['original', 'fixed'], required=True)
+    p.add_argument('--version', choices=['original', 'fixed', 'paper_settings'], required=True)
     p.add_argument('--method', choices=METHODS, required=True)
     p.add_argument('--seed', type=int, required=True)
     p.add_argument('--graph', default='nyc', help='folder in data/ written by nyc_graph.py')
@@ -30,8 +32,11 @@ def main():
     from nyc_graph import load_graph
     G = load_graph(a.graph)
     t0 = time.time()
-    if a.version == 'original':
-        from Many_Streets_Eval import run_training_on_env
+    if a.version in ('original', 'paper_settings'):
+        if a.version == 'original':
+            from Many_Streets_Eval import run_training_on_env
+        else:
+            from paper_settings import run_training_on_env_paper_settings as run_training_on_env
         training, evals, nodes, edges, _agent, visitation, info = run_training_on_env(
             G, 'street', option_name=option_name, num_options=num_options, directed=False,
             option_eps=0.1, det_option_policy=True, reward_eval=True, RW_LAP=True, seeds=[a.seed])

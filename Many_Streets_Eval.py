@@ -267,10 +267,11 @@ def run_training_on_env(G, env_name, option_name, num_options=4, instances=1, ma
         print('len: ', len(new_G.nodes()))
     return instance_list, eval_instance_list, node_instance_list, edge_instance_list, running_agent, visitation_mat, info_instance_list
 
-def get_save_name(option_name, city, RW_LAP=True, nsa_greedy=False, det_option_policy=True, num_options=4, option_eps=0.1, instances=1):
+def get_save_name(option_name, city, RW_LAP=True, nsa_greedy=False, det_option_policy=True, num_options=4, option_eps=0.1, instances=1, paper_settings=False):
     # result file of one (city, method) run; multi-seed runs get a _seeds<N> suffix so they don't overwrite the single-seed ones
     # results go to $NEO_RESULTS_DIR if set (e.g. on /work, the files are ~30 MB each), else to the current folder
-    seeds = '' if instances == 1 else '_seeds' + str(instances)
+    # runs of the authors' code with the paper's settings (--paper-settings) get a _papersettings suffix
+    seeds = ('' if instances == 1 else '_seeds' + str(instances)) + ('_papersettings' if paper_settings else '')
     return os.path.join(os.environ.get('NEO_RESULTS_DIR', '.'), 'NEO_n_' + option_name + '_street_' + city.replace(' ', '_') + '_' + str(RW_LAP) + '_' + str(nsa_greedy) + '_' + str(det_option_policy) + '__' + str(num_options) + '_' + str(option_eps) + seeds + '.pkl')
 
 # method -> (option name in the code, options per update, plot label); same keys as run_nyc.py
@@ -284,7 +285,7 @@ METHODS = {
 # (NEO, Cover, Eigen, NEO(first-ev), SP-novelty, Qlearning-novelty)
 METHOD_COLORS = {'neo': '#76a77d', 'neo1': '#5e5e5e', 'sp': '#a9c1d5', 'qlnov': '#e6a984'}
 
-def main(instances=1, methods=tuple(METHODS)):
+def main(instances=1, methods=tuple(METHODS), paper_settings=False):
     env_names = ['street']
     #option_name = 'Qlearning'
     #option_name = 'hotspot_options' (we refer to our NEO options as hotspot_options in code)
@@ -316,7 +317,11 @@ def main(instances=1, methods=tuple(METHODS)):
                         for seed in range(instances):
                             np.random.seed(seed)
                             random.seed(seed)
-                            train, evals, nodes, edges, last_agent, visitation_mat, info = run_training_on_env(city_G, env_name, option_name=option_name, num_options=num_options, directed=False, option_eps=option_eps, nsa_greedy=nsa_greedy, det_option_policy=det_option_policy, reward_eval=reward_eval, RW_LAP=RW_LAP, seeds=[seed])
+                            train_fn = run_training_on_env
+                            if paper_settings:
+                                # the same code with the paper's settings swapped in (paper_settings.py, DEVIATIONS.md S1-S4)
+                                from paper_settings import run_training_on_env_paper_settings as train_fn
+                            train, evals, nodes, edges, last_agent, visitation_mat, info = train_fn(city_G, env_name, option_name=option_name, num_options=num_options, directed=False, option_eps=option_eps, nsa_greedy=nsa_greedy, det_option_policy=det_option_policy, reward_eval=reward_eval, RW_LAP=RW_LAP, seeds=[seed])
                             instance_list += train
                             eval_instance_list += evals
                             node_instance_list += nodes
@@ -325,7 +330,7 @@ def main(instances=1, methods=tuple(METHODS)):
                         results['env_results'][(city, option_name)] = {'city': city, 'node_instance_list:': node_instance_list, 'edge_instance_list': edge_instance_list, 'stochastic': stochastic, 'option_name': option_name,'num_options': num_options, 'training_returns': instance_list,'eval_returns': eval_instance_list,'final_agent': last_agent,'visitation_mat': visitation_mat,'info_instance_list': info_instance_list}
                         for k in range(len(eval_instance_list)):
                             print('eval_instance_list: ', np.shape(instance_list[k]))
-                        save_name = get_save_name(option_name, city, RW_LAP, nsa_greedy, det_option_policy, num_options, option_eps, instances)
+                        save_name = get_save_name(option_name, city, RW_LAP, nsa_greedy, det_option_policy, num_options, option_eps, instances, paper_settings)
                         with open(save_name, "wb") as f:
                             pickle.dump({'env_results': {(city, option_name): results['env_results'][(city, option_name)]}}, f)
         
@@ -333,12 +338,14 @@ if __name__ == "__main__":
     # python Many_Streets_Eval.py                              -> all cities, all methods, 1 seed
     # python Many_Streets_Eval.py "Cape Town" Zurich --instances 20 -> only these cities, seeds 0-19 each
     # python Many_Streets_Eval.py --methods neo1                -> only NEO (first ev.)
+    # python Many_Streets_Eval.py --paper-settings --instances 20 -> the same code with the paper's settings (paper_settings.py)
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('cities', nargs='*', default=list(CITIES))
     parser.add_argument('--instances', type=int, default=1, help='number of seeds (each with its own start/goal)')
     parser.add_argument('--methods', nargs='+', choices=list(METHODS), default=list(METHODS))
+    parser.add_argument('--paper-settings', action='store_true', help="the authors' code with the paper's settings (paper_settings.py, DEVIATIONS.md S1-S4)")
     args = parser.parse_args()
     cities = args.cities
-    main(instances=args.instances, methods=args.methods)
+    main(instances=args.instances, methods=args.methods, paper_settings=args.paper_settings)
 

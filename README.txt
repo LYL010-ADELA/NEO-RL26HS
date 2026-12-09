@@ -26,3 +26,6 @@ unchanged, so that our reproduction runs what the authors ran. A corrected versi
 Each fix, with the original and corrected code, the evidence and its effect, is explained in
 README_corrections.md. The comparison of both versions on NYC (20 seeds) is run with
 run_fix_comparison.sh and plotted with plot_fix_comparison.py (figures in plots_fix_comparison/).
+
+Which code version (as published / corrected / as published + paper settings), software environment and graph each
+result set uses, and where the results and figures are: RUN_VARIANTS.md.

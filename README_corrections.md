@@ -95,6 +95,8 @@ So every evaluation return (AUC, final return, "seeds that reach the goal") come
 
 This exposes a second, hidden problem. If the greedy choice is an option that would end immediately in the current state, `option_termination` calls `option_action` again, which picks the same option again, and so on forever. With ε = 0.1 the random actions happened to break this loop. `AgentQ2Fixed.take_prim_action` therefore skips an option that would end at once and takes the next-best choice. It also ignores option columns for options that do not exist yet. In training, this also means a greedy pick of such an option now leads to the next-best action instead of, effectively, a random one.
 
+A third leak: when an option ends, `option_termination` chooses the next action by calling `option_action(state)` with its default `option_explore=True`, so even in evaluation a random option could start right after an option ended. `AgentQ2Fixed.option_action` remembers the flag it was called with and passes it on.
+
 ## B5: option value update
 
 **Where:** `AgentQ2.option_termination` (`all_functions.py:482`).
@@ -140,10 +142,10 @@ The pessimistic novelty bonus of Q-learning-novelty (caveat 3 in the 10 Nov meet
 
 ## Comparison: authors' code vs corrected code
 
-**Setup.** Frozen NYC graph (`data/nyc`), seeding as in `run_nyc.py`, 4 methods × 20 seeds × 2 versions = 160 runs, each 2–6 minutes on one core.
+**Setup.** Frozen NYC graph (`data/nyc`), seeding as in `run_nyc.py`, 4 methods × 20 seeds, each run 2–6 minutes on one core, conda env `neo312` (the `requirements.txt` versions, [RUN_VARIANTS.md](RUN_VARIANTS.md)). The Slurm array also runs a third version, the authors' code with the paper's settings (`--version paper_settings`, DEVIATIONS.md S1–S4); it is shown in the same figures but is not part of the comparison below.
 
 ```bash
-mkdir -p logs && sbatch run_fix_comparison.sh                          # 160 array tasks -> /work/.../fix_comparison/{original,fixed}/
+mkdir -p logs && CONDA_ENV=neo312 sbatch run_fix_comparison.sh        # 240 array tasks -> /work/.../fix_comparison/{original,fixed,paper_settings}/
 python plot_fix_comparison.py                                          # figures + table -> plots_fix_comparison/
 python run_fix_comparison.py --version fixed --method sp --seed 0 --out <dir>    # a single run
 ```
@@ -151,16 +153,16 @@ python run_fix_comparison.py --version fixed --method sp --seed 0 --out <dir>   
 | File | Content |
 |---|---|
 | `neo_fixes.py` | corrected agent (`AgentQ2Fixed`), evaluation (`evaluate_agent_fixed`) and experiment loop (`run_training_on_env_fixed`) |
-| `run_fix_comparison.py` | one (version, method, seed) run; `--version original` runs the authors' loop, `--version fixed` the corrected one |
-| `run_fix_comparison.sh` | Slurm array for all 160 runs |
+| `run_fix_comparison.py` | one (version, method, seed) run; `--version original` runs the authors' loop, `--version fixed` the corrected one, `--version paper_settings` the authors' loop with S1–S4 |
+| `run_fix_comparison.sh` | Slurm array for all 240 runs |
 | `plot_fix_comparison.py` | `fix_effect_curves.pdf`, `fix_effect_summary.pdf`, `summary.md` in `plots_fix_comparison/` |
 
 **Results** (NYC, 20 seeds, mean; full table with 95 % intervals in `plots_fix_comparison/summary.md`):
 
 | Method | Final coverage, authors' → corrected | Mean evaluation return (AUC), authors' → corrected | Seeds whose evaluations reach the goal |
 |---|---|---|---|
-| NEO | 86 % → 86 % | 54 → 54 | 20/20 → 20/20 |
-| NEO (first ev.) | 82 % → 86 % | 59 → 37 | 20/20 → 20/20 |
+| NEO | 86 % → 88 % | 49 → 48 | 20/20 → 20/20 |
+| NEO (first ev.) | 83 % → 87 % | 49 → 36 | 18/20 → 18/20 |
 | SP-novelty | 50 % → 60 % | 2 → 12 | 4/20 → 13/20 |
 | Q-learning-novelty | 23 % → 20 % | 0 → 0 | 0/20 → 0/20 |
 
@@ -168,7 +170,7 @@ python run_fix_comparison.py --version fixed --method sp --seed 0 --out <dir>   
 
 - **NEO is not affected by the bugs.** Coverage and evaluation return are the same with both versions.
 - **SP-novelty was handicapped by B1–B3.** With the corrections its coverage no longer freezes after 50k steps, and 13 instead of 4 seeds reach the goal. It still stays far below NEO, so NEO's advantage over SP-novelty holds.
-- **Q-learning-novelty barely changes, and this shows the noise level.** It uses no options, and its novelty bonus uses n(s,a), not the state counts of B3, so none of the fixes changes its training. Only the evaluation changes, and since the greedy evaluation draws different random numbers, the training runs of the two versions diverge after step 0. Its 23 % → 20 % is therefore pure seed noise: coverage differences of a few points between the versions (NEO 86 → 86 %, NEO (first ev.) 82 → 86 %) are within the noise.
-- **NEO (first ev.) loses evaluation return (59 → 37).** Our best guess is B4: without the 10 % random actions, a deterministic policy with only a few options can get stuck in loops. This changes the C3 comparison: with the authors' code, 1 and 4 eigenvectors perform the same; with the corrected code, NEO with 4 eigenvectors is clearly better.
+- **Q-learning-novelty barely changes, and this shows the noise level.** It uses no options, and its novelty bonus uses n(s,a), not the state counts of B3, so none of the fixes changes its training. Only the evaluation changes, and since the greedy evaluation draws different random numbers, the training runs of the two versions diverge after step 0. Its 23 % → 20 % is therefore pure seed noise: coverage differences of a few points between the versions (NEO 86 → 88 %, NEO (first ev.) 83 → 87 %) are within the noise.
+- **NEO (first ev.) loses evaluation return (49 → 36).** Our best guess is B4: without the 10 % random actions, a deterministic policy with only a few options can get stuck in loops. This changes the C3 comparison: with the authors' code, 1 and 4 eigenvectors perform the same; with the corrected code, NEO with 4 eigenvectors is clearly better.
 
 **Caveat.** Both versions use the same graph, seeds, starts and goals, but not the same random trajectories (see Q-learning-novelty above), so the comparison is between two independent sets of 20 runs, not paired runs. It also applies all six corrections together. It shows how much the bugs matter in total, but not which correction causes which change. The explanation for NEO (first ev.) is not tested. Attributing effects to single bugs needs an ablation with one correction at a time.

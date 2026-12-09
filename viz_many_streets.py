@@ -3,6 +3,7 @@
 # Usage: python viz_many_streets.py                 (all cities that have results)
 #        python viz_many_streets.py Paris London
 #        python viz_many_streets.py --instances 5   (which multi-seed results to use for seeds/, default 20)
+#        python viz_many_streets.py --paper-settings         (the authors' code with the paper's settings, into plots_many_streets_paper_settings/)
 # Writes into plots_many_streets/:
 #   maps/city_maps.pdf                          street graph of every city, with start, goal and requested city center
 #   discovery/neo_discovery_all_cities.pdf      NEO: % of states discovered vs training steps, one line per city
@@ -36,6 +37,7 @@ from Many_Streets_Eval import METHODS as RUN_METHODS, METHOD_COLORS  # method ->
 
 EVAL_INTERVAL = 2000  # node counts are recorded every eval_interval training steps (run_training_on_env default)
 OUT_ROOT = 'plots_many_streets'
+PAPER = False  # --paper-settings: results of Many_Streets_Eval.py --paper-settings (paper_settings.py, DEVIATIONS.md S1-S4)
 
 METHODS = {m: (RUN_METHODS[m][2], METHOD_COLORS[m]) for m in RUN_METHODS}  # method -> (label, color), paper colours
 # fixed color per city (follows the city, not its rank)
@@ -59,7 +61,7 @@ def load_results(cities, instances=1):
     results = {}
     for city in cities:
         for method, (option_name, num_options, _) in RUN_METHODS.items():
-            save_name = get_save_name(option_name, city, num_options=num_options, instances=instances)
+            save_name = get_save_name(option_name, city, num_options=num_options, instances=instances, paper_settings=PAPER)
             if not os.path.exists(save_name):
                 continue
             with open(save_name, 'rb') as f:
@@ -79,6 +81,9 @@ def nx_pos(G):
 def start_and_goal(G, run=0):
     # same deterministic choice as in training; silence its prints
     with contextlib.redirect_stdout(io.StringIO()):
+        if PAPER:
+            from paper_settings import get_start_and_goal_state_paper
+            return get_start_and_goal_state_paper(run, None, G)
         return get_start_and_goal_state(run, None, G)
 
 
@@ -233,7 +238,7 @@ def plot_curves_per_city(results, metric='states', subdir='discovery', suffix=''
             ax.xaxis.set_tick_params(labelbottom=True)
     fig.tight_layout()
     method_legend(fig)
-    note = '' if metric == 'states' else 'reward: evaluation (epsilon = 0.1, as in the original code) every 2000 training steps (= 1 epoch), 100 if the goal is reached, else 0'
+    note = '' if metric == 'states' else 'reward: evaluation (epsilon = ' + ('0, as in the paper' if PAPER else '0.1, as in the original code') + ') every 2000 training steps (= 1 epoch), 100 if the goal is reached, else 0'
     if n_seeds > 1:
         note = ' · '.join(filter(None, [f'line: mean over {n_seeds} seeds (each seed has its own start and goal), band: 95% confidence interval', note]))
     if note:
@@ -345,7 +350,10 @@ if __name__ == '__main__' or INTERACTIVE:
     parser = argparse.ArgumentParser()
     parser.add_argument('cities', nargs='*', default=list(CITIES))
     parser.add_argument('--instances', type=int, default=20, help='number of seeds of the multi-seed runs used in seeds/')
+    parser.add_argument('--paper-settings', action='store_true', help="results of Many_Streets_Eval.py --paper-settings")
     args = parser.parse_args([] if INTERACTIVE else None)
+    if args.paper_settings:
+        PAPER, OUT_ROOT = True, 'plots_many_streets_paper_settings'
 
     results = load_results(args.cities)
     missing = [c for c in args.cities if c not in results]

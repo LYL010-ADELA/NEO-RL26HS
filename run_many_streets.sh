@@ -24,6 +24,8 @@ CITIES=("New York" "Zurich" "Beijing" "Cape Town" "New Delhi" "London" "Paris")
 CITY="${CITIES[$SLURM_ARRAY_TASK_ID]}"
 INSTANCES=${INSTANCES:-1}
 METHODS=${METHODS:-"neo neo1 sp qlnov"}
+# PAPER_SETTINGS=1: the authors' code with the paper's settings (paper_settings.py), files with a _papersettings suffix
+PAPER_FLAG=$([ "${PAPER_SETTINGS:-0}" = 1 ] && echo --paper-settings)
 
 # keep numpy/scipy from grabbing every core on the node
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
@@ -31,7 +33,7 @@ export OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export MKL_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
 source /work/cewallar/miniconda3/etc/profile.d/conda.sh
-conda activate neo
+conda activate ${CONDA_ENV:-neo}  # e.g. CONDA_ENV=neo312: the versions of requirements.txt
 # ignore packages in ~/.local (e.g. coffea pins numpy<2)
 export PYTHONNOUSERSITE=1
 # result pickles are large -> keep them on /work, not in the (10 GB) home quota
@@ -39,8 +41,8 @@ export NEO_RESULTS_DIR=${NEO_RESULTS_DIR:-/work/cewallar/PhD_UZH/Reinforcement_L
 mkdir -p "$NEO_RESULTS_DIR"
 
 cd "$SLURM_SUBMIT_DIR"
-echo "City: $CITY  seeds: $INSTANCES  methods: $METHODS  node: $(hostname)  start: $(date)"
-python -u Many_Streets_Eval.py "$CITY" --instances "$INSTANCES" --methods $METHODS
+echo "City: $CITY  seeds: $INSTANCES  methods: $METHODS  $PAPER_FLAG  node: $(hostname)  start: $(date)"
+python -u Many_Streets_Eval.py "$CITY" --instances "$INSTANCES" --methods $METHODS $PAPER_FLAG
 status=$?
 echo "end: $(date)  exit code: $status"
 exit $status

@@ -4,7 +4,8 @@
 #   B1  an option that is running when an episode ends is cleared at the next reset (it used to carry over forever)
 #   B2  SP-novelty: nodes that cannot reach the target get the worst distance, not 0 (= the target's own value)
 #   B3  the state an episode ends in (goal or dead end) is counted as visited
-#   B4  evaluation is greedy (epsilon = 0), as in the paper; greedy choice skips options that would end at once
+#   B4  evaluation is greedy (epsilon = 0), as in the paper; greedy choice skips options that would end at once;
+#       after an option ends, evaluation does not pick a random option either
 #   B5  option Q-update: bootstrap with gamma^tau (not gamma^(tau+1)), no bootstrap from a terminal state
 #   B6  reaching the goal does not start a new option there
 import copy
@@ -38,6 +39,9 @@ class AgentQ2Fixed(AgentQ2):
         rnd = np.random.random()
         if self.act_randomly and rnd <= self.eps:
             return np.random.randint(0, mas)
+        return self.greedy_action(state)
+
+    def greedy_action(self, state):
         q = np.array(self.q_table[state], dtype=float)
         q[self.num_actions + len(self.option_list):] = -np.inf  # options that do not exist yet
         while True:
@@ -49,6 +53,12 @@ class AgentQ2Fixed(AgentQ2):
             if self.option_list[action - self.num_actions].take_option_action(state) != -1:
                 return action
             q[action] = -np.inf
+
+    def option_action(self, state, option_explore=True):
+        # [B4] option_termination picks the next action through option_action; remember the flag so that,
+        # in evaluation (option_explore=False), the action after an option ends is not a random option
+        self.option_explore = option_explore
+        return super().option_action(state, option_explore)
 
     def option_termination(self, action, state, reward=0, terminal=False):
         if action != -1:
@@ -68,7 +78,7 @@ class AgentQ2Fixed(AgentQ2):
         self.active_option = -1
         if terminal:
             return -1  # [B6] the episode is over: do not start a new option at the goal
-        return self.option_action(state)
+        return self.option_action(state, getattr(self, 'option_explore', True))  # [B4]
 
     def update_q_values(self, old_state, new_state, reward, done, action):
         if done:
