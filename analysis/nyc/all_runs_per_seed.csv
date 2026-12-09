@@ -1,0 +1,1342 @@
+machine,code,config,method,k,seed,auc,final_coverage_pct,goal_reached_in_eval,wall_clock_s
+laptop,authors' code,,neo,4,0,26.4,96.95,1,105
+laptop,authors' code,,neo,4,1,48.0,90.21,1,147
+laptop,authors' code,,neo,4,2,48.8,87.28,1,146
+laptop,authors' code,,neo,4,3,77.6,54.55,1,103
+laptop,authors' code,,neo,4,4,60.0,83.06,1,134
+laptop,authors' code,,neo,4,5,49.6,94.18,1,146
+laptop,authors' code,,neo,4,6,68.0,86.87,1,144
+laptop,authors' code,,neo,4,7,55.2,91.88,1,140
+laptop,authors' code,,neo,4,8,44.0,91.81,1,139
+laptop,authors' code,,neo,4,9,32.0,92.96,1,135
+laptop,authors' code,,neo,4,10,72.0,82.1,1,147
+laptop,authors' code,,neo,4,11,66.4,80.48,1,142
+laptop,authors' code,,neo,4,12,72.0,76.44,1,148
+laptop,authors' code,,neo,4,13,0.0,97.26,0,158
+laptop,authors' code,,neo,4,14,55.2,92.36,1,157
+laptop,authors' code,,neo,4,15,45.6,95.5,1,163
+laptop,authors' code,,neo,4,16,93.6,54.84,1,102
+laptop,authors' code,,neo,4,17,34.4,93.59,1,130
+laptop,authors' code,,neo,4,18,91.2,49.79,1,90
+laptop,authors' code,,neo,4,19,4.0,96.75,1,128
+laptop,authors' code,,neo1,1,0,34.4,91.4,1,75
+laptop,authors' code,,neo1,1,1,54.4,79.92,1,95
+laptop,authors' code,,neo1,1,2,70.4,80.46,1,95
+laptop,authors' code,,neo1,1,3,68.0,70.85,1,82
+laptop,authors' code,,neo1,1,4,61.6,83.56,1,91
+laptop,authors' code,,neo1,1,5,36.8,90.03,1,97
+laptop,authors' code,,neo1,1,6,2.4,94.95,1,101
+laptop,authors' code,,neo1,1,7,50.4,88.11,1,93
+laptop,authors' code,,neo1,1,8,39.2,87.75,1,96
+laptop,authors' code,,neo1,1,9,52.8,86.86,1,90
+laptop,authors' code,,neo1,1,10,74.4,83.21,1,101
+laptop,authors' code,,neo1,1,11,30.4,93.06,1,106
+laptop,authors' code,,neo1,1,12,41.6,89.59,1,104
+laptop,authors' code,,neo1,1,13,0.8,94.11,1,107
+laptop,authors' code,,neo1,1,14,0.0,93.68,0,108
+laptop,authors' code,,neo1,1,15,32.0,94.77,1,111
+laptop,authors' code,,neo1,1,16,90.4,49.93,1,79
+laptop,authors' code,,neo1,1,17,42.4,88.96,1,94
+laptop,authors' code,,neo1,1,18,88.0,38.39,1,72
+laptop,authors' code,,neo1,1,19,40.0,91.25,1,86
+laptop,authors' code,,qlnov,4,0,0.0,14.65,0,40
+laptop,authors' code,,qlnov,4,1,0.0,26.45,0,51
+laptop,authors' code,,qlnov,4,2,0.0,28.93,0,51
+laptop,authors' code,,qlnov,4,3,0.0,17.82,0,50
+laptop,authors' code,,qlnov,4,4,0.0,24.37,0,48
+laptop,authors' code,,qlnov,4,5,0.0,16.16,0,51
+laptop,authors' code,,qlnov,4,6,0.0,33.99,0,48
+laptop,authors' code,,qlnov,4,7,0.0,22.72,0,52
+laptop,authors' code,,qlnov,4,8,0.0,26.06,0,53
+laptop,authors' code,,qlnov,4,9,0.0,18.03,0,47
+laptop,authors' code,,qlnov,4,10,0.0,22.18,0,53
+laptop,authors' code,,qlnov,4,11,0.0,26.44,0,54
+laptop,authors' code,,qlnov,4,12,0.0,29.75,0,56
+laptop,authors' code,,qlnov,4,13,0.0,14.53,0,56
+laptop,authors' code,,qlnov,4,14,0.0,22.5,0,54
+laptop,authors' code,,qlnov,4,15,0.0,22.84,0,56
+laptop,authors' code,,qlnov,4,16,0.0,21.89,0,55
+laptop,authors' code,,qlnov,4,17,0.0,20.81,0,52
+laptop,authors' code,,qlnov,4,18,0.0,19.81,0,52
+laptop,authors' code,,qlnov,4,19,0.0,26.81,0,42
+laptop,authors' code,,sp,4,0,0.0,31.37,0,69
+laptop,authors' code,,sp,4,1,0.0,62.07,0,125
+laptop,authors' code,,sp,4,2,0.8,65.09,1,126
+laptop,authors' code,,sp,4,3,0.0,39.97,0,95
+laptop,authors' code,,sp,4,4,0.0,54.8,0,113
+laptop,authors' code,,sp,4,5,0.0,61.03,0,118
+laptop,authors' code,,sp,4,6,0.0,69.82,0,133
+laptop,authors' code,,sp,4,7,0.0,41.82,0,103
+laptop,authors' code,,sp,4,8,0.0,46.79,0,106
+laptop,authors' code,,sp,4,9,0.0,30.12,0,87
+laptop,authors' code,,sp,4,10,1.6,67.62,1,139
+laptop,authors' code,,sp,4,11,0.0,49.99,0,118
+laptop,authors' code,,sp,4,12,0.0,60.16,0,132
+laptop,authors' code,,sp,4,13,0.0,49.85,0,119
+laptop,authors' code,,sp,4,14,0.0,62.89,0,133
+laptop,authors' code,,sp,4,15,0.0,61.59,0,133
+laptop,authors' code,,sp,4,16,18.4,29.41,1,91
+laptop,authors' code,,sp,4,17,0.0,26.64,0,87
+laptop,authors' code,,sp,4,18,16.0,23.05,1,81
+laptop,authors' code,,sp,4,19,0.0,70.76,0,107
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,0,0.0,35.67,0,168
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,1,0.8,59.33,1,247
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,2,2.4,72.1,1,279
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,3,0.0,68.46,0,211
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,4,0.0,43.25,0,194
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,5,0.0,53.73,0,201
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,6,0.8,75.61,1,258
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,7,0.0,39.3,0,176
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,8,0.0,43.65,0,184
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,9,0.0,50.9,0,249
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,10,1.6,72.16,1,236
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,11,1.6,68.91,1,246
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,12,0.8,68.73,1,238
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,13,0.0,56.15,0,215
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,14,79.2,66.66,1,226
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,15,21.6,71.38,1,240
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,16,0.0,40.78,0,178
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,17,0.8,55.61,1,214
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,18,97.6,19.03,1,165
+server,ablation (neo_ablation.py),fix-all-but-B1,sp,4,19,28.8,68.0,1,263
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,0,0.0,49.72,0,186
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,1,0.0,64.06,0,235
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,2,1.6,72.08,1,252
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,3,3.2,66.04,1,215
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,4,0.0,49.85,0,202
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,5,0.0,56.53,0,219
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,6,1.6,77.81,1,244
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,7,1.6,43.97,1,192
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,8,0.0,52.74,0,195
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,9,0.8,50.64,1,217
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,10,1.6,70.44,1,232
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,11,0.8,64.55,1,211
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,12,1.6,72.03,1,248
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,13,0.0,59.09,0,215
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,14,78.4,69.66,1,230
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,15,46.4,70.87,1,243
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,16,0.0,55.74,0,198
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,17,0.8,61.17,1,225
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,18,97.6,18.89,1,136
+server,ablation (neo_ablation.py),fix-all-but-B2,sp,4,19,0.8,71.75,1,236
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,0,0.0,35.59,0,185
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,1,0.8,56.64,1,232
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,2,1.6,67.96,1,235
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,3,1.6,38.03,1,191
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,4,0.0,43.25,0,234
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,5,0.0,43.9,0,206
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,6,0.0,63.83,0,275
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,7,0.0,39.29,0,190
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,8,0.0,43.65,0,199
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,9,0.8,49.17,1,216
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,10,4.0,63.19,1,243
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,11,0.8,48.62,1,211
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,12,0.8,62.48,1,245
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,13,0.8,47.11,1,241
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,14,0.0,62.69,0,242
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,15,0.0,60.6,0,273
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,16,0.0,40.76,0,194
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,17,0.0,48.86,0,205
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,18,97.6,18.24,1,141
+server,ablation (neo_ablation.py),fix-all-but-B3,sp,4,19,5.6,59.82,1,218
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,0,38.4,94.64,1,253
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,1,59.2,86.47,1,251
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,2,56.8,89.99,1,262
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,3,0.0,96.04,0,236
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,4,60.0,84.33,1,237
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,5,72.8,82.83,1,247
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,6,0.8,97.33,1,276
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,7,16.0,95.13,1,239
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,8,37.6,95.6,1,248
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,9,61.6,84.96,1,222
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,10,80.8,82.43,1,246
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,11,56.0,89.45,1,247
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,12,54.4,90.95,1,253
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,13,64.8,82.29,1,240
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,14,58.4,89.83,1,269
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,15,32.8,93.8,1,260
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,16,95.2,48.55,1,166
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,17,39.2,89.73,1,221
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,18,91.2,42.93,1,159
+server,ablation (neo_ablation.py),fix-all-but-B4,neo,4,19,71.2,86.64,1,257
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,0,0.0,93.98,0,175
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,1,72.8,73.33,1,160
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,2,76.0,77.66,1,166
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,3,17.6,95.34,1,169
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,4,76.8,71.08,1,159
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,5,0.0,96.05,0,191
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,6,58.4,89.09,1,178
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,7,0.8,91.62,1,177
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,8,39.2,87.4,1,173
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,9,60.8,84.81,1,159
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,10,75.2,85.23,1,177
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,11,66.4,79.64,1,162
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,12,15.2,96.8,1,181
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,13,21.6,93.06,1,181
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,14,59.2,80.91,1,170
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,15,36.0,94.31,1,188
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,16,93.6,48.22,1,134
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,17,53.6,84.38,1,162
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,18,92.0,45.02,1,124
+server,ablation (neo_ablation.py),fix-all-but-B4,neo1,1,19,40.0,91.56,1,179
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,0,0.0,28.0,0,95
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,1,0.0,37.53,0,96
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,2,0.0,31.17,0,93
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,3,0.0,23.96,0,92
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,4,0.0,32.65,0,95
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,5,0.0,23.07,0,94
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,6,1.6,36.96,1,96
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,7,0.0,27.1,0,91
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,8,0.0,22.55,0,95
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,9,0.0,25.38,0,94
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,10,0.0,30.97,0,90
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,11,0.0,22.22,0,97
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,12,0.0,22.31,0,95
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,13,0.0,21.51,0,95
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,14,0.8,37.66,1,97
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,15,0.0,30.25,0,98
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,16,0.8,32.96,1,92
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,17,0.0,17.59,0,92
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,18,0.0,15.32,0,94
+server,ablation (neo_ablation.py),fix-none_qlbonus-next_state,qlnov,4,19,0.0,20.09,0,87
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,0,0.0,16.45,0,90
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,1,0.0,34.7,0,90
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,2,0.0,28.25,0,96
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,3,0.0,29.45,0,97
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,4,0.0,32.67,0,95
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,5,0.0,19.06,0,97
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,6,0.0,33.28,0,94
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,7,0.0,28.47,0,91
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,8,0.0,25.34,0,96
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,9,0.0,25.67,0,91
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,10,0.8,29.0,1,92
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,11,0.0,26.53,0,98
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,12,0.0,26.68,0,95
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,13,0.0,28.79,0,99
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,14,0.0,32.17,0,93
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,15,0.0,29.39,0,94
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,16,0.0,24.62,0,92
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,17,0.0,29.92,0,91
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,18,0.0,31.16,0,93
+server,ablation (neo_ablation.py),fix-none_qlbonus-state,qlnov,4,19,0.0,24.1,0,90
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,0,0.0,99.3,0,157
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,1,0.8,97.93,1,146
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,2,0.0,99.0,0,157
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,3,0.0,95.38,0,160
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,4,0.0,98.06,0,149
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,5,0.0,96.8,0,160
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,6,0.0,98.57,0,150
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,7,0.0,97.65,0,153
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,8,0.0,97.12,0,156
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,9,0.0,99.24,0,150
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,10,0.0,98.92,0,145
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,11,0.0,95.54,0,155
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,12,0.0,96.83,0,153
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,13,0.0,94.12,0,150
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,14,0.0,99.19,0,158
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,15,0.0,96.8,0,150
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,16,0.0,98.7,0,154
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,17,0.8,98.27,1,154
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,18,0.0,95.75,0,140
+server,ablation (neo_ablation.py),fix-none_qlinit-optimistic,qlnov,4,19,0.8,98.97,1,108
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,0,70.4,74.66,1,152
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,1,37.6,91.84,1,183
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,2,76.0,80.09,1,172
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,3,50.4,83.53,1,163
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,4,76.8,76.51,1,163
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,5,43.2,92.42,1,183
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,6,69.6,87.86,1,176
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,7,22.4,92.54,1,172
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,8,56.0,86.11,1,167
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,9,32.8,94.72,1,166
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,10,73.6,84.69,1,177
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,11,11.2,95.06,1,175
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,12,15.2,86.55,1,172
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,13,0.8,94.56,1,178
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,14,56.8,82.48,1,172
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,15,56.0,90.28,1,177
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,16,93.6,46.6,1,128
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,17,37.6,92.43,1,169
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,18,92.0,50.7,1,129
+server,ablation (neo_ablation.py),fix-only-B1,neo1,1,19,37.6,89.9,1,181
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,0,0.0,32.39,0,158
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,1,0.0,62.74,0,215
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,2,3.2,65.1,1,219
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,3,0.0,39.97,0,175
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,4,0.0,54.8,0,204
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,5,0.0,61.14,0,224
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,6,0.0,70.13,0,232
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,7,0.0,41.84,0,182
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,8,0.0,46.79,0,188
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,9,0.0,30.12,0,152
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,10,79.2,67.81,1,233
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,11,50.4,74.74,1,231
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,12,0.0,60.19,0,213
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,13,0.8,49.85,1,193
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,14,0.0,62.96,0,226
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,15,0.0,61.67,0,216
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,16,94.4,29.6,1,153
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,17,0.8,26.64,1,148
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,18,87.2,23.27,1,139
+server,ablation (neo_ablation.py),fix-only-B1,sp,4,19,2.4,70.84,1,236
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,0,30.4,95.41,1,172
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,1,58.4,85.63,1,173
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,2,74.4,78.19,1,166
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,3,56.0,77.53,1,156
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,4,59.2,85.48,1,173
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,5,46.4,91.11,1,180
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,6,66.4,82.54,1,174
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,7,20.8,90.95,1,168
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,8,62.4,73.81,1,164
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,9,63.2,80.32,1,147
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,10,77.6,86.35,1,172
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,11,67.2,80.41,1,164
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,12,48.8,80.81,1,172
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,13,53.6,85.47,1,169
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,14,51.2,86.99,1,172
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,15,33.6,93.62,1,178
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,16,96.0,44.33,1,133
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,17,56.8,84.37,1,158
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,18,91.2,43.27,1,128
+server,ablation (neo_ablation.py),fix-only-B2,neo1,1,19,39.2,93.27,1,183
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,0,0.0,31.37,0,155
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,1,0.0,62.07,0,214
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,2,0.8,65.09,1,230
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,3,0.0,39.97,0,170
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,4,0.0,54.8,0,201
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,5,0.0,61.03,0,215
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,6,0.0,69.82,0,241
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,7,0.0,41.82,0,175
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,8,0.0,46.79,0,183
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,9,0.0,30.12,0,154
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,10,1.6,67.62,1,228
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,11,0.0,49.99,0,197
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,12,0.0,60.16,0,217
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,13,0.0,49.85,0,191
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,14,0.0,62.89,0,215
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,15,0.0,61.59,0,215
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,16,18.4,29.41,1,149
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,17,0.0,26.64,0,153
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,18,16.0,23.05,1,141
+server,ablation (neo_ablation.py),fix-only-B2,sp,4,19,0.0,70.76,0,233
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,0,0.8,90.06,1,170
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,1,73.6,81.99,1,165
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,2,76.0,79.83,1,166
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,3,64.8,70.16,1,149
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,4,56.8,82.06,1,168
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,5,41.6,92.08,1,181
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,6,23.2,95.01,1,188
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,7,0.0,94.9,0,174
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,8,55.2,81.76,1,172
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,9,61.6,85.9,1,159
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,10,76.8,86.23,1,177
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,11,37.6,87.34,1,173
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,12,46.4,86.07,1,170
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,13,1.6,89.65,1,177
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,14,44.0,87.66,1,174
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,15,34.4,93.89,1,182
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,16,93.6,47.97,1,129
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,17,58.4,85.36,1,162
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,18,88.8,43.04,1,125
+server,ablation (neo_ablation.py),fix-only-B3,neo1,1,19,16.8,95.31,1,183
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,0,0.0,31.43,0,157
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,1,0.0,67.97,0,222
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,2,0.8,65.72,1,221
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,3,0.0,65.41,0,191
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,4,0.0,55.62,0,210
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,5,0.0,65.75,0,224
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,6,0.8,79.24,1,245
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,7,0.0,41.86,0,175
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,8,0.0,46.8,0,183
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,9,0.0,32.39,0,157
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,10,79.2,68.18,1,224
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,11,0.0,56.32,0,201
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,12,0.0,63.53,0,215
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,13,0.0,51.08,0,193
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,14,1.6,71.46,1,224
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,15,1.6,68.48,1,230
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,16,92.8,30.1,1,148
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,17,1.6,48.67,1,165
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,18,86.4,23.93,1,143
+server,ablation (neo_ablation.py),fix-only-B3,sp,4,19,2.4,74.12,1,238
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,0,0.8,90.06,1,240
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,1,73.6,77.59,1,252
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,2,75.2,80.79,1,264
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,3,66.4,68.48,1,230
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,4,60.8,82.02,1,264
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,5,42.4,91.86,1,282
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,6,23.2,95.01,1,276
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,7,0.0,94.9,0,246
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,8,55.2,81.76,1,261
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,9,61.6,86.52,1,254
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,10,76.8,85.57,1,269
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,11,36.0,86.49,1,254
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,12,47.2,85.98,1,257
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,13,1.6,89.65,1,272
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,14,47.2,89.09,1,260
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,15,32.0,94.0,1,267
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,16,95.2,48.15,1,197
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,17,58.4,85.42,1,244
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,18,92.8,46.03,1,167
+server,ablation (neo_ablation.py),fix-only-B3dead,neo1,1,19,16.8,95.31,1,210
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,0,0.0,31.43,0,247
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,1,0.0,67.97,0,342
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,2,0.8,65.72,1,339
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,3,0.0,65.41,0,296
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,4,0.0,55.62,0,315
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,5,0.0,65.75,0,348
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,6,0.8,79.24,1,391
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,7,0.0,41.86,0,263
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,8,0.0,46.8,0,290
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,9,0.0,32.39,0,226
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,10,80.8,67.85,1,349
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,11,0.0,56.32,0,294
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,12,0.0,63.53,0,347
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,13,0.0,51.08,0,305
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,14,1.6,71.46,1,343
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,15,1.6,68.48,1,347
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,16,97.6,29.89,1,222
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,17,1.6,48.67,1,254
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,18,16.0,23.05,1,179
+server,ablation (neo_ablation.py),fix-only-B3dead,sp,4,19,2.4,74.12,1,266
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,0,11.2,94.71,1,184
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,1,47.2,90.67,1,195
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,2,21.6,91.67,1,191
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,3,15.2,90.15,1,168
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,4,64.8,81.78,1,179
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,5,74.4,73.21,1,166
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,6,55.2,90.94,1,182
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,7,38.4,90.06,1,183
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,8,15.2,93.25,1,183
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,9,0.8,90.77,1,193
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,10,2.4,95.72,1,208
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,11,60.0,89.7,1,180
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,12,20.0,89.15,1,193
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,13,31.2,90.22,1,182
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,14,76.0,82.5,1,195
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,15,57.6,86.31,1,183
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,16,57.6,84.04,1,181
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,17,68.0,86.44,1,180
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,18,97.6,23.77,1,121
+server,ablation (neo_ablation.py),fix-only-B4,neo1,1,19,47.2,86.41,1,186
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,0,0.0,35.58,0,168
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,1,0.0,56.59,0,244
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,2,1.6,67.94,1,230
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,3,0.0,38.03,0,173
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,4,0.0,43.25,0,213
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,5,0.0,43.9,0,185
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,6,0.0,63.18,0,221
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,7,0.0,39.29,0,201
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,8,0.0,43.65,0,191
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,9,0.0,49.16,0,196
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,10,0.8,62.07,1,254
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,11,0.8,48.61,1,202
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,12,0.0,62.45,0,222
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,13,0.0,47.11,0,201
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,14,0.0,62.63,0,234
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,15,0.0,60.55,0,217
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,16,0.0,40.76,0,176
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,17,0.0,48.86,0,222
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,18,18.4,18.23,1,137
+server,ablation (neo_ablation.py),fix-only-B4,sp,4,19,0.0,59.7,0,213
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,0,31.2,95.46,1,176
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,1,58.4,83.82,1,178
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,2,75.2,79.15,1,169
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,3,56.0,77.76,1,156
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,4,63.2,83.17,1,173
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,5,47.2,90.46,1,179
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,6,63.2,84.44,1,180
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,7,20.8,90.95,1,173
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,8,60.8,77.24,1,162
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,9,63.2,78.04,1,149
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,10,77.6,86.07,1,175
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,11,65.6,81.74,1,168
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,12,50.4,81.36,1,171
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,13,54.4,87.27,1,174
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,14,52.0,85.85,1,176
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,15,34.4,94.01,1,186
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,16,96.0,47.18,1,134
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,17,56.8,84.94,1,162
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,18,92.0,54.59,1,129
+server,ablation (neo_ablation.py),fix-only-B5,neo1,1,19,40.0,92.24,1,181
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,0,0.0,31.37,0,160
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,1,0.0,62.07,0,224
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,2,0.8,65.09,1,219
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,3,0.0,39.97,0,178
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,4,0.0,54.8,0,200
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,5,0.0,61.03,0,214
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,6,0.0,69.82,0,240
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,7,0.0,41.82,0,182
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,8,0.0,46.79,0,184
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,9,0.0,30.12,0,160
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,10,1.6,67.62,1,225
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,11,0.0,49.99,0,191
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,12,0.0,60.16,0,217
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,13,0.0,49.85,0,198
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,14,0.0,62.89,0,215
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,15,0.0,61.59,0,216
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,16,18.4,29.41,1,154
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,17,0.0,26.64,0,147
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,18,16.0,23.05,1,141
+server,ablation (neo_ablation.py),fix-only-B5,sp,4,19,0.0,70.76,0,243
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,0,30.4,95.41,1,172
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,1,58.4,85.63,1,177
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,2,74.4,78.19,1,171
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,3,56.0,77.53,1,158
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,4,59.2,85.48,1,174
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,5,46.4,91.11,1,184
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,6,66.4,82.54,1,173
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,7,20.8,90.95,1,171
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,8,62.4,73.81,1,162
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,9,63.2,80.32,1,146
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,10,77.6,86.35,1,174
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,11,67.2,80.41,1,165
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,12,48.8,80.81,1,168
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,13,53.6,85.47,1,177
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,14,51.2,86.99,1,179
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,15,33.6,93.62,1,178
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,16,96.0,44.33,1,128
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,17,56.8,84.37,1,161
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,18,91.2,43.27,1,128
+server,ablation (neo_ablation.py),fix-only-B6,neo1,1,19,39.2,93.27,1,180
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,0,0.0,31.37,0,158
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,1,0.0,62.07,0,216
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,2,0.8,65.09,1,221
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,3,0.0,39.97,0,171
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,4,0.0,54.8,0,203
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,5,0.0,61.03,0,222
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,6,0.0,69.82,0,231
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,7,0.0,41.82,0,175
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,8,0.0,46.79,0,192
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,9,0.0,30.12,0,160
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,10,1.6,67.62,1,235
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,11,0.0,49.99,0,190
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,12,0.0,60.16,0,215
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,13,0.0,49.85,0,190
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,14,0.0,62.89,0,225
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,15,0.0,61.59,0,226
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,16,18.4,29.41,1,151
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,17,0.0,26.64,0,147
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,18,16.0,23.05,1,141
+server,ablation (neo_ablation.py),fix-only-B6,sp,4,19,0.0,70.76,0,244
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,0,0.0,35.67,0,168
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,1,0.0,63.41,0,216
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,2,1.6,71.88,1,234
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,3,0.0,67.09,0,218
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,4,0.0,43.25,0,189
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,5,0.0,52.82,0,198
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,6,1.6,79.05,1,254
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,7,0.0,39.3,0,179
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,8,0.0,43.65,0,179
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,9,0.0,51.07,0,198
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,10,3.2,71.06,1,228
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,11,0.8,52.29,1,202
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,12,0.0,71.7,0,240
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,13,0.8,57.56,1,208
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,14,79.2,67.54,1,220
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,15,3.2,77.66,1,229
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,16,0.0,40.78,0,176
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,17,0.8,57.06,1,201
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,18,97.6,18.59,1,133
+server,"ablation, B4 before 90766f5",fix-all-but-B1,sp,4,19,2.4,71.19,1,234
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,0,0.0,49.72,0,180
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,1,0.0,64.06,0,224
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,2,1.6,72.08,1,235
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,3,3.2,66.04,1,208
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,4,0.0,49.85,0,197
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,5,0.0,56.53,0,213
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,6,1.6,77.81,1,248
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,7,1.6,43.97,1,180
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,8,0.0,52.74,0,192
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,9,0.8,50.64,1,213
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,10,1.6,70.44,1,228
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,11,0.8,64.55,1,207
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,12,1.6,72.03,1,254
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,13,0.0,59.09,0,202
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,14,76.0,69.39,1,224
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,15,46.4,70.84,1,225
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,16,0.0,55.74,0,197
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,17,0.8,61.17,1,208
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,18,97.6,18.89,1,136
+server,"ablation, B4 before 90766f5",fix-all-but-B2,sp,4,19,0.8,71.75,1,226
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,0,0.0,35.59,0,177
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,1,0.8,56.64,1,215
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,2,1.6,67.96,1,235
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,3,1.6,38.03,1,187
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,4,0.0,43.25,0,191
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,5,0.0,43.9,0,198
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,6,0.0,63.83,0,222
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,7,0.0,39.29,0,177
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,8,0.0,43.65,0,195
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,9,0.8,49.17,1,208
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,10,4.0,63.19,1,226
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,11,0.8,48.62,1,197
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,12,0.8,62.48,1,240
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,13,0.8,47.11,1,194
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,14,0.0,62.69,0,235
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,15,0.0,60.6,0,227
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,16,0.0,40.76,0,187
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,17,0.0,48.86,0,200
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,18,97.6,18.24,1,138
+server,"ablation, B4 before 90766f5",fix-all-but-B3,sp,4,19,5.6,59.82,1,217
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,0,20.0,92.46,1,178
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,1,43.2,92.38,1,188
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,2,4.8,94.08,1,194
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,3,26.4,86.57,1,165
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,4,20.8,93.36,1,185
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,5,74.4,71.31,1,161
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,6,59.2,88.76,1,177
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,7,40.0,89.51,1,178
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,8,40.0,91.57,1,178
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,9,0.8,93.7,1,195
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,10,32.8,93.5,1,190
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,11,20.8,92.34,1,180
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,12,32.0,89.52,1,188
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,13,30.4,90.1,1,178
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,14,76.0,83.38,1,173
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,15,5.6,91.91,1,191
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,16,2.4,93.05,1,186
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,17,20.8,93.4,1,186
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,18,97.6,36.03,1,123
+server,"ablation, B4 before 90766f5",fix-only-B4,neo1,1,19,47.2,85.13,1,178
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,0,0.0,35.58,0,171
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,1,0.0,56.59,0,215
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,2,1.6,67.94,1,227
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,3,0.0,38.03,0,175
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,4,0.0,43.25,0,179
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,5,0.0,43.9,0,181
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,6,0.0,63.18,0,217
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,7,0.0,39.29,0,171
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,8,0.0,43.65,0,180
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,9,0.0,49.16,0,192
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,10,0.8,62.07,1,215
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,11,0.8,48.61,1,199
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,12,0.0,62.45,0,226
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,13,0.0,47.11,0,192
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,14,0.0,62.63,0,221
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,15,0.0,60.55,0,223
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,16,0.0,40.76,0,173
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,17,0.0,48.86,0,198
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,18,18.4,18.23,1,134
+server,"ablation, B4 before 90766f5",fix-only-B4,sp,4,19,0.0,59.7,0,211
+server,authors' code,,eigen,4,3,0.0,73.08,0,1529
+server,authors' code,,neo,4,0,40.8,93.28,1,239
+server,authors' code,,neo,4,1,39.2,90.8,1,267
+server,authors' code,,neo,4,2,68.0,91.34,1,272
+server,authors' code,,neo,4,3,76.8,59.76,1,192
+server,authors' code,,neo,4,4,61.6,86.36,1,247
+server,authors' code,,neo,4,5,28.8,93.12,1,277
+server,authors' code,,neo,4,6,76.0,84.91,1,270
+server,authors' code,,neo,4,7,12.8,96.81,1,252
+server,authors' code,,neo,4,8,38.4,94.24,1,262
+server,authors' code,,neo,4,9,27.2,96.17,1,236
+server,authors' code,,neo,4,10,73.6,84.87,1,263
+server,authors' code,,neo,4,11,46.4,89.45,1,248
+server,authors' code,,neo,4,12,42.4,93.9,1,263
+server,authors' code,,neo,4,13,47.2,91.11,1,253
+server,authors' code,,neo,4,14,57.6,92.49,1,262
+server,authors' code,,neo,4,15,32.8,95.63,1,274
+server,authors' code,,neo,4,16,92.8,53.14,1,175
+server,authors' code,,neo,4,17,52.8,90.67,1,234
+server,authors' code,,neo,4,18,93.6,43.8,1,160
+server,authors' code,,neo,4,19,0.8,95.25,1,272
+server,authors' code,,neo,4,20,60.8,88.7,1,253
+server,authors' code,,neo,4,21,67.2,84.44,1,251
+server,authors' code,,neo,4,22,56.8,91.46,1,275
+server,authors' code,,neo,4,23,0.8,94.28,1,286
+server,authors' code,,neo,4,24,39.2,95.51,1,255
+server,authors' code,,neo,4,25,36.8,94.51,1,250
+server,authors' code,,neo,4,26,45.6,94.09,1,275
+server,authors' code,,neo,4,27,72.8,89.65,1,267
+server,authors' code,,neo,4,28,66.4,81.76,1,238
+server,authors' code,,neo,4,29,46.4,83.15,1,243
+server,authors' code,,neo,4,30,17.6,96.54,1,270
+server,authors' code,,neo,4,31,68.8,87.3,1,251
+server,authors' code,,neo,4,32,90.4,63.74,1,209
+server,authors' code,,neo,4,33,36.8,92.65,1,234
+server,authors' code,,neo,4,34,53.6,89.56,1,252
+server,authors' code,,neo,4,35,75.2,84.21,1,258
+server,authors' code,,neo,4,36,32.8,93.18,1,242
+server,authors' code,,neo,4,37,16.8,95.27,1,258
+server,authors' code,,neo,4,38,50.4,90.15,1,245
+server,authors' code,,neo,4,39,12.0,96.25,1,265
+server,authors' code,,neo,4,40,50.4,91.03,1,252
+server,authors' code,,neo,4,41,59.2,91.33,1,257
+server,authors' code,,neo,4,42,65.6,87.17,1,263
+server,authors' code,,neo,4,43,78.4,84.66,1,267
+server,authors' code,,neo,4,44,32.0,93.48,1,236
+server,authors' code,,neo,4,45,60.0,91.59,1,264
+server,authors' code,,neo,4,46,54.4,90.57,1,275
+server,authors' code,,neo,4,47,44.0,93.18,1,246
+server,authors' code,,neo,4,48,92.0,67.25,1,208
+server,authors' code,,neo,4,49,93.6,62.33,1,203
+server,authors' code,,neo,4,50,47.2,91.06,1,257
+server,authors' code,,neo,4,51,0.8,96.32,1,261
+server,authors' code,,neo,4,52,78.4,78.76,1,231
+server,authors' code,,neo,4,53,51.2,91.44,1,250
+server,authors' code,,neo,4,54,72.0,78.21,1,229
+server,authors' code,,neo,4,55,80.0,76.34,1,236
+server,authors' code,,neo,4,56,0.0,95.36,0,282
+server,authors' code,,neo,4,57,76.8,81.86,1,261
+server,authors' code,,neo,4,58,48.0,89.94,1,247
+server,authors' code,,neo,4,59,37.6,93.15,1,260
+server,authors' code,,neo,4,60,52.0,90.34,1,267
+server,authors' code,,neo,4,61,84.0,66.91,1,209
+server,authors' code,,neo,4,62,63.2,90.84,1,265
+server,authors' code,,neo,4,63,76.0,76.91,1,222
+server,authors' code,,neo,4,64,80.8,82.18,1,240
+server,authors' code,,neo,4,65,48.8,85.81,1,237
+server,authors' code,,neo,4,66,36.8,94.83,1,268
+server,authors' code,,neo,4,67,59.2,90.8,1,260
+server,authors' code,,neo,4,68,40.0,90.9,1,264
+server,authors' code,,neo,4,69,25.6,95.27,1,268
+server,authors' code,,neo,4,70,19.2,90.82,1,228
+server,authors' code,,neo,4,71,17.6,95.68,1,262
+server,authors' code,,neo,4,72,0.8,96.77,1,267
+server,authors' code,,neo,4,73,33.6,93.28,1,265
+server,authors' code,,neo,4,74,78.4,81.24,1,253
+server,authors' code,,neo,4,75,73.6,83.87,1,246
+server,authors' code,,neo,4,76,67.2,81.56,1,224
+server,authors' code,,neo,4,77,30.4,96.81,1,262
+server,authors' code,,neo,4,78,58.4,82.6,1,241
+server,authors' code,,neo,4,79,55.2,91.44,1,257
+server,authors' code,,neo,4,80,62.4,84.55,1,255
+server,authors' code,,neo,4,81,65.6,74.14,1,227
+server,authors' code,,neo,4,82,2.4,96.99,1,274
+server,authors' code,,neo,4,83,55.2,86.68,1,262
+server,authors' code,,neo,4,84,12.0,97.32,1,285
+server,authors' code,,neo,4,85,48.0,90.42,1,263
+server,authors' code,,neo,4,86,72.8,84.78,1,251
+server,authors' code,,neo,4,87,52.8,91.27,1,267
+server,authors' code,,neo,4,88,60.8,75.72,1,209
+server,authors' code,,neo,4,89,88.8,70.2,1,211
+server,authors' code,,neo,4,90,52.8,87.14,1,260
+server,authors' code,,neo,4,91,1.6,95.86,1,273
+server,authors' code,,neo,4,92,64.8,84.48,1,238
+server,authors' code,,neo,4,93,45.6,87.55,1,255
+server,authors' code,,neo,4,94,41.6,92.11,1,254
+server,authors' code,,neo,4,95,45.6,94.22,1,258
+server,authors' code,,neo,4,96,10.4,96.68,1,265
+server,authors' code,,neo,4,97,69.6,83.56,1,240
+server,authors' code,,neo,4,98,0.0,95.62,0,237
+server,authors' code,,neo,4,99,48.0,90.64,1,244
+server,authors' code,,neo1,1,0,30.4,95.41,1,179
+server,authors' code,,neo1,1,1,58.4,85.63,1,182
+server,authors' code,,neo1,1,2,74.4,78.19,1,177
+server,authors' code,,neo1,1,3,56.0,77.53,1,166
+server,authors' code,,neo1,1,4,59.2,85.48,1,175
+server,authors' code,,neo1,1,5,46.4,91.11,1,190
+server,authors' code,,neo1,1,6,66.4,82.54,1,179
+server,authors' code,,neo1,1,7,20.8,90.95,1,174
+server,authors' code,,neo1,1,8,62.4,73.81,1,163
+server,authors' code,,neo1,1,9,63.2,80.32,1,150
+server,authors' code,,neo1,1,10,77.6,86.35,1,184
+server,authors' code,,neo1,1,11,67.2,80.41,1,168
+server,authors' code,,neo1,1,12,48.8,80.81,1,175
+server,authors' code,,neo1,1,13,53.6,85.47,1,182
+server,authors' code,,neo1,1,14,51.2,86.99,1,183
+server,authors' code,,neo1,1,15,33.6,93.62,1,185
+server,authors' code,,neo1,1,16,96.0,44.33,1,133
+server,authors' code,,neo1,1,17,56.8,84.37,1,168
+server,authors' code,,neo1,1,18,91.2,43.27,1,126
+server,authors' code,,neo1,1,19,39.2,93.27,1,186
+server,authors' code,,neo1,1,20,52.8,86.27,1,179
+server,authors' code,,neo1,1,21,68.0,76.33,1,171
+server,authors' code,,neo1,1,22,51.2,90.46,1,183
+server,authors' code,,neo1,1,23,16.8,91.44,1,181
+server,authors' code,,neo1,1,24,34.4,94.29,1,181
+server,authors' code,,neo1,1,25,15.2,93.61,1,184
+server,authors' code,,neo1,1,26,31.2,96.05,1,188
+server,authors' code,,neo1,1,27,56.0,89.33,1,189
+server,authors' code,,neo1,1,28,45.6,89.14,1,175
+server,authors' code,,neo1,1,29,27.2,90.12,1,181
+server,authors' code,,neo1,1,30,52.0,83.83,1,178
+server,authors' code,,neo1,1,31,76.8,73.56,1,166
+server,authors' code,,neo1,1,32,88.8,60.79,1,155
+server,authors' code,,neo1,1,33,50.4,91.4,1,176
+server,authors' code,,neo1,1,34,72.0,75.45,1,167
+server,authors' code,,neo1,1,35,79.2,75.36,1,170
+server,authors' code,,neo1,1,36,54.4,84.66,1,170
+server,authors' code,,neo1,1,37,20.0,92.21,1,180
+server,authors' code,,neo1,1,38,0.8,95.18,1,182
+server,authors' code,,neo1,1,39,57.6,78.16,1,166
+server,authors' code,,neo1,1,40,19.2,94.24,1,179
+server,authors' code,,neo1,1,41,47.2,91.75,1,178
+server,authors' code,,neo1,1,42,0.0,94.57,0,192
+server,authors' code,,neo1,1,43,57.6,86.43,1,184
+server,authors' code,,neo1,1,44,16.0,95.83,1,179
+server,authors' code,,neo1,1,45,1.6,91.89,1,182
+server,authors' code,,neo1,1,46,1.6,91.99,1,184
+server,authors' code,,neo1,1,47,44.8,91.42,1,176
+server,authors' code,,neo1,1,48,92.0,59.59,1,148
+server,authors' code,,neo1,1,49,93.6,64.03,1,146
+server,authors' code,,neo1,1,50,46.4,89.18,1,185
+server,authors' code,,neo1,1,51,4.0,95.0,1,184
+server,authors' code,,neo1,1,52,76.0,72.85,1,163
+server,authors' code,,neo1,1,53,51.2,87.78,1,180
+server,authors' code,,neo1,1,54,70.4,73.57,1,164
+server,authors' code,,neo1,1,55,80.8,74.16,1,168
+server,authors' code,,neo1,1,56,46.4,88.52,1,185
+server,authors' code,,neo1,1,57,69.6,83.81,1,180
+server,authors' code,,neo1,1,58,59.2,80.99,1,161
+server,authors' code,,neo1,1,59,67.2,84.05,1,174
+server,authors' code,,neo1,1,60,16.0,93.59,1,183
+server,authors' code,,neo1,1,61,68.0,69.8,1,156
+server,authors' code,,neo1,1,62,52.0,91.62,1,185
+server,authors' code,,neo1,1,63,69.6,80.25,1,168
+server,authors' code,,neo1,1,64,80.0,78.98,1,170
+server,authors' code,,neo1,1,65,65.6,77.5,1,167
+server,authors' code,,neo1,1,66,44.0,91.53,1,187
+server,authors' code,,neo1,1,67,50.4,87.21,1,177
+server,authors' code,,neo1,1,68,67.2,78.34,1,173
+server,authors' code,,neo1,1,69,1.6,95.85,1,185
+server,authors' code,,neo1,1,70,18.4,89.7,1,163
+server,authors' code,,neo1,1,71,40.0,93.59,1,184
+server,authors' code,,neo1,1,72,2.4,92.69,1,193
+server,authors' code,,neo1,1,73,54.4,74.21,1,168
+server,authors' code,,neo1,1,74,55.2,82.74,1,172
+server,authors' code,,neo1,1,75,77.6,73.56,1,163
+server,authors' code,,neo1,1,76,65.6,78.35,1,159
+server,authors' code,,neo1,1,77,0.0,84.64,0,172
+server,authors' code,,neo1,1,78,0.0,93.01,0,180
+server,authors' code,,neo1,1,79,50.4,87.11,1,178
+server,authors' code,,neo1,1,80,3.2,94.08,1,184
+server,authors' code,,neo1,1,81,75.2,75.41,1,165
+server,authors' code,,neo1,1,82,59.2,87.01,1,182
+server,authors' code,,neo1,1,83,17.6,89.72,1,175
+server,authors' code,,neo1,1,84,53.6,87.14,1,183
+server,authors' code,,neo1,1,85,0.8,87.15,1,179
+server,authors' code,,neo1,1,86,74.4,76.89,1,171
+server,authors' code,,neo1,1,87,39.2,91.75,1,183
+server,authors' code,,neo1,1,88,18.4,91.89,1,160
+server,authors' code,,neo1,1,89,92.8,64.43,1,151
+server,authors' code,,neo1,1,90,59.2,87.51,1,183
+server,authors' code,,neo1,1,91,56.8,80.31,1,175
+server,authors' code,,neo1,1,92,45.6,92.05,1,188
+server,authors' code,,neo1,1,93,28.0,87.19,1,181
+server,authors' code,,neo1,1,94,52.0,87.49,1,173
+server,authors' code,,neo1,1,95,34.4,91.29,1,178
+server,authors' code,,neo1,1,96,21.6,95.97,1,182
+server,authors' code,,neo1,1,97,70.4,83.08,1,177
+server,authors' code,,neo1,1,98,0.0,91.49,0,174
+server,authors' code,,neo1,1,99,27.2,92.34,1,178
+server,authors' code,,qlnov,4,0,0.0,14.65,0,94
+server,authors' code,,qlnov,4,1,0.0,26.45,0,95
+server,authors' code,,qlnov,4,2,0.0,28.93,0,94
+server,authors' code,,qlnov,4,3,0.0,17.82,0,93
+server,authors' code,,qlnov,4,4,0.0,24.37,0,97
+server,authors' code,,qlnov,4,5,0.0,16.16,0,95
+server,authors' code,,qlnov,4,6,0.0,33.99,0,94
+server,authors' code,,qlnov,4,7,0.0,22.72,0,96
+server,authors' code,,qlnov,4,8,0.0,26.06,0,97
+server,authors' code,,qlnov,4,9,0.0,18.03,0,90
+server,authors' code,,qlnov,4,10,0.0,22.18,0,93
+server,authors' code,,qlnov,4,11,0.0,26.44,0,93
+server,authors' code,,qlnov,4,12,0.0,29.75,0,96
+server,authors' code,,qlnov,4,13,0.0,14.53,0,94
+server,authors' code,,qlnov,4,14,0.0,22.5,0,96
+server,authors' code,,qlnov,4,15,0.0,22.84,0,93
+server,authors' code,,qlnov,4,16,0.0,21.89,0,93
+server,authors' code,,qlnov,4,17,0.0,20.81,0,92
+server,authors' code,,qlnov,4,18,0.0,19.81,0,93
+server,authors' code,,qlnov,4,19,0.0,26.81,0,94
+server,authors' code,,sp,4,0,0.0,31.37,0,156
+server,authors' code,,sp,4,1,0.0,62.07,0,222
+server,authors' code,,sp,4,2,0.8,65.09,1,223
+server,authors' code,,sp,4,3,0.0,39.97,0,172
+server,authors' code,,sp,4,4,0.0,54.8,0,201
+server,authors' code,,sp,4,5,0.0,61.03,0,222
+server,authors' code,,sp,4,6,0.0,69.82,0,242
+server,authors' code,,sp,4,7,0.0,41.82,0,177
+server,authors' code,,sp,4,8,0.0,46.79,0,185
+server,authors' code,,sp,4,9,0.0,30.12,0,156
+server,authors' code,,sp,4,10,1.6,67.62,1,227
+server,authors' code,,sp,4,11,0.0,49.99,0,194
+server,authors' code,,sp,4,12,0.0,60.16,0,214
+server,authors' code,,sp,4,13,0.0,49.85,0,193
+server,authors' code,,sp,4,14,0.0,62.89,0,226
+server,authors' code,,sp,4,15,0.0,61.59,0,217
+server,authors' code,,sp,4,16,18.4,29.41,1,157
+server,authors' code,,sp,4,17,0.0,26.64,0,154
+server,authors' code,,sp,4,18,16.0,23.05,1,147
+server,authors' code,,sp,4,19,0.0,70.76,0,238
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,0,16.0,96.44,1,256
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,1,44.8,92.62,1,272
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,2,60.8,91.09,1,272
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,3,43.2,89.17,1,240
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,4,79.2,70.64,1,225
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,5,71.2,80.8,1,235
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,6,76.0,84.36,1,253
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,7,15.2,94.01,1,258
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,8,36.0,91.88,1,268
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,9,0.0,96.47,0,274
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,10,6.4,98.16,1,291
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,11,40.8,93.93,1,295
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,12,36.8,95.04,1,285
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,13,36.0,96.03,1,273
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,14,71.2,87.58,1,266
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,15,19.2,95.95,1,288
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,16,72.8,78.95,1,228
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,17,73.6,78.34,1,247
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,18,97.6,41.42,1,153
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,19,72.0,82.1,1,265
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,20,23.2,96.51,1,276
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,21,58.4,87.89,1,266
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,22,51.2,92.33,1,272
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,23,39.2,95.1,1,280
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,24,24.8,94.94,1,279
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,25,32.0,95.37,1,268
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,26,3.2,96.59,1,284
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,27,80.0,81.77,1,254
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,28,55.2,90.32,1,296
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,29,16.8,95.43,1,275
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,30,65.6,87.51,1,264
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,31,79.2,77.66,1,238
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,32,18.4,95.84,1,284
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,33,12.8,96.53,1,247
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,34,56.0,92.95,1,267
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,35,71.2,88.47,1,267
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,36,39.2,92.48,1,241
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,37,17.6,97.89,1,268
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,38,51.2,94.64,1,280
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,39,77.6,73.2,1,231
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,40,36.0,95.03,1,253
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,41,73.6,81.43,1,232
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,42,44.8,94.06,1,273
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,43,38.4,96.13,1,277
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,44,19.2,97.86,1,261
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,45,14.4,92.06,1,272
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,46,58.4,91.18,1,253
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,47,39.2,94.35,1,251
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,48,92.8,63.86,1,207
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,49,77.6,80.49,1,256
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,50,61.6,86.99,1,253
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,51,4.0,97.67,1,293
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,52,43.2,93.87,1,260
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,53,75.2,79.87,1,234
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,54,69.6,81.06,1,244
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,55,63.2,89.06,1,267
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,56,54.4,93.62,1,283
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,57,66.4,89.62,1,266
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,58,51.2,91.91,1,253
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,59,72.0,79.74,1,241
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,60,21.6,96.91,1,279
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,61,63.2,87.6,1,259
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,62,78.4,80.12,1,248
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,63,38.4,95.52,1,279
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,64,58.4,88.47,1,266
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,65,62.4,84.56,1,241
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,66,56.8,89.94,1,272
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,67,73.6,84.64,1,253
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,68,79.2,79.43,1,249
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,69,74.4,78.52,1,245
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,70,39.2,95.29,1,261
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,71,38.4,95.41,1,268
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,72,49.6,92.81,1,272
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,73,65.6,84.76,1,252
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,74,32.8,95.5,1,281
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,75,36.0,92.95,1,279
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,76,71.2,85.17,1,237
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,77,70.4,85.91,1,255
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,78,60.0,86.2,1,256
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,79,52.0,92.46,1,277
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,80,73.6,80.97,1,252
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,81,53.6,91.86,1,259
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,82,25.6,93.98,1,261
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,83,44.0,92.2,1,294
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,84,52.8,87.42,1,253
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,85,57.6,92.26,1,274
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,86,88.0,66.1,1,223
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,87,27.2,96.15,1,269
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,88,36.0,94.32,1,247
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,89,76.8,87.24,1,259
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,90,58.4,88.98,1,266
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,91,73.6,80.87,1,251
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,92,0.0,95.19,0,268
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,93,33.6,93.85,1,265
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,94,38.4,91.76,1,246
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,95,40.8,93.99,1,251
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,96,16.0,96.18,1,267
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,97,69.6,88.3,1,270
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,98,36.8,94.74,1,270
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,99,69.6,81.97,1,220
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,0,0.8,93.34,1,181
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,1,56.0,87.52,1,191
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,2,68.0,86.39,1,189
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,3,10.4,79.31,1,164
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,4,54.4,91.22,1,180
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,5,65.6,80.32,1,167
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,6,60.0,86.15,1,188
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,7,37.6,89.67,1,177
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,8,76.8,67.2,1,155
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,9,0.0,92.46,0,193
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,10,14.4,94.56,1,206
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,11,1.6,87.96,1,189
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,12,47.2,91.88,1,188
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,13,30.4,94.19,1,183
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,14,75.2,85.91,1,177
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,15,28.8,89.09,1,191
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,16,64.0,78.48,1,168
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,17,2.4,93.23,1,203
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,18,97.6,37.23,1,125
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,19,24.8,91.93,1,191
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,20,0.0,93.14,0,204
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,21,24.8,85.64,1,179
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,22,1.6,94.91,1,220
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,23,79.2,78.3,1,173
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,24,40.0,90.54,1,172
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,25,58.4,85.76,1,178
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,26,60.8,81.1,1,176
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,27,59.2,88.28,1,187
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,28,33.6,94.7,1,186
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,29,0.0,90.05,0,195
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,30,17.6,88.78,1,185
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,31,79.2,75.51,1,173
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,32,1.6,90.36,1,191
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,33,0.0,93.88,0,190
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,34,2.4,95.6,1,188
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,35,48.0,91.62,1,193
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,36,0.0,90.43,0,180
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,37,0.8,88.08,1,193
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,38,68.0,90.01,1,180
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,39,35.2,79.51,1,168
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,40,13.6,96.91,1,185
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,41,77.6,65.26,1,156
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,42,1.6,88.59,1,193
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,43,9.6,93.34,1,188
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,44,0.8,94.78,1,188
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,45,13.6,93.85,1,194
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,46,79.2,69.95,1,154
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,47,39.2,87.56,1,178
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,48,92.8,57.89,1,150
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,49,76.8,76.78,1,170
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,50,16.0,89.68,1,180
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,51,72.8,89.01,1,184
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,52,0.8,75.46,1,177
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,53,57.6,84.38,1,176
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,54,15.2,93.42,1,192
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,55,21.6,93.08,1,186
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,56,50.4,89.45,1,185
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,57,2.4,93.21,1,200
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,58,4.0,93.38,1,180
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,59,75.2,76.4,1,166
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,60,55.2,86.43,1,177
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,61,56.0,80.75,1,172
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,62,1.6,94.46,1,196
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,63,75.2,85.32,1,181
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,64,42.4,90.96,1,183
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,65,36.8,89.0,1,181
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,66,0.0,94.32,0,189
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,67,52.0,86.83,1,178
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,68,52.8,90.89,1,189
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,69,36.8,86.93,1,178
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,70,59.2,84.85,1,182
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,71,73.6,79.12,1,167
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,72,41.6,89.46,1,192
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,73,66.4,83.55,1,175
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,74,2.4,93.06,1,200
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,75,0.0,89.77,0,183
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,76,58.4,89.54,1,178
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,77,72.0,82.46,1,174
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,78,4.0,96.79,1,197
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,79,58.4,84.11,1,179
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,80,73.6,81.44,1,173
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,81,0.0,93.66,0,195
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,82,40.8,91.58,1,188
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,83,19.2,93.63,1,201
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,84,35.2,84.64,1,173
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,85,0.8,95.65,1,190
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,86,88.0,63.72,1,159
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,87,0.8,93.44,1,193
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,88,17.6,94.43,1,182
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,89,50.4,92.24,1,193
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,90,19.2,92.23,1,191
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,91,73.6,77.87,1,174
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,92,0.8,91.44,1,178
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,93,9.6,95.07,1,191
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,94,67.2,87.31,1,171
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,95,0.0,91.3,0,181
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,96,16.8,94.92,1,186
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,97,56.0,84.24,1,177
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,98,20.0,94.96,1,191
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,99,51.2,89.16,1,169
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,0,0.0,14.63,0,114
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,1,0.0,30.24,0,127
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,2,0.0,23.12,0,114
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,3,0.0,22.28,0,113
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,4,0.0,16.67,0,113
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,5,0.0,20.18,0,112
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,6,0.0,20.02,0,113
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,7,0.0,19.06,0,114
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,8,0.0,13.05,0,114
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,9,0.0,18.25,0,138
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,10,0.0,28.82,0,136
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,11,0.0,21.67,0,135
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,12,0.0,21.89,0,118
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,13,0.0,21.53,0,110
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,14,0.0,19.36,0,109
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,15,0.0,15.35,0,112
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,16,0.0,22.7,0,110
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,17,0.0,20.67,0,112
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,18,0.0,12.7,0,107
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,19,0.0,20.96,0,111
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,0,0.0,57.49,0,192
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,1,1.6,59.04,1,221
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,2,4.8,71.94,1,252
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,3,12.0,72.3,1,205
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,4,0.8,49.02,1,209
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,5,0.0,53.64,0,206
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,6,0.0,77.6,0,243
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,7,0.8,43.72,1,183
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,8,0.0,57.91,0,225
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,9,0.0,50.91,0,215
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,10,3.2,70.11,1,232
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,11,1.6,62.99,1,201
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,12,1.6,73.72,1,244
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,13,0.0,55.92,0,237
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,14,79.2,66.59,1,226
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,15,26.4,75.91,1,268
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,16,2.4,52.82,1,193
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,17,0.0,56.64,0,241
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,18,97.6,19.07,1,136
+server,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,19,0.8,68.34,1,227
+server,"corrected code, B4 before 90766f5",,neo,4,0,16.0,96.52,1,266
+server,"corrected code, B4 before 90766f5",,neo,4,1,44.8,92.49,1,285
+server,"corrected code, B4 before 90766f5",,neo,4,2,60.8,89.43,1,291
+server,"corrected code, B4 before 90766f5",,neo,4,3,43.2,89.04,1,249
+server,"corrected code, B4 before 90766f5",,neo,4,4,79.2,67.48,1,218
+server,"corrected code, B4 before 90766f5",,neo,4,5,71.2,82.11,1,244
+server,"corrected code, B4 before 90766f5",,neo,4,6,76.0,84.83,1,291
+server,"corrected code, B4 before 90766f5",,neo,4,7,15.2,94.13,1,250
+server,"corrected code, B4 before 90766f5",,neo,4,8,36.0,91.96,1,288
+server,"corrected code, B4 before 90766f5",,neo,4,9,0.0,96.47,0,312
+server,"corrected code, B4 before 90766f5",,neo,4,10,6.4,98.16,1,329
+server,"corrected code, B4 before 90766f5",,neo,4,11,40.8,94.36,1,285
+server,"corrected code, B4 before 90766f5",,neo,4,12,36.8,95.29,1,304
+server,"corrected code, B4 before 90766f5",,neo,4,13,36.0,96.48,1,269
+server,"corrected code, B4 before 90766f5",,neo,4,14,71.2,88.0,1,258
+server,"corrected code, B4 before 90766f5",,neo,4,15,19.2,95.85,1,268
+server,"corrected code, B4 before 90766f5",,neo,4,16,72.8,84.03,1,224
+server,"corrected code, B4 before 90766f5",,neo,4,17,73.6,80.45,1,233
+server,"corrected code, B4 before 90766f5",,neo,4,18,97.6,41.42,1,155
+server,"corrected code, B4 before 90766f5",,neo,4,19,72.0,83.12,1,255
+server,"corrected code, B4 before 90766f5",,neo,4,20,23.2,96.52,1,286
+server,"corrected code, B4 before 90766f5",,neo,4,21,58.4,88.0,1,271
+server,"corrected code, B4 before 90766f5",,neo,4,22,51.2,92.63,1,284
+server,"corrected code, B4 before 90766f5",,neo,4,23,39.2,95.13,1,279
+server,"corrected code, B4 before 90766f5",,neo,4,24,24.8,94.78,1,244
+server,"corrected code, B4 before 90766f5",,neo,4,25,32.0,95.25,1,269
+server,"corrected code, B4 before 90766f5",,neo,4,26,3.2,96.59,1,273
+server,"corrected code, B4 before 90766f5",,neo,4,27,80.0,85.1,1,270
+server,"corrected code, B4 before 90766f5",,neo,4,28,55.2,90.95,1,257
+server,"corrected code, B4 before 90766f5",,neo,4,29,16.8,95.41,1,269
+server,"corrected code, B4 before 90766f5",,neo,4,30,65.6,84.96,1,257
+server,"corrected code, B4 before 90766f5",,neo,4,31,79.2,79.14,1,237
+server,"corrected code, B4 before 90766f5",,neo,4,32,18.4,96.07,1,278
+server,"corrected code, B4 before 90766f5",,neo,4,33,12.8,96.48,1,250
+server,"corrected code, B4 before 90766f5",,neo,4,34,56.0,91.84,1,263
+server,"corrected code, B4 before 90766f5",,neo,4,35,71.2,86.38,1,261
+server,"corrected code, B4 before 90766f5",,neo,4,36,39.2,92.65,1,244
+server,"corrected code, B4 before 90766f5",,neo,4,37,17.6,97.85,1,268
+server,"corrected code, B4 before 90766f5",,neo,4,38,51.2,94.66,1,270
+server,"corrected code, B4 before 90766f5",,neo,4,39,77.6,76.5,1,242
+server,"corrected code, B4 before 90766f5",,neo,4,40,36.0,94.51,1,289
+server,"corrected code, B4 before 90766f5",,neo,4,41,73.6,82.16,1,232
+server,"corrected code, B4 before 90766f5",,neo,4,42,44.8,94.01,1,277
+server,"corrected code, B4 before 90766f5",,neo,4,43,38.4,96.11,1,277
+server,"corrected code, B4 before 90766f5",,neo,4,44,19.2,97.84,1,258
+server,"corrected code, B4 before 90766f5",,neo,4,45,14.4,91.91,1,258
+server,"corrected code, B4 before 90766f5",,neo,4,46,58.4,86.66,1,246
+server,"corrected code, B4 before 90766f5",,neo,4,47,39.2,94.08,1,256
+server,"corrected code, B4 before 90766f5",,neo,4,48,92.8,63.86,1,214
+server,"corrected code, B4 before 90766f5",,neo,4,49,77.6,82.38,1,241
+server,"corrected code, B4 before 90766f5",,neo,4,50,61.6,87.56,1,250
+server,"corrected code, B4 before 90766f5",,neo,4,51,4.0,97.67,1,285
+server,"corrected code, B4 before 90766f5",,neo,4,52,43.2,93.8,1,268
+server,"corrected code, B4 before 90766f5",,neo,4,53,75.2,77.48,1,246
+server,"corrected code, B4 before 90766f5",,neo,4,54,69.6,82.79,1,253
+server,"corrected code, B4 before 90766f5",,neo,4,55,63.2,88.02,1,268
+server,"corrected code, B4 before 90766f5",,neo,4,56,54.4,93.85,1,300
+server,"corrected code, B4 before 90766f5",,neo,4,57,66.4,88.92,1,263
+server,"corrected code, B4 before 90766f5",,neo,4,58,51.2,91.95,1,249
+server,"corrected code, B4 before 90766f5",,neo,4,59,72.0,79.64,1,237
+server,"corrected code, B4 before 90766f5",,neo,4,60,21.6,96.88,1,266
+server,"corrected code, B4 before 90766f5",,neo,4,61,63.2,86.11,1,259
+server,"corrected code, B4 before 90766f5",,neo,4,62,78.4,80.97,1,264
+server,"corrected code, B4 before 90766f5",,neo,4,63,38.4,95.46,1,295
+server,"corrected code, B4 before 90766f5",,neo,4,64,58.4,89.58,1,297
+server,"corrected code, B4 before 90766f5",,neo,4,65,62.4,84.28,1,278
+server,"corrected code, B4 before 90766f5",,neo,4,66,56.8,89.11,1,308
+server,"corrected code, B4 before 90766f5",,neo,4,67,73.6,83.2,1,306
+server,"corrected code, B4 before 90766f5",,neo,4,68,79.2,82.0,1,294
+server,"corrected code, B4 before 90766f5",,neo,4,69,74.4,82.42,1,305
+server,"corrected code, B4 before 90766f5",,neo,4,70,39.2,95.59,1,324
+server,"corrected code, B4 before 90766f5",,neo,4,71,38.4,95.12,1,368
+server,"corrected code, B4 before 90766f5",,neo,4,72,49.6,92.3,1,386
+server,"corrected code, B4 before 90766f5",,neo,4,73,65.6,83.98,1,374
+server,"corrected code, B4 before 90766f5",,neo,4,74,32.8,95.51,1,429
+server,"corrected code, B4 before 90766f5",,neo,4,75,36.0,93.52,1,407
+server,"corrected code, B4 before 90766f5",,neo,4,76,71.2,86.12,1,371
+server,"corrected code, B4 before 90766f5",,neo,4,77,70.4,85.71,1,395
+server,"corrected code, B4 before 90766f5",,neo,4,78,60.0,90.65,1,403
+server,"corrected code, B4 before 90766f5",,neo,4,79,52.0,92.94,1,389
+server,"corrected code, B4 before 90766f5",,neo,4,80,73.6,84.23,1,380
+server,"corrected code, B4 before 90766f5",,neo,4,81,53.6,92.04,1,399
+server,"corrected code, B4 before 90766f5",,neo,4,82,25.6,93.97,1,408
+server,"corrected code, B4 before 90766f5",,neo,4,83,44.0,91.56,1,414
+server,"corrected code, B4 before 90766f5",,neo,4,84,52.8,85.02,1,382
+server,"corrected code, B4 before 90766f5",,neo,4,85,57.6,92.72,1,423
+server,"corrected code, B4 before 90766f5",,neo,4,86,88.0,64.53,1,337
+server,"corrected code, B4 before 90766f5",,neo,4,87,27.2,95.97,1,400
+server,"corrected code, B4 before 90766f5",,neo,4,88,36.0,94.84,1,372
+server,"corrected code, B4 before 90766f5",,neo,4,89,76.8,86.19,1,389
+server,"corrected code, B4 before 90766f5",,neo,4,90,58.4,89.28,1,411
+server,"corrected code, B4 before 90766f5",,neo,4,91,73.6,79.95,1,383
+server,"corrected code, B4 before 90766f5",,neo,4,92,0.0,95.19,0,383
+server,"corrected code, B4 before 90766f5",,neo,4,93,33.6,95.18,1,400
+server,"corrected code, B4 before 90766f5",,neo,4,94,38.4,92.02,1,368
+server,"corrected code, B4 before 90766f5",,neo,4,95,40.8,93.12,1,373
+server,"corrected code, B4 before 90766f5",,neo,4,96,16.0,96.04,1,377
+server,"corrected code, B4 before 90766f5",,neo,4,97,69.6,87.85,1,358
+server,"corrected code, B4 before 90766f5",,neo,4,98,36.8,94.88,1,323
+server,"corrected code, B4 before 90766f5",,neo,4,99,69.6,80.86,1,267
+server,"corrected code, B4 before 90766f5",,neo1,1,0,0.8,93.34,1,179
+server,"corrected code, B4 before 90766f5",,neo1,1,1,56.0,88.07,1,191
+server,"corrected code, B4 before 90766f5",,neo1,1,2,68.0,88.51,1,189
+server,"corrected code, B4 before 90766f5",,neo1,1,3,10.4,79.67,1,170
+server,"corrected code, B4 before 90766f5",,neo1,1,4,54.4,90.92,1,182
+server,"corrected code, B4 before 90766f5",,neo1,1,5,64.8,81.26,1,175
+server,"corrected code, B4 before 90766f5",,neo1,1,6,60.0,85.68,1,183
+server,"corrected code, B4 before 90766f5",,neo1,1,7,37.6,90.48,1,181
+server,"corrected code, B4 before 90766f5",,neo1,1,8,76.8,68.28,1,162
+server,"corrected code, B4 before 90766f5",,neo1,1,9,0.0,92.46,0,222
+server,"corrected code, B4 before 90766f5",,neo1,1,10,14.4,94.69,1,226
+server,"corrected code, B4 before 90766f5",,neo1,1,11,1.6,87.96,1,209
+server,"corrected code, B4 before 90766f5",,neo1,1,12,47.2,92.32,1,204
+server,"corrected code, B4 before 90766f5",,neo1,1,13,30.4,94.19,1,177
+server,"corrected code, B4 before 90766f5",,neo1,1,14,75.2,82.39,1,177
+server,"corrected code, B4 before 90766f5",,neo1,1,15,28.8,88.04,1,181
+server,"corrected code, B4 before 90766f5",,neo1,1,16,64.0,78.57,1,164
+server,"corrected code, B4 before 90766f5",,neo1,1,17,2.4,93.23,1,192
+server,"corrected code, B4 before 90766f5",,neo1,1,18,97.6,38.26,1,122
+server,"corrected code, B4 before 90766f5",,neo1,1,19,24.8,91.93,1,181
+server,"corrected code, B4 before 90766f5",,neo1,1,20,0.0,93.14,0,204
+server,"corrected code, B4 before 90766f5",,neo1,1,21,24.8,85.91,1,180
+server,"corrected code, B4 before 90766f5",,neo1,1,22,1.6,94.91,1,208
+server,"corrected code, B4 before 90766f5",,neo1,1,23,79.2,74.21,1,167
+server,"corrected code, B4 before 90766f5",,neo1,1,24,40.0,92.44,1,176
+server,"corrected code, B4 before 90766f5",,neo1,1,25,58.4,85.86,1,177
+server,"corrected code, B4 before 90766f5",,neo1,1,26,60.8,82.29,1,172
+server,"corrected code, B4 before 90766f5",,neo1,1,27,59.2,88.25,1,184
+server,"corrected code, B4 before 90766f5",,neo1,1,28,33.6,94.53,1,189
+server,"corrected code, B4 before 90766f5",,neo1,1,29,0.0,90.05,0,194
+server,"corrected code, B4 before 90766f5",,neo1,1,30,17.6,88.74,1,186
+server,"corrected code, B4 before 90766f5",,neo1,1,31,79.2,77.9,1,164
+server,"corrected code, B4 before 90766f5",,neo1,1,32,1.6,90.36,1,198
+server,"corrected code, B4 before 90766f5",,neo1,1,33,0.0,93.88,0,181
+server,"corrected code, B4 before 90766f5",,neo1,1,34,2.4,95.6,1,204
+server,"corrected code, B4 before 90766f5",,neo1,1,35,48.0,92.97,1,185
+server,"corrected code, B4 before 90766f5",,neo1,1,36,0.0,90.43,0,178
+server,"corrected code, B4 before 90766f5",,neo1,1,37,0.8,88.08,1,193
+server,"corrected code, B4 before 90766f5",,neo1,1,38,68.0,88.68,1,194
+server,"corrected code, B4 before 90766f5",,neo1,1,39,35.2,88.81,1,166
+server,"corrected code, B4 before 90766f5",,neo1,1,40,13.6,96.8,1,184
+server,"corrected code, B4 before 90766f5",,neo1,1,41,77.6,66.64,1,154
+server,"corrected code, B4 before 90766f5",,neo1,1,42,1.6,88.59,1,183
+server,"corrected code, B4 before 90766f5",,neo1,1,43,9.6,93.19,1,204
+server,"corrected code, B4 before 90766f5",,neo1,1,44,0.8,94.78,1,186
+server,"corrected code, B4 before 90766f5",,neo1,1,45,13.6,93.89,1,193
+server,"corrected code, B4 before 90766f5",,neo1,1,46,79.2,69.05,1,181
+server,"corrected code, B4 before 90766f5",,neo1,1,47,38.4,87.78,1,175
+server,"corrected code, B4 before 90766f5",,neo1,1,48,92.8,57.89,1,154
+server,"corrected code, B4 before 90766f5",,neo1,1,49,76.8,77.73,1,187
+server,"corrected code, B4 before 90766f5",,neo1,1,50,16.0,89.78,1,178
+server,"corrected code, B4 before 90766f5",,neo1,1,51,72.8,87.63,1,185
+server,"corrected code, B4 before 90766f5",,neo1,1,52,0.8,75.46,1,173
+server,"corrected code, B4 before 90766f5",,neo1,1,53,57.6,85.75,1,174
+server,"corrected code, B4 before 90766f5",,neo1,1,54,15.2,93.39,1,192
+server,"corrected code, B4 before 90766f5",,neo1,1,55,21.6,92.77,1,187
+server,"corrected code, B4 before 90766f5",,neo1,1,56,50.4,90.64,1,185
+server,"corrected code, B4 before 90766f5",,neo1,1,57,2.4,93.21,1,193
+server,"corrected code, B4 before 90766f5",,neo1,1,58,4.0,93.38,1,178
+server,"corrected code, B4 before 90766f5",,neo1,1,59,75.2,75.88,1,172
+server,"corrected code, B4 before 90766f5",,neo1,1,60,55.2,88.07,1,180
+server,"corrected code, B4 before 90766f5",,neo1,1,61,56.0,79.24,1,173
+server,"corrected code, B4 before 90766f5",,neo1,1,62,1.6,94.46,1,197
+server,"corrected code, B4 before 90766f5",,neo1,1,63,75.2,83.72,1,174
+server,"corrected code, B4 before 90766f5",,neo1,1,64,42.4,91.52,1,201
+server,"corrected code, B4 before 90766f5",,neo1,1,65,36.8,88.9,1,207
+server,"corrected code, B4 before 90766f5",,neo1,1,66,0.0,94.32,0,221
+server,"corrected code, B4 before 90766f5",,neo1,1,67,52.0,86.96,1,221
+server,"corrected code, B4 before 90766f5",,neo1,1,68,52.8,89.77,1,210
+server,"corrected code, B4 before 90766f5",,neo1,1,69,36.8,85.28,1,210
+server,"corrected code, B4 before 90766f5",,neo1,1,70,59.2,83.09,1,203
+server,"corrected code, B4 before 90766f5",,neo1,1,71,73.6,80.89,1,210
+server,"corrected code, B4 before 90766f5",,neo1,1,72,41.6,90.23,1,274
+server,"corrected code, B4 before 90766f5",,neo1,1,73,65.6,83.36,1,264
+server,"corrected code, B4 before 90766f5",,neo1,1,74,2.4,93.06,1,295
+server,"corrected code, B4 before 90766f5",,neo1,1,75,0.0,89.77,0,268
+server,"corrected code, B4 before 90766f5",,neo1,1,76,58.4,89.01,1,278
+server,"corrected code, B4 before 90766f5",,neo1,1,77,72.0,81.59,1,272
+server,"corrected code, B4 before 90766f5",,neo1,1,78,4.0,96.79,1,306
+server,"corrected code, B4 before 90766f5",,neo1,1,79,58.4,83.53,1,259
+server,"corrected code, B4 before 90766f5",,neo1,1,80,73.6,77.86,1,262
+server,"corrected code, B4 before 90766f5",,neo1,1,81,0.0,93.66,0,294
+server,"corrected code, B4 before 90766f5",,neo1,1,82,40.8,92.03,1,274
+server,"corrected code, B4 before 90766f5",,neo1,1,83,19.2,93.53,1,309
+server,"corrected code, B4 before 90766f5",,neo1,1,84,35.2,84.4,1,257
+server,"corrected code, B4 before 90766f5",,neo1,1,85,0.8,95.65,1,285
+server,"corrected code, B4 before 90766f5",,neo1,1,86,88.0,62.73,1,234
+server,"corrected code, B4 before 90766f5",,neo1,1,87,0.8,93.44,1,287
+server,"corrected code, B4 before 90766f5",,neo1,1,88,17.6,94.44,1,273
+server,"corrected code, B4 before 90766f5",,neo1,1,89,50.4,90.44,1,285
+server,"corrected code, B4 before 90766f5",,neo1,1,90,19.2,92.13,1,281
+server,"corrected code, B4 before 90766f5",,neo1,1,91,73.6,79.13,1,262
+server,"corrected code, B4 before 90766f5",,neo1,1,92,0.8,91.44,1,264
+server,"corrected code, B4 before 90766f5",,neo1,1,93,9.6,95.07,1,294
+server,"corrected code, B4 before 90766f5",,neo1,1,94,67.2,89.56,1,260
+server,"corrected code, B4 before 90766f5",,neo1,1,95,0.0,91.3,0,268
+server,"corrected code, B4 before 90766f5",,neo1,1,96,16.8,94.98,1,284
+server,"corrected code, B4 before 90766f5",,neo1,1,97,56.0,84.24,1,266
+server,"corrected code, B4 before 90766f5",,neo1,1,98,20.0,95.26,1,246
+server,"corrected code, B4 before 90766f5",,neo1,1,99,51.2,87.75,1,206
+server,"corrected code, B4 before 90766f5",,qlnov,4,0,0.0,14.63,0,114
+server,"corrected code, B4 before 90766f5",,qlnov,4,1,0.0,30.24,0,127
+server,"corrected code, B4 before 90766f5",,qlnov,4,2,0.0,23.12,0,114
+server,"corrected code, B4 before 90766f5",,qlnov,4,3,0.0,22.28,0,113
+server,"corrected code, B4 before 90766f5",,qlnov,4,4,0.0,16.67,0,113
+server,"corrected code, B4 before 90766f5",,qlnov,4,5,0.0,20.18,0,112
+server,"corrected code, B4 before 90766f5",,qlnov,4,6,0.0,20.02,0,113
+server,"corrected code, B4 before 90766f5",,qlnov,4,7,0.0,19.06,0,114
+server,"corrected code, B4 before 90766f5",,qlnov,4,8,0.0,13.05,0,114
+server,"corrected code, B4 before 90766f5",,qlnov,4,9,0.0,18.25,0,138
+server,"corrected code, B4 before 90766f5",,qlnov,4,10,0.0,28.82,0,136
+server,"corrected code, B4 before 90766f5",,qlnov,4,11,0.0,21.67,0,135
+server,"corrected code, B4 before 90766f5",,qlnov,4,12,0.0,21.89,0,118
+server,"corrected code, B4 before 90766f5",,qlnov,4,13,0.0,21.53,0,110
+server,"corrected code, B4 before 90766f5",,qlnov,4,14,0.0,19.36,0,109
+server,"corrected code, B4 before 90766f5",,qlnov,4,15,0.0,15.35,0,112
+server,"corrected code, B4 before 90766f5",,qlnov,4,16,0.0,22.7,0,110
+server,"corrected code, B4 before 90766f5",,qlnov,4,17,0.0,20.67,0,112
+server,"corrected code, B4 before 90766f5",,qlnov,4,18,0.0,12.7,0,107
+server,"corrected code, B4 before 90766f5",,qlnov,4,19,0.0,20.96,0,111
+server,"corrected code, B4 before 90766f5",,sp,4,0,0.0,57.49,0,182
+server,"corrected code, B4 before 90766f5",,sp,4,1,1.6,59.04,1,229
+server,"corrected code, B4 before 90766f5",,sp,4,2,4.8,71.94,1,261
+server,"corrected code, B4 before 90766f5",,sp,4,3,12.0,72.3,1,237
+server,"corrected code, B4 before 90766f5",,sp,4,4,0.8,49.02,1,211
+server,"corrected code, B4 before 90766f5",,sp,4,5,0.0,53.64,0,218
+server,"corrected code, B4 before 90766f5",,sp,4,6,0.0,77.6,0,250
+server,"corrected code, B4 before 90766f5",,sp,4,7,0.8,43.72,1,197
+server,"corrected code, B4 before 90766f5",,sp,4,8,0.0,57.91,0,201
+server,"corrected code, B4 before 90766f5",,sp,4,9,0.0,50.91,0,239
+server,"corrected code, B4 before 90766f5",,sp,4,10,3.2,70.11,1,269
+server,"corrected code, B4 before 90766f5",,sp,4,11,1.6,62.99,1,228
+server,"corrected code, B4 before 90766f5",,sp,4,12,1.6,73.72,1,250
+server,"corrected code, B4 before 90766f5",,sp,4,13,0.0,55.92,0,205
+server,"corrected code, B4 before 90766f5",,sp,4,14,79.2,67.17,1,230
+server,"corrected code, B4 before 90766f5",,sp,4,15,26.4,75.95,1,236
+server,"corrected code, B4 before 90766f5",,sp,4,16,2.4,52.82,1,188
+server,"corrected code, B4 before 90766f5",,sp,4,17,0.0,56.64,0,214
+server,"corrected code, B4 before 90766f5",,sp,4,18,97.6,19.07,1,137
+server,"corrected code, B4 before 90766f5",,sp,4,19,0.8,68.34,1,222
