@@ -7,3 +7,6 @@ logs/
 .venv/
 results/
 !analysis/nyc/paper_fig3k_meta.json
+
+# PSI fix-comparison runs (Céline), shared with Yilin: RUN_VARIANTS.md set 4
+!results_psi/fix_comparison/*/*.pkl

@@ -35,15 +35,16 @@ How to run each version:
 
 | Name | Where | Versions |
 |---|---|---|
-| **Colleague's machine** | Yilin's computer | `requirements.txt`: Python 3.12.7, numpy 2.5.4, scipy 1.18.1, networkx 3.7 |
-| **Old env `neo`** | PSI Tier-3, conda env `/work/cewallar/miniconda3/envs/neo` | Python 3.11.17, numpy 2.4.6, scipy 1.17.1, networkx 3.6.1 |
-| **New env `neo312`** | PSI Tier-3, conda env `/work/cewallar/miniconda3/envs/neo312` | exactly `requirements.txt` (same versions as the colleague) |
+| **Laptop** | Yilin's laptop (macOS, arm64, Accelerate) | `requirements.txt`: Python 3.12.7, numpy 2.5.4, scipy 1.18.1, networkx 3.7 |
+| **Server, env `neo-authors`** | Yilin's server (Linux x86_64, AMD EPYC, OpenBLAS) | the authors' reported versions, `requirements_authors_env.txt`: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, networkx 3.3 |
+| **Old env `neo`** | PSI Tier-3 (Linux x86_64, OpenBLAS), conda env `/work/cewallar/miniconda3/envs/neo` | Python 3.11.17, numpy 2.4.6, scipy 1.17.1, networkx 3.6.1 |
+| **New env `neo312`** | PSI Tier-3 (Linux x86_64, OpenBLAS), conda env `/work/cewallar/miniconda3/envs/neo312` | exactly `requirements.txt` (same versions as the laptop) |
 
 `run_many_streets.sh` and `run_fix_comparison.sh` use `neo` by default; `neo312` is selected with `CONDA_ENV=neo312`.
 
 **Why the environment matters (D4).** NEO and NEO (first ev.) compute eigenvectors with ARPACK. Tiny rounding differences, from the package versions *and* from the machine (CPU, maths library), change the options, and the runs then diverge.
 - **SP-novelty and Q-learning-novelty** use no eigenvectors. They give bit-identical results in every environment.
-- **NEO and NEO (first ev.)** never match the colleague's runs exactly, not even in `neo312`. The numbers differ by seed noise only: on NYC, NEO's AUC was 52.2 (colleague), 54.4 (`neo`) and 49.2 (`neo312`).
+- **NEO and NEO (first ev.)** never match across machines, not even between the laptop and `neo312`, which have the same package versions but a different CPU and maths library. The runs split from about epoch 26 on, and per task the AUC moves by 13–22 points. The 20-task means agree within seed noise: on NYC, NEO's AUC was 52.2 (laptop), 50.5 (server), 54.4 (`neo`) and 49.2 (`neo312`). Details: `analysis/nyc/C3_AUTHORS_ENV.md`, `analysis/nyc/RUN_COMPARISON.md`.
 
 ## 3. Graphs
 
@@ -60,10 +61,14 @@ Results are on `/work/cewallar/PhD_UZH/Reinforcement_Learning_NEO/` unless state
 
 | # | Experiment | Code | Env | Results | Figures | Status |
 |---|---|---|---|---|---|---|
-| 1 | NYC, C2/C3 (Yilin) | as published | colleague's machine | `results/nyc/` on Yilin's machine | `analysis/nyc/` | done |
+| 1 | NYC, C2/C3 (Yilin) | as published | laptop | `results/nyc/` on Yilin's laptop | `analysis/nyc/` | done |
 | 2 | 7 cities | as published | old `neo` | `many_streets_results_env_neo/` (1, 5 and 20 seeds) | `plots_many_streets/` (*) | done |
 | 3 | 7 cities | as published + paper settings | new `neo312` | `many_streets_results/` (files `*_papersettings.pkl`; 1 and 20 seeds) | `plots_many_streets_paper_settings/` | done |
-| 4 | NYC fix comparison | as published, corrected, as published + paper settings | new `neo312` | `fix_comparison/{original,fixed,paper_settings}/` | `plots_fix_comparison/` | done |
+| 4 | NYC fix comparison | as published, corrected, as published + paper settings | new `neo312` | `fix_comparison/{original,fixed,paper_settings}/`; copy in the repo: `results_psi/fix_comparison/` | `plots_fix_comparison/` | done |
+| 5 | NYC rerun (Yilin) | as published, corrected | server | `results/authors_env/`, `results/fix_comparison/fixed/` on Yilin's server; seeds 0–19, NEO variants 0–99 | `analysis/nyc/C3_AUTHORS_ENV.md`, `RUN_COMPARISON.md` | done |
+| 6 | NYC ablation, one bug fix at a time (Yilin) | `neo_ablation.py` | server | `results/ablation/` on Yilin's server; seeds 0–19 | `analysis/nyc/ABLATION.md` | done (eigen-options partly) |
+
+Every NYC run of sets 1, 4, 5 and 6, plus the old `fix_comparison_env_neo/`, is listed with its AUC, final coverage and "goal reached" in `analysis/nyc/all_runs_per_seed.csv` (`python export_per_seed.py`; each machine adds its own runs and keeps the others' rows).
 
 (*) To regenerate these figures, point the scripts to that folder: `NEO_RESULTS_DIR=/work/.../many_streets_results_env_neo python viz_many_streets.py`.
 
@@ -79,9 +84,9 @@ Old or cancelled result sets, not to be used:
 
 | Report part | Main result set | Optional |
 |---|---|---|
-| C2, NYC reproduction | 1 (as published, the code that should have produced Fig. 3k) | 4 `paper_settings`: the closest we get to the paper's conditions; 4 `original`: an independent rerun on another machine |
-| Bugs in the authors' code | 4 `original` vs `fixed` (same environment, same graph) | — |
-| C3, one vs several eigenvectors | 1 for NYC, 2 for the cities | 3 |
+| C2, NYC reproduction | 1 (as published, the code that should have produced Fig. 3k) | 4 `paper_settings`: the closest we get to the paper's conditions; 4 `original` and 5: reruns on other machines (NEO 49–54 everywhere) |
+| Bugs in the authors' code | 4 `original` vs `fixed` (same environment, same graph); 6 for the effect of each bug alone | 5: corrected code on 100 tasks |
+| C3, one vs several eigenvectors | NYC: the per-machine table of seeds 0–19 (sets 1, 4, 5; authors' and corrected code; `analysis/nyc/RUN_COMPARISON.md` §1), because a single machine's 20 tasks can show either sign. Cities: 2 | 5: 100 tasks on one machine; 3 |
 | Extension, other cities | 2 (the authors' code as published) | 3 (with the paper's settings) |
 
 ## 6. What the three code versions give (20 seeds, `neo312`)

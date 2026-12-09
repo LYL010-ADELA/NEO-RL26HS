@@ -1,4 +1,404 @@
 machine,code,config,method,k,seed,auc,final_coverage_pct,goal_reached_in_eval,wall_clock_s
+PSI neo,authors' code,,neo,4,0,28.8,95.76,1,219
+PSI neo,authors' code,,neo,4,1,33.6,94.04,1,217
+PSI neo,authors' code,,neo,4,2,70.4,89.64,1,212
+PSI neo,authors' code,,neo,4,3,68.8,81.77,1,188
+PSI neo,authors' code,,neo,4,4,64.0,83.01,1,204
+PSI neo,authors' code,,neo,4,5,72.8,84.02,1,207
+PSI neo,authors' code,,neo,4,6,64.0,91.85,1,229
+PSI neo,authors' code,,neo,4,7,35.2,94.86,1,211
+PSI neo,authors' code,,neo,4,8,22.4,96.18,1,226
+PSI neo,authors' code,,neo,4,9,26.4,94.89,1,211
+PSI neo,authors' code,,neo,4,10,77.6,80.64,1,218
+PSI neo,authors' code,,neo,4,11,32.0,92.34,1,229
+PSI neo,authors' code,,neo,4,12,67.2,81.42,1,208
+PSI neo,authors' code,,neo,4,13,49.6,93.47,1,207
+PSI neo,authors' code,,neo,4,14,39.2,95.1,1,266
+PSI neo,authors' code,,neo,4,15,29.6,97.25,1,267
+PSI neo,authors' code,,neo,4,16,94.4,54.62,1,184
+PSI neo,authors' code,,neo,4,17,56.8,86.35,1,221
+PSI neo,authors' code,,neo,4,18,87.2,41.31,1,169
+PSI neo,authors' code,,neo,4,19,68.8,91.49,1,260
+PSI neo,authors' code,,neo1,1,0,36.0,92.33,1,180
+PSI neo,authors' code,,neo1,1,1,60.8,82.99,1,184
+PSI neo,authors' code,,neo1,1,2,70.4,80.46,1,182
+PSI neo,authors' code,,neo1,1,3,72.0,70.26,1,158
+PSI neo,authors' code,,neo1,1,4,60.8,82.92,1,181
+PSI neo,authors' code,,neo1,1,5,44.8,88.6,1,187
+PSI neo,authors' code,,neo1,1,6,69.6,82.39,1,183
+PSI neo,authors' code,,neo1,1,7,31.2,92.75,1,141
+PSI neo,authors' code,,neo1,1,8,41.6,88.81,1,205
+PSI neo,authors' code,,neo1,1,9,68.0,77.83,1,167
+PSI neo,authors' code,,neo1,1,10,76.0,85.94,1,195
+PSI neo,authors' code,,neo1,1,11,66.4,79.45,1,187
+PSI neo,authors' code,,neo1,1,12,46.4,85.91,1,191
+PSI neo,authors' code,,neo1,1,13,52.8,88.37,1,193
+PSI neo,authors' code,,neo1,1,14,57.6,80.26,1,192
+PSI neo,authors' code,,neo1,1,15,36.0,94.69,1,200
+PSI neo,authors' code,,neo1,1,16,95.2,52.15,1,153
+PSI neo,authors' code,,neo1,1,17,44.0,90.89,1,183
+PSI neo,authors' code,,neo1,1,18,92.0,46.09,1,147
+PSI neo,authors' code,,neo1,1,19,55.2,88.41,1,195
+PSI neo,authors' code,,qlnov,4,0,0.0,14.65,0,107
+PSI neo,authors' code,,qlnov,4,1,0.0,26.45,0,109
+PSI neo,authors' code,,qlnov,4,2,0.0,28.93,0,108
+PSI neo,authors' code,,qlnov,4,3,0.0,17.82,0,108
+PSI neo,authors' code,,qlnov,4,4,0.0,24.37,0,107
+PSI neo,authors' code,,qlnov,4,5,0.0,16.16,0,108
+PSI neo,authors' code,,qlnov,4,6,0.0,33.99,0,108
+PSI neo,authors' code,,qlnov,4,7,0.0,22.72,0,109
+PSI neo,authors' code,,qlnov,4,8,0.0,26.06,0,109
+PSI neo,authors' code,,qlnov,4,9,0.0,18.03,0,104
+PSI neo,authors' code,,qlnov,4,10,0.0,22.18,0,107
+PSI neo,authors' code,,qlnov,4,11,0.0,26.44,0,107
+PSI neo,authors' code,,qlnov,4,12,0.0,29.75,0,108
+PSI neo,authors' code,,qlnov,4,13,0.0,14.53,0,109
+PSI neo,authors' code,,qlnov,4,14,0.0,22.5,0,112
+PSI neo,authors' code,,qlnov,4,15,0.0,22.84,0,109
+PSI neo,authors' code,,qlnov,4,16,0.0,21.89,0,99
+PSI neo,authors' code,,qlnov,4,17,0.0,20.81,0,98
+PSI neo,authors' code,,qlnov,4,18,0.0,19.81,0,99
+PSI neo,authors' code,,qlnov,4,19,0.0,26.81,0,99
+PSI neo,authors' code,,sp,4,0,0.0,31.37,0,187
+PSI neo,authors' code,,sp,4,1,0.0,62.07,0,236
+PSI neo,authors' code,,sp,4,2,0.8,65.09,1,239
+PSI neo,authors' code,,sp,4,3,0.0,39.97,0,199
+PSI neo,authors' code,,sp,4,4,0.0,54.8,0,236
+PSI neo,authors' code,,sp,4,5,0.0,61.03,0,246
+PSI neo,authors' code,,sp,4,6,0.0,69.82,0,260
+PSI neo,authors' code,,sp,4,7,0.0,41.82,0,208
+PSI neo,authors' code,,sp,4,8,0.0,46.79,0,220
+PSI neo,authors' code,,sp,4,9,0.0,30.12,0,187
+PSI neo,authors' code,,sp,4,10,1.6,67.62,1,257
+PSI neo,authors' code,,sp,4,11,0.0,49.99,0,226
+PSI neo,authors' code,,sp,4,12,0.0,60.16,0,244
+PSI neo,authors' code,,sp,4,13,0.0,49.85,0,225
+PSI neo,authors' code,,sp,4,14,0.0,62.89,0,248
+PSI neo,authors' code,,sp,4,15,0.0,61.59,0,247
+PSI neo,authors' code,,sp,4,16,18.4,29.41,1,182
+PSI neo,authors' code,,sp,4,17,0.0,26.64,0,179
+PSI neo,authors' code,,sp,4,18,16.0,23.05,1,171
+PSI neo,authors' code,,sp,4,19,0.0,70.76,0,264
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,0,58.4,85.35,1,222
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,1,50.4,92.34,1,247
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,2,59.2,90.91,1,249
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,3,55.2,85.82,1,220
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,4,79.2,69.84,1,195
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,5,36.0,92.01,1,231
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,6,69.6,88.42,1,230
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,7,56.8,91.23,1,323
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,8,72.8,82.12,1,302
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,9,9.6,96.27,1,339
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,10,6.4,97.35,1,355
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,11,19.2,97.13,1,339
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,12,38.4,89.18,1,336
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,13,38.4,94.64,1,334
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,14,70.4,89.1,1,338
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,15,45.6,90.37,1,330
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,16,72.8,81.14,1,300
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,17,73.6,81.27,1,308
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,18,97.6,43.23,1,209
+PSI neo,"corrected code, B4 before 90766f5",,neo,4,19,60.8,89.06,1,328
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,0,27.2,93.42,1,239
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,1,36.8,90.78,1,148
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,2,1.6,96.14,1,250
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,3,29.6,86.18,1,217
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,4,68.0,77.54,1,223
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,5,2.4,95.12,1,246
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,6,56.8,87.46,1,239
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,7,58.4,82.11,1,222
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,8,17.6,95.2,1,237
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,9,58.4,87.93,1,240
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,10,4.0,93.28,1,255
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,11,30.4,90.54,1,242
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,12,3.2,87.64,1,250
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,13,12.0,95.06,1,239
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,14,73.6,86.56,1,235
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,15,78.4,69.29,1,216
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,16,0.8,94.65,1,239
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,17,20.8,92.89,1,246
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,18,97.6,33.25,1,171
+PSI neo,"corrected code, B4 before 90766f5",,neo1,1,19,55.2,85.91,1,231
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,0,0.0,14.63,0,144
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,1,0.0,30.24,0,144
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,2,0.0,23.12,0,143
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,3,0.0,22.28,0,141
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,4,0.0,16.67,0,142
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,5,0.0,20.18,0,142
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,6,0.0,20.02,0,142
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,7,0.0,19.06,0,141
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,8,0.0,13.05,0,109
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,9,0.0,18.25,0,107
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,10,0.0,28.82,0,106
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,11,0.0,21.67,0,108
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,12,0.0,21.89,0,108
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,13,0.0,21.53,0,107
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,14,0.0,19.36,0,107
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,15,0.0,15.35,0,108
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,16,0.0,22.7,0,106
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,17,0.0,20.67,0,106
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,18,0.0,12.7,0,106
+PSI neo,"corrected code, B4 before 90766f5",,qlnov,4,19,0.0,20.96,0,107
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,0,0.0,57.49,0,247
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,1,1.6,59.04,1,290
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,2,4.8,71.94,1,309
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,3,12.0,72.3,1,271
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,4,0.8,49.02,1,265
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,5,0.0,53.64,0,270
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,6,0.0,77.6,0,308
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,7,0.8,43.72,1,248
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,8,0.0,57.91,0,261
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,9,0.0,50.91,0,275
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,10,3.2,70.11,1,299
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,11,1.6,62.99,1,270
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,12,1.6,73.72,1,309
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,13,0.0,55.92,0,271
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,14,79.2,67.17,1,296
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,15,26.4,75.95,1,301
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,16,2.4,52.82,1,255
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,17,0.0,56.64,0,273
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,18,97.6,19.07,1,186
+PSI neo,"corrected code, B4 before 90766f5",,sp,4,19,0.8,68.34,1,287
+PSI neo312,authors' code,,neo,4,0,60.0,86.91,1,212
+PSI neo312,authors' code,,neo,4,1,71.2,80.94,1,213
+PSI neo312,authors' code,,neo,4,2,21.6,96.58,1,287
+PSI neo312,authors' code,,neo,4,3,16.0,96.02,1,258
+PSI neo312,authors' code,,neo,4,4,62.4,82.49,1,265
+PSI neo312,authors' code,,neo,4,5,20.8,95.81,1,285
+PSI neo312,authors' code,,neo,4,6,68.0,87.44,1,281
+PSI neo312,authors' code,,neo,4,7,16.8,97.44,1,268
+PSI neo312,authors' code,,neo,4,8,20.0,92.99,1,265
+PSI neo312,authors' code,,neo,4,9,4.0,96.57,1,259
+PSI neo312,authors' code,,neo,4,10,80.0,82.05,1,265
+PSI neo312,authors' code,,neo,4,11,30.4,95.56,1,270
+PSI neo312,authors' code,,neo,4,12,62.4,85.3,1,270
+PSI neo312,authors' code,,neo,4,13,56.0,86.71,1,266
+PSI neo312,authors' code,,neo,4,14,57.6,89.5,1,252
+PSI neo312,authors' code,,neo,4,15,54.4,93.69,1,258
+PSI neo312,authors' code,,neo,4,16,93.6,52.34,1,172
+PSI neo312,authors' code,,neo,4,17,36.0,93.22,1,232
+PSI neo312,authors' code,,neo,4,18,91.2,44.86,1,160
+PSI neo312,authors' code,,neo,4,19,62.4,92.67,1,246
+PSI neo312,authors' code,,neo1,1,0,0.0,95.11,0,164
+PSI neo312,authors' code,,neo1,1,1,66.4,86.91,1,166
+PSI neo312,authors' code,,neo1,1,2,62.4,85.46,1,190
+PSI neo312,authors' code,,neo1,1,3,61.6,82.09,1,163
+PSI neo312,authors' code,,neo1,1,4,56.0,81.94,1,169
+PSI neo312,authors' code,,neo1,1,5,44.8,94.07,1,181
+PSI neo312,authors' code,,neo1,1,6,70.4,85.12,1,177
+PSI neo312,authors' code,,neo1,1,7,15.2,93.48,1,175
+PSI neo312,authors' code,,neo1,1,8,54.4,84.18,1,167
+PSI neo312,authors' code,,neo1,1,9,0.0,91.6,0,190
+PSI neo312,authors' code,,neo1,1,10,79.2,84.74,1,180
+PSI neo312,authors' code,,neo1,1,11,76.8,68.74,1,160
+PSI neo312,authors' code,,neo1,1,12,40.8,87.3,1,178
+PSI neo312,authors' code,,neo1,1,13,16.8,95.94,1,185
+PSI neo312,authors' code,,neo1,1,14,59.2,84.16,1,179
+PSI neo312,authors' code,,neo1,1,15,32.0,93.66,1,187
+PSI neo312,authors' code,,neo1,1,16,92.0,50.18,1,136
+PSI neo312,authors' code,,neo1,1,17,53.6,89.43,1,167
+PSI neo312,authors' code,,neo1,1,18,94.4,41.46,1,132
+PSI neo312,authors' code,,neo1,1,19,0.8,92.82,1,183
+PSI neo312,authors' code,,qlnov,4,0,0.0,14.65,0,99
+PSI neo312,authors' code,,qlnov,4,1,0.0,26.45,0,101
+PSI neo312,authors' code,,qlnov,4,2,0.0,28.93,0,100
+PSI neo312,authors' code,,qlnov,4,3,0.0,17.82,0,99
+PSI neo312,authors' code,,qlnov,4,4,0.0,24.37,0,100
+PSI neo312,authors' code,,qlnov,4,5,0.0,16.16,0,101
+PSI neo312,authors' code,,qlnov,4,6,0.0,33.99,0,100
+PSI neo312,authors' code,,qlnov,4,7,0.0,22.72,0,101
+PSI neo312,authors' code,,qlnov,4,8,0.0,26.06,0,103
+PSI neo312,authors' code,,qlnov,4,9,0.0,18.03,0,97
+PSI neo312,authors' code,,qlnov,4,10,0.0,22.18,0,101
+PSI neo312,authors' code,,qlnov,4,11,0.0,26.44,0,100
+PSI neo312,authors' code,,qlnov,4,12,0.0,29.75,0,103
+PSI neo312,authors' code,,qlnov,4,13,0.0,14.53,0,102
+PSI neo312,authors' code,,qlnov,4,14,0.0,22.5,0,102
+PSI neo312,authors' code,,qlnov,4,15,0.0,22.84,0,102
+PSI neo312,authors' code,,qlnov,4,16,0.0,21.89,0,101
+PSI neo312,authors' code,,qlnov,4,17,0.0,20.81,0,101
+PSI neo312,authors' code,,qlnov,4,18,0.0,19.81,0,79
+PSI neo312,authors' code,,qlnov,4,19,0.0,26.81,0,108
+PSI neo312,authors' code,,sp,4,0,0.0,31.37,0,153
+PSI neo312,authors' code,,sp,4,1,0.0,62.07,0,214
+PSI neo312,authors' code,,sp,4,2,0.8,65.09,1,218
+PSI neo312,authors' code,,sp,4,3,0.0,39.97,0,165
+PSI neo312,authors' code,,sp,4,4,0.0,54.8,0,193
+PSI neo312,authors' code,,sp,4,5,0.0,61.03,0,204
+PSI neo312,authors' code,,sp,4,6,0.0,69.82,0,220
+PSI neo312,authors' code,,sp,4,7,0.0,41.82,0,170
+PSI neo312,authors' code,,sp,4,8,0.0,46.79,0,181
+PSI neo312,authors' code,,sp,4,9,0.0,30.12,0,155
+PSI neo312,authors' code,,sp,4,10,1.6,67.62,1,222
+PSI neo312,authors' code,,sp,4,11,0.0,49.99,0,190
+PSI neo312,authors' code,,sp,4,12,0.0,60.16,0,217
+PSI neo312,authors' code,,sp,4,13,0.0,49.85,0,197
+PSI neo312,authors' code,,sp,4,14,0.0,62.89,0,221
+PSI neo312,authors' code,,sp,4,15,0.0,61.59,0,220
+PSI neo312,authors' code,,sp,4,16,18.4,29.41,1,158
+PSI neo312,authors' code,,sp,4,17,0.0,26.64,0,157
+PSI neo312,authors' code,,sp,4,18,16.0,23.05,1,145
+PSI neo312,authors' code,,sp,4,19,0.0,70.76,0,223
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,0,78.4,64.8,1,201
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,1,70.4,77.78,1,213
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,2,95.2,53.12,1,177
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,3,71.2,66.83,1,211
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,4,70.4,68.92,1,215
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,5,81.6,63.73,1,216
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,6,92.8,49.11,1,194
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,7,37.6,94.91,1,272
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,8,0.0,95.37,0,269
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,9,0.0,97.02,0,281
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,10,66.4,76.58,1,266
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,11,69.6,77.29,1,241
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,12,75.2,77.36,1,250
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,13,24.0,92.84,1,279
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,14,69.6,71.71,1,238
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,15,50.4,85.89,1,256
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,16,33.6,89.36,1,261
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,17,20.0,97.0,1,272
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,18,52.0,79.7,1,238
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo,4,19,78.4,66.26,1,239
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,0,69.6,72.33,1,185
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,1,64.0,78.86,1,182
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,2,95.2,50.74,1,159
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,3,66.4,57.6,1,164
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,4,63.2,73.46,1,184
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,5,81.6,59.2,1,170
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,6,92.8,44.73,1,155
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,7,43.2,90.05,1,198
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,8,72.8,64.23,1,175
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,9,0.0,95.77,0,211
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,10,78.4,64.62,1,181
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,11,53.6,77.09,1,186
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,12,58.4,83.84,1,198
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,13,70.4,69.3,1,188
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,14,77.6,55.0,1,169
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,15,58.4,76.7,1,190
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,16,49.6,85.83,1,201
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,17,40.8,93.49,1,206
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,18,57.6,84.33,1,195
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,neo1,1,19,72.8,71.7,1,187
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,0,0.0,18.37,0,107
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,1,0.0,11.98,0,107
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,2,0.0,17.78,0,107
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,3,0.0,14.11,0,107
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,4,0.0,12.95,0,107
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,5,0.0,14.63,0,108
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,6,0.0,24.69,0,103
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,7,0.0,10.04,0,102
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,8,0.0,17.68,0,111
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,9,0.0,16.25,0,110
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,10,0.0,16.07,0,113
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,11,0.0,13.69,0,111
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,12,0.0,15.0,0,112
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,13,0.0,17.37,0,112
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,14,0.0,16.11,0,111
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,15,0.0,12.1,0,125
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,16,0.0,15.22,0,112
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,17,0.0,9.65,0,113
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,18,0.0,14.92,0,112
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,qlnov,4,19,0.0,16.5,0,113
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,0,0.0,42.7,0,208
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,1,0.0,20.93,0,163
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,2,16.0,38.93,1,221
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,3,0.8,19.62,1,165
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,4,0.0,30.91,0,189
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,5,2.4,46.8,1,216
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,6,13.6,32.33,1,189
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,7,0.0,26.81,0,183
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,8,0.0,23.96,0,176
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,9,0.0,35.69,0,198
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,10,0.8,50.05,1,229
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,11,0.0,29.09,0,185
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,12,0.0,36.58,0,201
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,13,0.0,44.22,0,215
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,14,0.0,35.48,0,199
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,15,0.0,31.8,0,193
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,16,0.8,38.98,1,206
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,17,0.0,36.41,0,201
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,18,0.8,22.49,1,149
+PSI neo312,"authors' code, paper settings (paper_settings.py)",,sp,4,19,0.0,47.04,0,194
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,0,38.4,95.58,1,212
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,1,58.4,86.04,1,213
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,2,64.8,89.98,1,235
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,3,48.8,88.27,1,212
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,4,79.2,73.71,1,179
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,5,55.2,88.55,1,218
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,6,75.2,84.49,1,219
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,7,51.2,93.05,1,222
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,8,13.6,97.56,1,224
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,9,25.6,95.93,1,226
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,10,4.0,97.86,1,247
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,11,60.0,89.94,1,213
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,12,2.4,90.42,1,231
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,13,32.0,95.78,1,256
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,14,62.4,92.35,1,246
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,15,26.4,97.04,1,249
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,16,72.8,79.52,1,208
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,17,73.6,81.37,1,216
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,18,97.6,44.2,1,145
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo,4,19,20.0,96.4,1,241
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,0,22.4,94.66,1,161
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,1,51.2,89.32,1,164
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,2,64.8,87.0,1,160
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,3,2.4,93.18,1,140
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,4,0.0,95.31,0,168
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,5,0.8,91.27,1,156
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,6,58.4,85.69,1,157
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,7,48.0,83.38,1,152
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,8,20.0,92.86,1,159
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,9,0.0,94.41,0,160
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,10,1.6,93.09,1,162
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,11,19.2,91.09,1,174
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,12,20.8,88.7,1,178
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,13,61.6,80.28,1,150
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,14,79.2,78.8,1,149
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,15,55.2,87.07,1,161
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,16,36.8,91.92,1,150
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,17,26.4,94.68,1,165
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,18,97.6,39.61,1,117
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,neo1,1,19,46.4,91.16,1,165
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,0,0.0,14.63,0,111
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,1,0.0,30.24,0,109
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,2,0.0,23.12,0,111
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,3,0.0,22.28,0,111
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,4,0.0,16.67,0,111
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,5,0.0,20.18,0,111
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,6,0.0,20.02,0,92
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,7,0.0,19.06,0,91
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,8,0.0,13.05,0,99
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,9,0.0,18.25,0,100
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,10,0.0,28.82,0,101
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,11,0.0,21.67,0,99
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,12,0.0,21.89,0,102
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,13,0.0,21.53,0,102
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,14,0.0,19.36,0,110
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,15,0.0,15.35,0,100
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,16,0.0,22.7,0,99
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,17,0.0,20.67,0,96
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,18,0.0,12.7,0,97
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,qlnov,4,19,0.0,20.96,0,97
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,0,0.0,57.49,0,187
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,1,1.6,59.04,1,219
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,2,4.8,71.94,1,233
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,3,12.0,72.3,1,204
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,4,0.8,49.02,1,200
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,5,0.0,53.64,0,204
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,6,0.0,77.6,0,236
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,7,0.8,43.72,1,187
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,8,0.0,57.91,0,188
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,9,0.0,50.91,0,197
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,10,3.2,70.11,1,218
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,11,1.6,62.99,1,202
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,12,1.6,73.72,1,236
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,13,0.0,55.92,0,205
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,14,79.2,66.59,1,225
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,15,26.4,75.91,1,228
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,16,2.4,52.82,1,193
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,17,0.0,56.64,0,209
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,18,97.6,19.07,1,137
+PSI neo312,"corrected code (neo_fixes.py, B4 as of 90766f5)",,sp,4,19,0.8,68.34,1,209
 laptop,authors' code,,neo,4,0,26.4,96.95,1,105
 laptop,authors' code,,neo,4,1,48.0,90.21,1,147
 laptop,authors' code,,neo,4,2,48.8,87.28,1,146
