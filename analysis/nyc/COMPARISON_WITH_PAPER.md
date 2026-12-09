@@ -20,9 +20,9 @@ Updated 8 Dec 2026 with the code review (bugs B1–B12 in [DEVIATIONS.md](../../
    - Paper: Q-learning-novelty AUC 20.1 and SP-novelty 11.4.
    - Ours: 0.0 and 1.8 [0, 4.4]. For SP-novelty z = 4.7. Our Q-learning-novelty never solves a single evaluation in 20 seeds.
    - For SP-novelty, two explanations fit the paper's value equally well, and we cannot tell them apart (see [below](#why-the-baselines-differ-what-we-can-and-cannot-explain)):
-     - bugs B1–B3 in the authors' code freeze SP-novelty after the first option update; with them fixed, SP-novelty reaches **11.6 ± 12.7**, the paper's value;
+     - bugs B1 and B3 in the authors' code together freeze SP-novelty after the first option update; with them fixed, SP-novelty reaches **11.6 ± 12.7**, the paper's value (fixing either one alone gives 13–16, [ABLATION.md](ABLATION.md));
      - with the bugs kept, one task in the paper's set that every method solves from epoch 0 adds about 10 points, which gives 10.1.
-   - Neither explains Q-learning-novelty: the corrections leave it at 0, and the easy task covers only about half of its gap.
+   - Neither explains Q-learning-novelty: the corrections leave it at 0, and the easy task covers only about half of its gap. The appendix's other form of the bonus, β/√N(s), does not help either (AUC ≤ 0.2, [ABLATION.md](ABLATION.md)).
 4. **Fig. 3k's statistics differ from what the text says.**
    - The shaded band matches the plotting code's default, 1.96 × SE of each run's *running mean* with **n = 10**. It does not match the stated "2σ".
    - The curves lie on a 10-point grid, which points to **10 runs, not the 20 instances** stated in §6 and Table 2.
@@ -92,7 +92,7 @@ The two corrected-code rows come from separate runs (`run_fix_comparison.py`, 20
 | Both NEO variants beat the alternatives in directed domains (§6; NEO-1 not plotted for NYC) | – | NEO (first ev.) AUC 45.5 vs ≤ 1.8; corrected code 36.6 vs ≤ 11.6 | ✅ |
 | NYC graph: 10,000 nodes and 22,354 edges (Table 5) | 22,354 edges | 22,322 edges (re-downloaded from OSM, −0.14 %) | ✅ up to OSM drift |
 | No complex eigenvalues for NEO (§6) | none | 8 of 320, all with \|Im\| ≤ 1e-3 | ⚠️ not exactly, but negligible |
-| Eigen-options: "the solver would crash", suspected polar decomposition plus weak connectivity (§6) | crash | seed 0: polar decomposition finished; ARPACK did not converge at the 4th update | ⚠️ failure reproduced, cause differs (one seed) |
+| Eigen-options: "the solver would crash", suspected polar decomposition plus weak connectivity (§6) | crash | laptop, seed 0: ARPACK did not converge at the 4th update. Server, seeds 0–4: seed 0 the same at the 2nd update (6.3 h), seed 3 finished but never reached the goal, seeds 1, 2, 4 still running after 10 h ([ABLATION.md](ABLATION.md)) | ✅ failure reproduced on two machines; ⚠️ the cause differs from the paper's guess: the polar decomposition finishes, while ARPACK (`which='SR'` on the dense polar factor) does not converge or takes hours |
 | 20 instances per method (§6, Table 2) | 20 | Fig. 3k is consistent with 10 (10-point grid) | ❌ paper is inconsistent |
 | 2σ error band (§6, NeurIPS checklist) | 2σ | Fig. 3k matches 1.96 × SE of the running mean, n = 10 | ❌ paper is inconsistent |
 
@@ -122,16 +122,17 @@ The two corrected-code rows come from separate runs (`run_fix_comparison.py`, 20
    - With B1–B6 fixed, SP-novelty reaches AUC 11.6 ± 12.7 (13 of 20 seeds ever solve), essentially the paper's 11.4.
    - **But this is probably a coincidence**, for two reasons:
      - Fig. 3k should come from the published code, bugs included.
-     - The paper's SP curve also gets worse once options exist: it drops from 20 to 10 at the second option update (epoch 50). Ours stays at 0 from epoch 26, right after the first update. A drop after an option update is what B1 produces.
-   - So two combinations explain the paper's 11.4 about equally well: **bugs + one easy task** (10.1) or **no bugs + no easy task** (11.6). The digitized curve alone cannot separate them, but the drop at epoch 50 favours the first.
+     - The paper's SP curve also gets worse once options exist: it drops from 20 to 10 at the second option update (epoch 50). Ours stays at 0 from epoch 26, right after the first update.
+   - So two combinations explain the paper's 11.4 about equally well: **bugs + one easy task** (10.1) or **no bugs + no easy task** (11.6). The digitized curve alone cannot separate them.
+   - The one-fix-at-a-time runs ([ABLATION.md](ABLATION.md)) show that the drop at epoch 50 is *not* B1's signature, as we had assumed. With B1 and B3 both present, SP-novelty freezes at the *first* update. With either one fixed, its curve rises and stays flat. None of our configurations drops at the second update. So that drop does not favour either combination.
 3. **The rest of the Q-learning-novelty gap is real but unexplained.**
    - The paper's Q-learning-novelty solves a second task from about epoch 28 and up to 5 in 10 at the end.
    - Ours never solves any task. If 2 in 10 of our tasks were solvable by it, 0 of 20 would happen with probability 0.8²⁰ ≈ 1 %.
    - The bug fixes do not change this (0 of 20 seeds with the corrected code either). This is expected: Q-learning-novelty uses no options, and its bonus uses n(s,a), not the state counts of B3.
    - Candidate causes, which we cannot separate without the authors' runs:
      - a different task set (graph snapshot, start/goal rule);
-     - a different form of the novelty bonus (the appendix says β/√N(s), the code uses β/√n(s,a));
-     - our finding that the code's bonus is pessimistic (meeting notes, caveat 3).
+     - ~~a different form of the novelty bonus~~: ruled out. Both readings of the appendix's β/√N(s) give AUC ≤ 0.2 ([ABLATION.md](ABLATION.md));
+     - our finding that the code's bonus is pessimistic (meeting notes, caveat 3): untried actions keep Q = 0 below every tried one, whichever bonus form is used; the published code does not initialise optimistically.
 
 ## Limits of this comparison
 - The paper's numbers are digitized, not the authors' data. Hidden epochs are bounded, not measured; they shift AUC by at most 2–5 points.
@@ -146,7 +147,7 @@ The two corrected-code rows come from separate runs (`run_fix_comparison.py`, 20
    - the graph and start/goal pairs they used;
    - how many runs went into the figure.
 2. Run one protocol variant with the paper's *text* rule (random goal, start farthest from it) and ε = 0 in evaluation, to see whether the baselines move toward the paper's.
-3. Fix one bug at a time (B1, B2, B3 separately). That would show which bug drives SP-novelty, and whether the paper's drop at epoch 50 has the shape B1 produces.
+3. ~~Fix one bug at a time~~: done ([ABLATION.md](ABLATION.md)). B1 and B3 each suffice to unfreeze SP-novelty; the paper's drop at epoch 50 is not B1's shape.
 
 ## Reproduce
 ```bash

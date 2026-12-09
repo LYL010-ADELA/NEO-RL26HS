@@ -70,11 +70,15 @@ SP-novelty and Q-learning-novelty matched between the two. We reran everything i
 
 ## What this means
 
-- **C3 is not confirmed on NYC.**
+- **With the authors' code, C3 is not confirmed on NYC.**
   - The paper does not plot NEO (first ev.) for NYC. It claims the benefit of several eigenvectors from its other domains.
   - On NYC, over 100 tasks, four eigenvectors per update beat one by +2.2 AUC points [−2.5, +6.9], which is not significant.
-  - If there is a benefit, it is small: the data rule out more than about 7 points.
+  - With this code, any benefit is small: the data rule out more than about 7 points.
   - The earlier "+6.7" and "−4.4" are noisy 20-seed draws of the same quantity, not a contradiction.
+- **With the corrected code, C3 holds** (update, 9 Dec, [ABLATION.md](ABLATION.md)).
+  - The same 100 tasks on the same server give +13.6 [+8.1, +19.0], p = 5.5e-6, with NEO better on 65 of them.
+  - The corrected code leaves NEO unchanged (+0.1) and lowers NEO (first ev.) by 11.3 points.
+  - Mostly responsible: the published code evaluates with ε = 0.1, while the paper says ε = 0 (B4); and it never counts dead ends (B3).
 - **The machine acts as part of the random seed for NEO.** A 20-seed mean of a NEO variant can move by several points from one machine to another. Every NEO number in the report carries this extra noise. NEO's C2 result is not affected: 52.2, 54.4 and 50.5 are all far above the baselines and consistent with each other.
 - **Bit-exact reproduction of the authors' NEO runs is out of reach.** Even with their package versions, the results depend on BLAS and CPU, and the authors do not report those. A reproducible NEO result has to be stated as a distribution over seeds and machines.
 
@@ -85,4 +89,4 @@ SP-novelty and Q-learning-novelty matched between the two. We reran everything i
   - scipy 1.15.3 and OpenBLAS are guesses.
   - The laptop's thread count was not set.
   - Each machine ran every seed once, and seeds 20–99 ran on the server only.
-  - Only NYC was tested, and only with the authors' code. The corrected-code gap (+16.9 on 20 seeds, PSI) has not been rerun on more tasks.
+  - Only NYC was tested. The corrected-code gap (+16.9 on 20 seeds, PSI) has since been rerun on 100 tasks on the server: +13.6 ([ABLATION.md](ABLATION.md)).

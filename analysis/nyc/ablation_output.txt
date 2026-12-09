@@ -1,0 +1,85 @@
+# One bug fix at a time (NYC, seeds 0-19, authors' code otherwise; same machine and env)
+
+Change = configuration minus the authors' code on the same seed (paired by task), 95 % bootstrap CI, Wilcoxon p. Phases: epochs 0-24 (before any option), 25-49, 50-124.
+
+## SP-novelty (paper AUC 11.4)
+
+| configuration | n | AUC [95% CI] | change vs authors' code | seeds ever solved | final coverage | AUC by phase |
+|---|---|---|---|---|---|---|
+| authors' code (no fix) | 20 | 1.8 [0.0, 4.4] | ±0 | 4/20 | 50 % | 8.6 / 0.6 / 0.0 |
+| only B1 | 20 | 15.9 [3.2, 30.8] | +14.1 [+3.2, +26.9], p=0.012 | 8/20 | 52 % | 8.6 / 14.6 / 18.8 |
+| only B2 | 20 | 1.8 [0.1, 4.4] | ±0 | 4/20 | 50 % | 8.6 / 0.6 / 0.0 |
+| only B3 | 20 | 13.4 [0.6, 27.4] | +11.5 [+0.5, +23.2], p=0.011 | 9/20 | 55 % | 8.6 / 14.0 / 14.7 |
+| only B4 | 20 | 1.1 [0.0, 3.0] | -0.8 [-2.8, +0.4], p=0.891 | 4/20 | 50 % | 5.2 / 0.2 / 0.0 |
+| only B5 | 20 | 1.8 [0.0, 4.4] | ±0 | 4/20 | 50 % | 8.6 / 0.6 / 0.0 |
+| only B6 | 20 | 1.8 [0.1, 4.4] | ±0 | 4/20 | 50 % | 8.6 / 0.6 / 0.0 |
+| only B3, dead ends only (goal uncounted) | 20 | 10.2 [0.6, 23.4] | +8.3 [+0.3, +20.2], p=0.017 | 9/20 | 55 % | 8.6 / 10.8 / 10.5 |
+| all but B1 | 20 | 9.6 [0.6, 22.9] | +7.7 [-1.2, +20.2], p=0.032 | 10/20 | 57 % | 5.2 / 10.4 / 10.7 |
+| all but B2 | 20 | 11.7 [0.9, 25.1] | +9.9 [-0.1, +22.0], p=0.012 | 13/20 | 60 % | 5.2 / 10.6 / 14.3 |
+| all but B3 | 20 | 5.7 [0.4, 15.7] | +3.9 [-1.8, +13.0], p=0.037 | 10/20 | 50 % | 5.2 / 6.2 / 5.7 |
+| all fixes | 20 | 11.6 [1.9, 24.7] | +9.8 [+0.5, +22.0], p=0.013 | 13/20 | 60 % | 5.2 / 10.8 / 14.1 |
+
+## NEO (first ev.)
+
+| configuration | n | AUC [95% CI] | change vs authors' code | seeds ever solved | final coverage | AUC by phase |
+|---|---|---|---|---|---|---|
+| authors' code (no fix) | 20 | 57.6 [49.5, 65.5] | ±0 | 20/20 | 81 % | 8.6 / 28.4 / 83.7 |
+| only B1 | 20 | 50.5 [39.0, 61.9] | -7.2 [-17.3, +2.6], p=0.154 | 20/20 | 84 % | 8.6 / 29.0 / 71.6 |
+| only B2 | 20 | 57.6 [49.8, 65.7] | ±0 | 20/20 | 81 % | 8.6 / 28.4 / 83.7 |
+| only B3 | 20 | 47.6 [35.3, 59.8] | -10.0 [-17.9, -3.1], p=0.008 | 19/20 | 83 % | 8.6 / 27.6 / 67.3 |
+| only B4 | 20 | 34.8 [24.2, 46.0] | -22.9 [-37.0, -9.6], p=0.006 | 20/20 | 87 % | 5.2 / 14.2 / 51.5 |
+| only B5 | 20 | 57.9 [49.7, 66.0] | +0.3 [-0.3, +0.9], p=0.358 | 20/20 | 82 % | 8.6 / 28.6 / 84.1 |
+| only B6 | 20 | 57.6 [49.4, 65.8] | ±0 | 20/20 | 81 % | 8.6 / 28.4 / 83.7 |
+| only B3, dead ends only (goal uncounted) | 20 | 48.2 [35.4, 60.1] | -9.5 [-17.4, -2.4], p=0.030 | 19/20 | 83 % | 8.6 / 28.0 / 68.1 |
+| all but B4 | 20 | 47.8 [34.9, 60.6] | -9.9 [-18.0, -2.2], p=0.036 | 18/20 | 83 % | 8.6 / 29.6 / 66.9 |
+| all fixes | 20 | 40.8 [28.1, 53.6] | -16.9 [-29.3, -5.0], p=0.030 | 19/20 | 85 % | 5.2 / 18.2 / 60.1 |
+
+## NEO (paper AUC 64.1)
+
+| configuration | n | AUC [95% CI] | change vs authors' code | seeds ever solved | final coverage | AUC by phase |
+|---|---|---|---|---|---|---|
+| authors' code (no fix) | 20 | 50.5 [39.8, 61.5] | ±0 | 20/20 | 86 % | 8.6 / 27.2 / 72.2 |
+| all but B4 | 20 | 52.4 [40.8, 63.1] | +1.9 [-12.9, +15.6], p=0.365 | 19/20 | 85 % | 8.6 / 26.6 / 75.5 |
+| all fixes | 20 | 48.4 [36.6, 60.2] | -2.0 [-14.1, +10.3], p=0.507 | 19/20 | 87 % | 5.2 / 29.0 / 69.3 |
+
+## Q-learning-novelty (paper AUC 20.1)
+
+| configuration | n | AUC [95% CI] | change vs authors' code | seeds ever solved | final coverage | AUC by phase |
+|---|---|---|---|---|---|---|
+| authors' code (no fix) | 20 | 0.0 [0.0, 0.0] | ±0 | 0/20 | 23 % | 0.0 / 0.0 / 0.0 |
+| all fixes | 20 | 0.0 [0.0, 0.0] | ±0 | 0/20 | 20 % | 0.0 / 0.0 / 0.0 |
+
+## Q-learning-novelty: the paper's two novelty bonuses (authors' code otherwise)
+
+| bonus | n | AUC [95% CI] | change vs code's bonus | seeds ever solved | final coverage | AUC by phase |
+|---|---|---|---|---|---|---|
+| 0.01/sqrt(n(s,a)): main text and code | 20 | 0.0 [0.0, 0.0] | ±0 | 0/20 | 23 % | 0.0 / 0.0 / 0.0 |
+| 0.01/sqrt(N(s)): appendix, current state | 20 | 0.0 [0.0, 0.1] | +0.0 [+0.0, +0.1], p=0.317 | 1/20 | 28 % | 0.0 / 0.2 / 0.0 |
+| 0.01/sqrt(N(s')+1): appendix, next state | 20 | 0.2 [0.0, 0.4] | +0.2 [+0.0, +0.4], p=0.102 | 3/20 | 27 % | 0.0 / 0.0 / 0.3 |
+| 0.01/sqrt(n(s,a)), optimistic start Q = 0.01/(1-gamma) = 1 (not in the paper) | 20 | 0.1 [0.0, 0.2] | +0.1 [+0.0, +0.2], p=0.083 | 3/20 | 98 % | 0.0 / 0.0 / 0.2 |
+
+Paper (Fig. 3k): AUC 20.1.
+
+## NEO minus NEO (first ev.) under the fixes (C3)
+
+Seeds 0-19 for every configuration; seeds 0-99 where both variants ran on all 100 tasks (authors' code: run_authors_env.sh; corrected code: CODE=fixed run_authors_env.sh).
+
+| configuration | tasks | NEO | NEO (first ev.) | NEO minus NEO (first ev.) [95% CI] | NEO better | Wilcoxon p |
+|---|---|---|---|---|---|---|
+| authors' code (no fix) | 0-19 | 50.5 | 57.6 | -7.2 [-13.8, -0.8] | 6/20 | 0.058 |
+| all but B4 | 0-19 | 52.4 | 47.8 | +4.6 [-7.4, +17.3] | 9/20 | 0.841 |
+| all fixes | 0-19 | 48.4 | 40.8 | +7.7 [-2.9, +19.0] | 10/20 | 0.306 |
+| authors' code (no fix) | 0-99 | 49.8 | 47.6 | +2.2 [-2.5, +6.9] | 49/100 | 0.459 |
+| all fixes | 0-99 | 49.9 | 36.3 | +13.6 [+8.1, +19.0] | 65/100 | 0.000 |
+
+## Eigen-options (authors' code, run_nyc.py --method eigen)
+
+Started together after the batch; wall clock from logs/authors_env/run_eigen.log (copy of the server's). The run logs are block-buffered, so "last logged step" lags behind a running job.
+
+| seed | outcome | wall clock |
+|---|---|---|
+| 0 | ArpackNoConvergence: 0/4 eigenvectors converged after 52,251 iterations (SciPy's cap, 10 × nodes), at the option update at step 100,000 | 6.3 h |
+| 1 | still running when this was written (nothing logged yet) | – |
+| 2 | still running when this was written (last logged step 164,000) | – |
+| 3 | finished, AUC 0.0, goal reached in evaluation: no, final coverage 73 % | 0.4 h |
+| 4 | still running when this was written (nothing logged yet) | – |

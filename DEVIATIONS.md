@@ -26,7 +26,7 @@ Bugs we found in the authors' code are listed separately below (B1–B12). The a
 
 ## Bugs in the authors' code
 
-Found in a full code review (Dec 2026), checked against the paper. The as-published runs (C2, C3, many cities) keep all of them, so that they reproduce what the authors ran. `neo_fixes.py` fixes **B1–B6**. `paper_settings.py` keeps the bugs but uses the paper's settings (S1–S4, below). `run_fix_comparison.py` and `plot_fix_comparison.py` compare all three on NYC.
+Found in a full code review (Dec 2026), checked against the paper. The as-published runs (C2, C3, many cities) keep all of them, so that they reproduce what the authors ran. `neo_fixes.py` fixes **B1–B6**. `paper_settings.py` keeps the bugs but uses the paper's settings (S1–S4, below). `run_fix_comparison.py` and `plot_fix_comparison.py` compare all three on NYC. The effect of each fix on its own (and of all fixes but one) is measured in [analysis/nyc/ABLATION.md](analysis/nyc/ABLATION.md).
 
 | # | Where | What is wrong | Paper | Effect | Fixed in `neo_fixes.py` |
 |---|---|---|---|---|---|
@@ -73,5 +73,5 @@ Also: `MEETING_2026-11-10.md` caveat 3 (pessimistic Q-learning-novelty bonus) is
 ## Open questions (not yet decided)
 
 - **SP-novelty options per update:** the NYC notebook uses 4 (four least-visited targets), `plots.ipynb` labels SP-novelty with 1. We use 4.
-- **Novelty bonus:** main text and code use 0.01/√n(s,a); appendix Table 3 says β/√N(s). We use the code's version.
+- **Novelty bonus:** main text and code use 0.01/√n(s,a); appendix Table 3 says β/√N(s). We use the code's version. Both readings of the appendix's form were tested and change nothing (AUC ≤ 0.2; [ABLATION.md](analysis/nyc/ABLATION.md)).
 - **Option Q-initialisation:** paper −1e-5, code −0.001 for not-yet-updated options. As-published and corrected runs keep the code's; the paper-settings runs use the paper's (S3).
