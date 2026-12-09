@@ -35,10 +35,10 @@ How to run each version:
 
 | Name | Where | Versions |
 |---|---|---|
-| **Laptop** | Yilin's laptop (macOS, arm64, Accelerate) | `requirements.txt`: Python 3.12.7, numpy 2.5.4, scipy 1.18.1, networkx 3.7 |
-| **Server, env `neo-authors`** | Yilin's server (Linux x86_64, AMD EPYC, OpenBLAS) | the authors' reported versions, `requirements_authors_env.txt`: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, networkx 3.3 |
-| **Old env `neo`** | PSI Tier-3 (Linux x86_64, OpenBLAS), conda env `/work/cewallar/miniconda3/envs/neo` | Python 3.11.17, numpy 2.4.6, scipy 1.17.1, networkx 3.6.1 |
-| **New env `neo312`** | PSI Tier-3 (Linux x86_64, OpenBLAS), conda env `/work/cewallar/miniconda3/envs/neo312` | exactly `requirements.txt` (same versions as the laptop) |
+| **Laptop** | Yilin's laptop (macOS, Apple M4 Pro, arm64, Accelerate) | `requirements.txt`: Python 3.12.7, numpy 2.5.4, scipy 1.18.1, networkx 3.7 |
+| **Server, env `neo-authors`** | Yilin's server (Linux x86_64, AMD EPYC 7702, Zen 2; OpenBLAS from the pip wheels: numpy 0.3.23, scipy 0.3.28) | the authors' reported versions, `requirements_authors_env.txt`: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, networkx 3.3 |
+| **Old env `neo`** | PSI Tier-3 (Linux x86_64, OpenBLAS), conda env `/work/cewallar/miniconda3/envs/neo`. `fix_comparison_env_neo/` ran on two CPU types: 72 of its 160 runs on nodes t3wn72/73 (AMD EPYC 7702P, Zen 2), the rest on EPYC 7763 nodes (Zen 3) | Python 3.11.17, numpy 2.4.6, scipy 1.17.1, networkx 3.6.1 |
+| **New env `neo312`** | PSI Tier-3 (Linux x86_64), conda env `/work/cewallar/miniconda3/envs/neo312`. Set 4 ran entirely on nodes t3wn80–91: AMD EPYC 7763 (Zen 3, family 25 model 1, AVX2/FMA, no AVX-512; Slurm labels them AMD_EPYC_7713). OpenBLAS from the pip wheels: numpy 0.3.34, scipy 0.3.31 | exactly `requirements.txt` (same versions as the laptop) |
 
 `run_many_streets.sh` and `run_fix_comparison.sh` use `neo` by default; `neo312` is selected with `CONDA_ENV=neo312`.
 

@@ -15,9 +15,9 @@ SP-novelty and Q-learning-novelty matched between the two. We reran everything i
 
 | | laptop (`results/nyc`) | PSI (Céline) | server (`results/authors_env`) |
 |---|---|---|---|
-| OS / CPU | macOS, arm64 | Linux x86_64, PSI Tier-3 | Linux x86_64 (Ubuntu 22.04), AMD EPYC 7702 |
+| OS / CPU | macOS, Apple M4 Pro (arm64) | Linux x86_64, PSI Tier-3: AMD EPYC 7702P (Zen 2) for 72 of the 160 runs, EPYC 7763 (Zen 3) for the rest | Linux x86_64 (Ubuntu 22.04), AMD EPYC 7702 (Zen 2) |
 | Python / numpy / scipy | 3.12.7 / 2.5.4 / 1.18.1 | 3.11.17 / 2.4.6 / 1.17.1 | 3.11.9 / 1.26.4 / 1.15.3 |
-| BLAS | Accelerate | not recorded | OpenBLAS (pip wheels) |
+| BLAS | Accelerate | OpenBLAS (pip wheels) | OpenBLAS (pip wheels: numpy 0.3.23, scipy 0.3.28) |
 | threads per run | not set | 1 (`run_fix_comparison.sh`) | 1 |
 
 - **Server env `neo-authors`** ([requirements_authors_env.txt](../../requirements_authors_env.txt)):

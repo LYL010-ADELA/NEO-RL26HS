@@ -10,6 +10,14 @@
 
 ## 1. The same 20 tasks (seeds 0–19) on every machine
 
+The machines (CPU models on PSI from Céline, 9 Dec, `lscpu` on the compute nodes):
+
+| | laptop | PSI, env `neo` | PSI, env `neo312` (set 4) | server, env `neo-authors` |
+|---|---|---|---|---|
+| CPU | Apple M4 Pro (arm64) | AMD EPYC 7702P (Zen 2) for 72 of the 160 runs, EPYC 7763 (Zen 3) for the rest | AMD EPYC 7763 (Zen 3), nodes t3wn80–91, all 240 runs | AMD EPYC 7702 (Zen 2) |
+| BLAS | Accelerate | OpenBLAS (pip wheels) | OpenBLAS (pip wheels: numpy 0.3.34, scipy 0.3.31) | OpenBLAS (pip wheels: numpy 0.3.23, scipy 0.3.28) |
+| numpy / scipy | 2.5.4 / 1.18.1 | 2.4.6 / 1.17.1 | 2.5.4 / 1.18.1 | 1.26.4 / 1.15.3 |
+
 AUC = mean evaluation return over 125 epochs.
 
 | | laptop | PSI, env `neo` | PSI, env `neo312` (your set 4) | server, env `neo-authors` |
@@ -71,6 +79,10 @@ Checked run by run with `check_identical.py` (evaluation curve, node and edge co
   - This holds even for the laptop and `neo312`, which have the same package versions but a different CPU and BLAS.
   - So every machine is another random draw of the same 20 tasks. A paired per-task difference has an SD of about 24 points, so 20-task means can differ by several points.
   - Your numbers and mine are within that.
+  - Which machines agree most, per task (Pearson r of the 20 AUCs, authors' code):
+    - For NEO (first ev.), the server and PSI env `neo` agree most (r = 0.90; the other pairs 0.40–0.78).
+    - The server's EPYC 7702 is the same Zen 2 chip as the 7702P nodes that ran part of the `neo` runs, which could add to that agreement.
+    - It is only a hint. No run is identical, because numpy, scipy and OpenBLAS differ. For NEO, the closest pair is laptop–server instead (r = 0.70). With 20 tasks these correlations are noisy.
 - **What every machine agrees on:**
   - The corrected code lowers NEO (first ev.) by 13–22 points and leaves NEO nearly unchanged:
 
