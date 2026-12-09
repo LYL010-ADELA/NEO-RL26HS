@@ -1,12 +1,12 @@
 # All NYC runs side by side, and what the server runs added
 
-*9 Dec 2026, Yilin. Written for Céline, to line up her PSI runs with the laptop and server runs. Details: [ABLATION.md](ABLATION.md), [C3_AUTHORS_ENV.md](C3_AUTHORS_ENV.md).*
+*9 Dec 2026, Yilin. Written for Céline, to line up her PSI runs with the laptop and server runs. Updated after she shared her set 4 pkls (`results_psi/`, acc469c): section 2 now checks them run by run. Details: [ABLATION.md](ABLATION.md), [C3_AUTHORS_ENV.md](C3_AUTHORS_ENV.md).*
 
 ## Status
 
 - All server runs are finished, except eigen-options seeds 1, 2 and 4. They had been running for over 13 h at the time of writing.
-- Every laptop and server run is in [all_runs_per_seed.csv](all_runs_per_seed.csv), one row per run (1,341 runs; `python export_per_seed.py`). Each row gives the AUC, final coverage, whether evaluation ever reached the goal, and the wall clock time.
-- The pkl files themselves stay git-ignored (about 150 MB). Ask if you need them; they are on the server.
+- Every run is in [all_runs_per_seed.csv](all_runs_per_seed.csv), one row per run: 1,341 laptop and server runs, plus Céline's 400 PSI runs (`python export_per_seed.py`). Each row gives the AUC, final coverage, whether evaluation ever reached the goal, and the wall clock time.
+- Céline's set 4 pkls are in the repo (`results_psi/`). The laptop and server pkls stay git-ignored (about 150 MB) and are on the server.
 
 ## 1. The same 20 tasks (seeds 0–19) on every machine
 
@@ -23,7 +23,7 @@ AUC = mean evaluation return over 125 epochs.
 | **corrected code** | | | | |
 | NEO | – | 53.5 * | 48.1 | 48.4 |
 | NEO (first ev.) | – | 36.6 * | 35.6 | 40.8 |
-| NEO − NEO (first ev.) | – | +16.9 * | +12.5 | +7.6 |
+| NEO − NEO (first ev.) | – | +16.9 * | +12.4 | +7.6 |
 | SP-novelty | – | 11.6 * | 11.6 | 11.6 |
 | Q-learning-novelty | – | 0.0 * | 0.0 | 0.0 |
 
@@ -31,30 +31,55 @@ AUC = mean evaluation return over 125 epochs.
 
 Your third version, the authors' code with the paper's settings (`neo312`), gives NEO 56.8, NEO (first ev.) 63.3 (difference −6.5), SP-novelty 1.8 and Q-learning-novelty 0.0. Its start states differ (S4), so its tasks cannot be paired with the others.
 
+NEO − NEO (first ev.) paired by task, with 95 % bootstrap CI and Wilcoxon p. The last rows first average each task over machines, which removes most of the machine noise.
+
+| run | NEO − NEO (first ev.) [95 % CI] | NEO better | p |
+|---|---|---|---|
+| authors' code, laptop | +6.7 [−3.4, +17.3] | 11/20 | 0.35 |
+| authors' code, PSI `neo` | −4.4 [−12.0, +3.0] | 7/20 | 0.27 |
+| authors' code, PSI `neo312` | +0.4 [−12.4, +13.7] | 11/20 | 0.96 |
+| authors' code, server | −7.2 [−13.7, −1.0] | 6/20 | 0.058 |
+| corrected code, PSI `neo` * | +16.9 [+4.1, +29.8] | 14/20 | 0.018 |
+| corrected code, PSI `neo312` | +12.4 [−0.6, +25.8] | 12/20 | 0.13 |
+| corrected code, server | +7.6 [−2.8, +19.2] | 10/20 | 0.31 |
+| paper settings, PSI `neo312` (other start states) | −6.5 [−16.2, +1.4] | 7/20 | 0.33 |
+| **authors' code, mean of the 4 machines per task** | **−1.1 [−6.2, +3.8]** | 10/20 | 0.73 |
+| **corrected code, mean of PSI `neo312` and server per task** | **+10.0 [−0.1, +20.6]** | 10/20 | 0.13 |
+
+On 20 tasks, no single run of the current code is significant. The machine average shows the pattern more clearly, and the 100 server tasks confirm it (section 3).
+
 ## 2. Are our results the same?
 
-- **SP-novelty and Q-learning-novelty: yes, in both code versions.** Your set 4 and the server agree to every digit both summaries show:
+Checked run by run with `check_identical.py` (evaluation curve, node and edge counts, training returns, visitation, eigenvalues of every option update), seeds 0–19:
 
-  | | your set 4 | server |
-  |---|---|---|
-  | SP-novelty, authors' code | AUC 1.8, coverage 50.2 %, 4 of 20 reach the goal | 1.84, 50.24 %, 4 |
-  | SP-novelty, corrected code | AUC 11.6, coverage 59.8 %, 13 of 20 | 11.64, 59.78 %, 13 |
-  | Q-learning-novelty, coverage | 22.8 % / 20.2 % | 22.84 % / 20.16 % |
+| your set 4 (`neo312`) vs | NEO | NEO (first ev.) | SP-novelty | Q-learning-novelty |
+|---|---|---|---|---|
+| laptop, authors' code | 0/20 identical | 0/20 | **20/20** | **20/20** |
+| server, authors' code | 0/20 | 0/20 | **20/20** | 20/20 same run; logged training return differs by ≤ 4e-15 |
+| server, corrected code | 0/20 | 0/20 | **20/20** | 20/20 same run; as above |
+| server, corrected code before your B4 change | 0/20 | 0/20 | 18/20 (seeds 14, 15 differ) | as above |
+| server, paper settings (your code, rerun) | not run | not run | **20/20** | 20/20 same run; as above |
 
-  With the authors' code, laptop and server are bit-identical run for run (`check_identical.py`). With your pkls I could check the PSI runs bit for bit as well.
+- **SP-novelty and Q-learning-novelty: yes, the same runs.**
+  - SP-novelty is bit-identical on every machine, in both code versions.
+  - Q-learning-novelty is bit-identical between PSI and the laptop. On the server the trajectory is the same: evaluation, node and edge counts and visitation are identical. Only the logged training return differs, in the last bit (≤ 4e-15). The likely cause is numpy 1.26 on the server against numpy 2.x on PSI and the laptop.
+- **Your corrected runs use the new B4.** They match the server's post-merge runs on all 20 SP-novelty seeds. They differ from the pre-merge runs on exactly seeds 14 and 15, the two that the B4 change altered.
+- **Your paper-settings code reproduces.** I reran it on the server for SP-novelty and Q-learning-novelty, seeds 0–19 (`run_fix_comparison.py --version paper_settings`). SP-novelty is bit-identical to your runs on all 20 seeds. Q-learning-novelty gives the same runs, with the same last-bit difference in the logged training return (≤ 4e-15).
+- **`export_per_seed.py` with your change:** run here, it reproduces your CSV exactly (1,741 rows, no differing value).
 - **NEO and NEO (first ev.): no run matches across machines, and none can.**
-  - ARPACK's eigenvalues differ by about 1e-14 at the first option update, and from epoch ~26 on the runs diverge ([C3_AUTHORS_ENV.md](C3_AUTHORS_ENV.md)).
+  - ARPACK's eigenvalues already differ at the first option update, by 6e-16 to 4e-13, and from epoch ~26 on the runs diverge ([C3_AUTHORS_ENV.md](C3_AUTHORS_ENV.md)).
+  - This holds even for the laptop and `neo312`, which have the same package versions but a different CPU and BLAS.
   - So every machine is another random draw of the same 20 tasks. A paired per-task difference has an SD of about 24 points, so 20-task means can differ by several points.
   - Your numbers and mine are within that.
 - **What every machine agrees on:**
   - The corrected code lowers NEO (first ev.) by 13–22 points and leaves NEO nearly unchanged:
 
-    | corrected − authors' code | PSI `neo` | PSI `neo312` | server, 20 tasks | server, 100 tasks |
+    | corrected − authors' code [95 % CI] | PSI `neo` * | PSI `neo312` | server, 20 tasks | server, 100 tasks |
     |---|---|---|---|---|
-    | NEO | −0.9 | −1.1 | −2.0 | +0.1 |
-    | NEO (first ev.) | −22.2 | −13.2 | −16.8 | −11.2 |
+    | NEO | −0.9 [−13.3, +10.9] | −1.2 [−16.2, +12.7] | −2.0 [−13.7, +10.4] | +0.1 [−5.4, +5.7] |
+    | NEO (first ev.) | −22.2 [−36.9, −7.7] | −13.2 [−28.9, +2.8] | −16.8 [−29.5, −4.7] | −11.2 [−18.4, −4.0] |
 
-  - So with the corrected code, NEO − NEO (first ev.) is positive on all three runs (+16.9, +12.5, +7.6). With the authors' code it scatters around 0 (−7.2 to +6.7).
+  - So with the corrected code, NEO − NEO (first ev.) is positive on all three runs (+16.9, +12.4, +7.6). With the authors' code it scatters around 0 (−7.2 to +6.7).
 
 ## 3. What only the server runs show
 
@@ -84,10 +109,10 @@ Your third version, the authors' code with the paper's settings (`neo312`), give
 ## 5. To agree on
 
 - **Poster, C3** (Yilin's edit, not yet on Overleaf).
-  - The 20-task table stays the main result, now one row per machine with the authors' and the corrected code. The cluster row uses your set 4: +0.4 / +12.5. It no longer uses +16.9 from the superseded set.
+  - The 20-task table stays the main result, now one row per machine with the authors' and the corrected code. The cluster row uses your set 4: +0.4 / +12.4. It no longer uses +16.9 from the superseded set.
   - The 100-task runs appear only in small print, because they were extra runs.
   - The C3 verdict now reads "inconclusive with the authors' code; holds once the bugs are fixed".
-- **RUN_VARIANTS.md §5** names set 1 (laptop) as the main set for C3 on NYC. The per-machine table above may serve the report better. A single machine's 20 tasks can show either sign.
+- **RUN_VARIANTS.md §5** now names the per-machine table as the main C3 result for NYC (done in acc469c).
 - **The paper-settings result (NEO (first ev.) ahead by 6.5)** does not contradict the corrected-code result. That version keeps B3, and B3 alone gives NEO (first ev.) about 10 points. But its tasks start elsewhere (S4), so it cannot be compared task by task.
 - **Report.** Your new subsection "Additional Check: Corrections to the Author's Code" could use the per-bug numbers from [ABLATION.md](ABLATION.md). I can draft bullets if you like.
-- **Request.** Could you share your set 4 pkls (original, fixed, paper_settings)? With them I can check SP-novelty and Q-learning-novelty bit for bit, and add your NEO runs to the per-task comparison.
+- **Wording "bit-identical in every environment"** (RUN_VARIANTS.md §2, DEVIATIONS D4). It is exact for SP-novelty. For Q-learning-novelty on the server, the run is the same but the logged training return differs in the last bit; DEVIATIONS D4 now says so.
