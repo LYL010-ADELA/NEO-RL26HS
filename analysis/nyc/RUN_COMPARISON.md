@@ -4,7 +4,7 @@
 
 ## Status
 
-- All server runs are finished, except eigen-options seeds 1, 2 and 4. They had been running for over 13 h at the time of writing.
+- All server runs are finished. The last eigen-options seeds ended on 10 Dec; see section 3.
 - Every run is in [all_runs_per_seed.csv](all_runs_per_seed.csv), one row per run: 1,341 laptop and server runs, plus Céline's 400 PSI runs (`python export_per_seed.py`). Each row gives the AUC, final coverage, whether evaluation ever reached the goal, and the wall clock time.
 - Céline's set 4 pkls are in the repo (`results_psi/`). The laptop and server pkls stay git-ignored (about 150 MB) and are on the server.
 
@@ -106,9 +106,8 @@ Checked run by run with `check_identical.py` (evaluation curve, node and edge co
   - **Q-learning-novelty.** Both readings of the appendix's bonus β/√N(s) stay at AUC ≤ 0.2.
     - Optimistic initial Q-values (not in the paper) raise coverage to 98 %, and every task reaches the goal in training. The AUC is still only 0.1.
 - **Eigen-options.**
-  - Seed 0: `ArpackNoConvergence` after 6.3 h.
+  - Seeds 0, 1, 2, 4: `ArpackNoConvergence` (0 of 4 eigenvectors converged) after 6.3, 18.6, 28.7 and 13.7 h.
   - Seed 3: finished in 0.4 h but never reaches the goal.
-  - Seeds 1, 2, 4: still running after 13 h.
   - This matches the paper's "the solver would crash".
 
 ## 4. Your B4 change (90766f5)

@@ -79,7 +79,7 @@ Started together after the batch; wall clock from logs/authors_env/run_eigen.log
 | seed | outcome | wall clock |
 |---|---|---|
 | 0 | ArpackNoConvergence: 0/4 eigenvectors converged after 52,251 iterations (SciPy's cap, 10 × nodes), at the option update at step 100,000 | 6.3 h |
-| 1 | still running when this was written (nothing logged yet) | – |
-| 2 | still running when this was written (last logged step 164,000) | – |
+| 1 | ArpackNoConvergence: 0/4 eigenvectors converged after 74,531 iterations (SciPy's cap, 10 × nodes), at the option update at step 100,000 | 18.6 h |
+| 2 | ArpackNoConvergence: 0/4 eigenvectors converged after 85,911 iterations (SciPy's cap, 10 × nodes), at the option update at step 200,000 | 28.7 h |
 | 3 | finished, AUC 0.0, goal reached in evaluation: no, final coverage 73 % | 0.4 h |
-| 4 | still running when this was written (nothing logged yet) | – |
+| 4 | ArpackNoConvergence: 0/4 eigenvectors converged after 67,331 iterations (SciPy's cap, 10 × nodes), at the option update at step 100,000 | 13.7 h |

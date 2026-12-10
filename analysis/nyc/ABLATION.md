@@ -165,16 +165,18 @@ The five seeds were started together, after the batch.
 | seed | outcome | wall clock |
 |---|---|---|
 | 0 | `ArpackNoConvergence`: 0 of 4 eigenvectors converged after 52,251 iterations (SciPy's cap, 10 × nodes), at the option update at 100k steps | 6.3 h |
-| 1 | still running | > 11.5 h |
-| 2 | still running (last logged step 164k) | > 11.5 h |
+| 1 | `ArpackNoConvergence`: 0 of 4 converged after 74,531 iterations, at the option update at 100k steps | 18.6 h |
+| 2 | `ArpackNoConvergence`: 0 of 4 converged after 85,911 iterations, at the option update at 200k steps | 28.7 h |
 | 3 | finished; never reached the goal (AUC 0.0), final coverage 73 % | 0.4 h |
-| 4 | still running | > 11.5 h |
+| 4 | `ArpackNoConvergence`: 0 of 4 converged after 67,331 iterations, at the option update at 100k steps | 13.7 h |
+
+Four of the five seeds fail, all in the same way. Each failure comes after 6–29 h, almost all of it spent inside the one option update that fails.
 
 - **What the code does.** In the directed case, eigen-options replaces the Laplacian with its polar factor, which is a dense n × n matrix. It then asks ARPACK for the four eigenvalues with the smallest real part (`eigs(which='SR')`), without shift-invert.
   - Each update takes longer as the agent's graph grows. For seed 2, the first three updates started after 24 s, 7 min and 30 min.
   - When ARPACK does not converge, it stops only at the iteration cap.
 - **Same failure on two machines.** On the laptop, seed 0 failed the same way: its 4th update ran for about 2 h and then hit the cap ([MEETING_2026-11-10.md](MEETING_2026-11-10.md)).
-- **Conclusion.** The paper reports that eigen-options crashes on NYC (§6), and we reproduce this. As implemented, it is not a usable baseline on NYC. The one finished run never reaches the goal.
+- **Conclusion.** The paper reports that eigen-options crashes on NYC (§6), and we reproduce this: 4 of 5 seeds crash. As implemented, it is not a usable baseline on NYC. The one finished run never reaches the goal.
 
 ## What this changes for the report and poster
 
@@ -185,11 +187,10 @@ The five seeds were started together, after the batch.
   - The bugs prop up NEO (first ev.), not NEO. The main ones are the ε = 0.1 evaluation, which the paper does not describe (it says ε = 0), and the uncounted dead ends.
 - **NEO.** It does not depend on the bugs: the corrected code changes it by +0.1 over 100 tasks.
 - **Q-learning-novelty.** Neither of the paper's two bonus forms, the bug fixes, nor an optimistic start brings it near 20.1. Optimism makes it cover 98 % of the graph, but it still almost never reaches the goal in evaluation.
-- **Eigen-options.** The failure is reproduced on two machines.
+- **Eigen-options.** 4 of 5 seeds crash with `ArpackNoConvergence` after 6–29 h, and the one finished run never reaches the goal. The failure is reproduced on two machines.
 
 ## Open
 
-- **Eigen-options seeds 1, 2 and 4** were still running when this was written (11.5 h).
 - **C3 with the corrected code** was run on one machine. Its NEO (first ev.) runs are machine-dependent like all NEO runs, although PSI's 20-task value has the same sign.
 - **Why greedy evaluation hurts NEO (first ev.) so much more than NEO** is not yet understood. How much B4 alone costs it is also uncertain: 14.6 points now, 22.9 before Céline's change, and the two differ only by noise.
 

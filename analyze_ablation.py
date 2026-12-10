@@ -121,15 +121,20 @@ def main():
     start, ends = None, {}
     queue_log = os.path.join('logs', 'authors_env', 'run_eigen.log')
     if os.path.exists(queue_log):
+        day, last = 0, None  # the log has times of day only; lines are in time order, so a smaller time is the next day
         for line in open(queue_log):
             m = re.match(r'(\d\d):(\d\d):(\d\d) (.*)', line)
             if not m:
                 continue
             t = int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3])
+            if last is not None and t < last:
+                day += 1
+            last = t
+            t += day * 86400
             if 'starting eigen-options' in m[4]:
                 start = t
             elif e := re.match(r'(done|FAILED) eigen (\d+)', m[4]):
-                ends[int(e[2])] = (t - start) % 86400 if start is not None else None  # runs < 24 h
+                ends[int(e[2])] = t - start if start is not None else None
     for log in sorted(glob.glob(os.path.join('logs', 'authors_env', 'eigen_seed*.log')),
                       key=lambda p: int(re.search(r'seed(\d+)', p).group(1))):
         s = int(re.search(r'seed(\d+)', log).group(1))
@@ -144,7 +149,7 @@ def main():
                    f'{"yes" if max(r["eval_returns"]) > 0 else "no"}, '
                    f'final coverage {r["node_counts"][-1] / len(r["visitation"]) * 100:.0f} %')
         elif arpack := re.search(r'ArpackNoConvergence: .*?\((\d+) iterations, (\d+)/(\d+) eigenvectors converged\)', txt):
-            update = (int(steps[-1]) // 50000 + 1) * 50000 if steps else None
+            update = (int(steps[-1]) // 50000 + 1) * 50000 if steps else None  # logged every 2k steps, updates every 50k
             out = (f'ArpackNoConvergence: {arpack[2]}/{arpack[3]} eigenvectors converged after {int(arpack[1]):,} '
                    f'iterations (SciPy\'s cap, 10 × nodes)' + (f', at the option update at step {update:,}' if update else ''))
         elif (err := re.findall(r'\w+Error[^\n]*', txt)):
