@@ -82,12 +82,22 @@ Old or cancelled result sets, not to be used:
 
 ## 5. Which set for which part of the report
 
-| Report part | Main result set | Optional |
+Everything compared with the paper uses **as published + paper settings**:
+- the poster's C2 figure already does;
+- it removes the trivial tasks of D16;
+- its evaluation is greedy (ε = 0), so a 100 means the goal was found;
+- it ran in the `requirements.txt` environment.
+
+The as-published runs go to the appendix, to show that the conclusions do not depend on this choice. Every caption names the code version ("authors' code with the paper's stated settings, S1–S4").
+
+| Report part | Main result set | Appendix / optional |
 |---|---|---|
-| C2, NYC reproduction | 1 (as published, the code that should have produced Fig. 3k) | 4 `paper_settings`: the closest we get to the paper's conditions; 4 `original` and 5: reruns on other machines (NEO 49–54 everywhere) |
-| Bugs in the authors' code | 4 `original` vs `fixed` (same environment, same graph); 6 for the effect of each bug alone | 5: corrected code on 100 tasks |
-| C3, one vs several eigenvectors | NYC: the per-machine table of seeds 0–19 (sets 1, 4, 5; authors' and corrected code; `analysis/nyc/RUN_COMPARISON.md` §1), because a single machine's 20 tasks can show either sign. Cities: 2 | 5: 100 tasks on one machine; 3 |
-| Extension, other cities | 2 (the authors' code as published) | 3 (with the paper's settings) |
+| C2, NYC reproduction | 4 `paper_settings` (`poster_fig_c2.py`: the paper's Fig. 3k next to ours) | 1, 4 `original` and 5: the authors' code as published, on three machines (NEO 49–54 everywhere) |
+| Bugs in the authors' code | 4: all three versions (`plots_fix_comparison/`); 6 for the effect of each bug alone | 5: corrected code on 100 tasks |
+| C3, one vs several eigenvectors | NYC: the per-machine table of seeds 0–19 (sets 1, 4, 5; authors' and corrected code; `analysis/nyc/RUN_COMPARISON.md` §1), because a single machine's 20 tasks can show either sign. Not the paper-settings runs: they keep the bugs | 5: 100 tasks on one machine; cities: 2 and 3 |
+| Extension, other cities | 3 (`plots_many_streets_paper_settings/`) | 2 (`plots_many_streets/`, as published) |
+
+Figures per section: `REPORT_OUTLINE.md`.
 
 ## 6. What the three code versions give (20 seeds, `neo312`)
 
