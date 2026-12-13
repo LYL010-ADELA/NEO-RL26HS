@@ -4,7 +4,7 @@
 The PDF was removed from the repo at HEAD. You can recover it with `git show dc4de29:Novel_Exploration_via_Orthogonality.pdf > NEO_paper.pdf`.
 **Group:** Céline Wallart, Nathan Brack, Yilin Lin, Adrian · **Supervisor:** Lucia Pezzetti
 **Course:** UZH Reinforcement Learning, Reproducibility Project, Fall 2026 · **Poster session:** 15 Dec 2026
-**Status:** draft, 20 Oct 2026
+**Status:** the plan as written on 20 Oct 2026, kept for reference. Results and where to find them: [README.md](README.md).
 
 ---
 
