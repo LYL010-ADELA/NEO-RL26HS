@@ -2,7 +2,7 @@
 
 A reproduction of **NEO**: A. Theophilou and Ö. Şimşek, *Novel Exploration via Orthogonality*, NeurIPS 2025 ([OpenReview](https://openreview.net/forum?id=yJS1eZSNUv)).
 
-- **Who:** Céline Wallart, Nathan Cincera Brack, Yilin Lin and Adrian Cazar Rubio.
+- **Who:** Adrian Cazar Rubio, Nathan Cincera Brack, Yilin Lin and Céline Wallart.
 - **Course:** Reinforcement Learning reproducibility project, University of Zurich, Fall 2026. Supervisor: Lucia Pezzetti.
 - **Code base:** a fork of the authors' code, [AndreasTheo/NEO](https://github.com/AndreasTheo/NEO).
   - The authors' files are unchanged, except for one indentation fix that lets the code import ([DEVIATIONS.md](DEVIATIONS.md), D1).
