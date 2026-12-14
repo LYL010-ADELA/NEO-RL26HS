@@ -281,9 +281,9 @@ METHODS = {
     'sp':    ('oracle', 4, 'SP-novelty'),
     'qlnov': ('Qlearning-novelty', 4, 'Q-learning-novelty'),  # no options; num_options only enters the file name
 }
-# the paper's colours: chart_utils.color_ls in the method order of plots.ipynb
-# (NEO, Cover, Eigen, NEO(first-ev), SP-novelty, Qlearning-novelty)
-METHOD_COLORS = {'neo': '#76a77d', 'neo1': '#5e5e5e', 'sp': '#a9c1d5', 'qlnov': '#e6a984'}
+# the paper's colours as in Fig. 3k, the NYC panel (paper/digitize_fig3k.py SERIES; poster Fig. 2), so that all our
+# figures match it; NEO (first ev.) is not in Fig. 3k and keeps its colour from chart_utils.color_ls (plots.ipynb).
+METHOD_COLORS = {'neo': '#76a77d', 'neo1': '#5e5e5e', 'sp': '#c67171', 'qlnov': '#6678ad'}
 
 def main(instances=1, methods=tuple(METHODS), paper_settings=False):
     env_names = ['street']
