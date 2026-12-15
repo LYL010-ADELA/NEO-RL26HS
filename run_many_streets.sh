@@ -26,6 +26,10 @@ INSTANCES=${INSTANCES:-1}
 METHODS=${METHODS:-"neo neo1 sp qlnov"}
 # PAPER_SETTINGS=1: the authors' code with the paper's settings (paper_settings.py), files with a _papersettings suffix
 PAPER_FLAG=$([ "${PAPER_SETTINGS:-0}" = 1 ] && echo --paper-settings)
+# FIXED=1: the corrected code (neo_fixes.py, bugs B1-B6 fixed), files with a _fixed suffix
+[ "${FIXED:-0}" = 1 ] && PAPER_FLAG="$PAPER_FLAG --fixed"
+# EPOCHS=400 (with FIXED=1): train for 400 epochs instead of 125; ~3.2x the runtime, so use e.g. --partition=long --time=1-00:00:00
+[ -n "${EPOCHS:-}" ] && PAPER_FLAG="$PAPER_FLAG --epochs $EPOCHS"
 
 # keep numpy/scipy from grabbing every core on the node
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK

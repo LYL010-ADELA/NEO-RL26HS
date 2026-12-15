@@ -108,9 +108,11 @@ def evaluate_agent_fixed(agent, env, start_state, goal_state, max_time_steps):
     return eval_return
 
 
-def run_training_on_env_fixed(G, env_name, option_name, num_options=4, eval_interval=2000, option_eps=0.1, det_option_policy=True, reward_eval=True, RW_LAP=True, seeds=(0,)):
+def run_training_on_env_fixed(G, env_name, option_name, num_options=4, eval_interval=2000, option_eps=0.1, det_option_policy=True, reward_eval=True, RW_LAP=True, seeds=(0,), max_steps=None):
     # Many_Streets_Eval.run_training_on_env with the fixes above; everything not marked [Bn] is unchanged.
     # Same return values: instance_list, eval_instance_list, node_instance_list, edge_instance_list, agent, visitation_mat, info_instance_list
+    # max_steps: training steps per run; None = the code's own length (250k on graphs with >= 3000 nodes, i.e. 125 epochs).
+    # Longer runs must stay at <= 64 options (16 updates of 4), since B7 (option index shift beyond 64) is not fixed.
     directed = True
     G = renumber_graph(copy.deepcopy(G))
     pos = nx.get_node_attributes(G, 'pos')
@@ -126,6 +128,8 @@ def run_training_on_env_fixed(G, env_name, option_name, num_options=4, eval_inte
     else:
         ep_time_horizon = len(G.nodes)
         max_steps_mul = max_steps_mul * 1000
+    if max_steps is not None:
+        max_steps_mul = max_steps  # longer runs (Many_Streets_Eval.py --fixed --epochs N); not in the authors' code
     option_limit = 0 if option_name in ('Qlearning-novelty', 'Qlearning') else 64
     agent = AgentQ2Fixed(G, gw, option_limit, policy="epsilon_greedy", epsilon=0.1, alpha=0.4, gamma=0.99, initialization_states=None, option_eps=option_eps, det_option_policy=det_option_policy)
     agent.update_options = reward_eval

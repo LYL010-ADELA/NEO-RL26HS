@@ -267,11 +267,12 @@ def run_training_on_env(G, env_name, option_name, num_options=4, instances=1, ma
         print('len: ', len(new_G.nodes()))
     return instance_list, eval_instance_list, node_instance_list, edge_instance_list, running_agent, visitation_mat, info_instance_list
 
-def get_save_name(option_name, city, RW_LAP=True, nsa_greedy=False, det_option_policy=True, num_options=4, option_eps=0.1, instances=1, paper_settings=False):
+def get_save_name(option_name, city, RW_LAP=True, nsa_greedy=False, det_option_policy=True, num_options=4, option_eps=0.1, instances=1, paper_settings=False, fixed=False, epochs=125):
     # result file of one (city, method) run; multi-seed runs get a _seeds<N> suffix so they don't overwrite the single-seed ones
     # results go to $NEO_RESULTS_DIR if set (e.g. on /work, the files are ~30 MB each), else to the current folder
-    # runs of the authors' code with the paper's settings (--paper-settings) get a _papersettings suffix
-    seeds = ('' if instances == 1 else '_seeds' + str(instances)) + ('_papersettings' if paper_settings else '')
+    # runs of the authors' code with the paper's settings (--paper-settings) get a _papersettings suffix,
+    # runs of the corrected code (--fixed, neo_fixes.py) a _fixed suffix, longer runs (--epochs) an _epochs<N> suffix
+    seeds = ('' if instances == 1 else '_seeds' + str(instances)) + ('_papersettings' if paper_settings else '') + ('_fixed' if fixed else '') + ('' if epochs == 125 else '_epochs' + str(epochs))
     return os.path.join(os.environ.get('NEO_RESULTS_DIR', '.'), 'NEO_n_' + option_name + '_street_' + city.replace(' ', '_') + '_' + str(RW_LAP) + '_' + str(nsa_greedy) + '_' + str(det_option_policy) + '__' + str(num_options) + '_' + str(option_eps) + seeds + '.pkl')
 
 # method -> (option name in the code, options per update, plot label); same keys as run_nyc.py
@@ -285,7 +286,7 @@ METHODS = {
 # figures match it; NEO (first ev.) is not in Fig. 3k and keeps its colour from chart_utils.color_ls (plots.ipynb).
 METHOD_COLORS = {'neo': '#76a77d', 'neo1': '#5e5e5e', 'sp': '#c67171', 'qlnov': '#6678ad'}
 
-def main(instances=1, methods=tuple(METHODS), paper_settings=False):
+def main(instances=1, methods=tuple(METHODS), paper_settings=False, fixed=False, epochs=125):
     env_names = ['street']
     #option_name = 'Qlearning'
     #option_name = 'hotspot_options' (we refer to our NEO options as hotspot_options in code)
@@ -321,7 +322,12 @@ def main(instances=1, methods=tuple(METHODS), paper_settings=False):
                             if paper_settings:
                                 # the same code with the paper's settings swapped in (paper_settings.py, DEVIATIONS.md S1-S4)
                                 from paper_settings import run_training_on_env_paper_settings as train_fn
-                            train, evals, nodes, edges, last_agent, visitation_mat, info = train_fn(city_G, env_name, option_name=option_name, num_options=num_options, directed=False, option_eps=option_eps, nsa_greedy=nsa_greedy, det_option_policy=det_option_policy, reward_eval=reward_eval, RW_LAP=RW_LAP, seeds=[seed])
+                            if fixed:
+                                # the corrected code (neo_fixes.py, bugs B1-B6 fixed, the code's own settings), called as in run_fix_comparison.py
+                                from neo_fixes import run_training_on_env_fixed
+                                train, evals, nodes, edges, last_agent, visitation_mat, info = run_training_on_env_fixed(city_G, env_name, option_name=option_name, num_options=num_options, option_eps=option_eps, det_option_policy=det_option_policy, reward_eval=reward_eval, RW_LAP=RW_LAP, seeds=[seed], max_steps=None if epochs == 125 else epochs * 2000)
+                            else:
+                                train, evals, nodes, edges, last_agent, visitation_mat, info = train_fn(city_G, env_name, option_name=option_name, num_options=num_options, directed=False, option_eps=option_eps, nsa_greedy=nsa_greedy, det_option_policy=det_option_policy, reward_eval=reward_eval, RW_LAP=RW_LAP, seeds=[seed])
                             instance_list += train
                             eval_instance_list += evals
                             node_instance_list += nodes
@@ -330,7 +336,7 @@ def main(instances=1, methods=tuple(METHODS), paper_settings=False):
                         results['env_results'][(city, option_name)] = {'city': city, 'node_instance_list:': node_instance_list, 'edge_instance_list': edge_instance_list, 'stochastic': stochastic, 'option_name': option_name,'num_options': num_options, 'training_returns': instance_list,'eval_returns': eval_instance_list,'final_agent': last_agent,'visitation_mat': visitation_mat,'info_instance_list': info_instance_list}
                         for k in range(len(eval_instance_list)):
                             print('eval_instance_list: ', np.shape(instance_list[k]))
-                        save_name = get_save_name(option_name, city, RW_LAP, nsa_greedy, det_option_policy, num_options, option_eps, instances, paper_settings)
+                        save_name = get_save_name(option_name, city, RW_LAP, nsa_greedy, det_option_policy, num_options, option_eps, instances, paper_settings, fixed, epochs)
                         with open(save_name, "wb") as f:
                             pickle.dump({'env_results': {(city, option_name): results['env_results'][(city, option_name)]}}, f)
         
@@ -339,13 +345,23 @@ if __name__ == "__main__":
     # python Many_Streets_Eval.py "Cape Town" Zurich --instances 20 -> only these cities, seeds 0-19 each
     # python Many_Streets_Eval.py --methods neo1                -> only NEO (first ev.)
     # python Many_Streets_Eval.py --paper-settings --instances 20 -> the same code with the paper's settings (paper_settings.py)
+    # python Many_Streets_Eval.py --fixed --instances 20          -> the corrected code (neo_fixes.py, bugs B1-B6 fixed)
+    # python Many_Streets_Eval.py --fixed --epochs 400            -> the same, trained for 400 epochs (800k steps) instead of 125
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('cities', nargs='*', default=list(CITIES))
     parser.add_argument('--instances', type=int, default=1, help='number of seeds (each with its own start/goal)')
     parser.add_argument('--methods', nargs='+', choices=list(METHODS), default=list(METHODS))
     parser.add_argument('--paper-settings', action='store_true', help="the authors' code with the paper's settings (paper_settings.py, DEVIATIONS.md S1-S4)")
+    parser.add_argument('--fixed', action='store_true', help="the corrected code (neo_fixes.py, bugs B1-B6 fixed, the code's own settings)")
+    parser.add_argument('--epochs', type=int, default=125, help='training length in epochs of 2000 steps (only with --fixed; the paper and the code use 125)')
     args = parser.parse_args()
+    if args.paper_settings and args.fixed:
+        parser.error('--paper-settings and --fixed are two different code versions; choose one')
+    if args.epochs != 125 and not args.fixed:
+        parser.error('--epochs is only available for the corrected code (--fixed)')
+    if args.epochs > 425:
+        parser.error('at most 425 epochs: beyond 850k steps NEO has more than 64 options, where the unfixed bug B7 shifts the option indices')
     cities = args.cities
-    main(instances=args.instances, methods=args.methods, paper_settings=args.paper_settings)
+    main(instances=args.instances, methods=args.methods, paper_settings=args.paper_settings, fixed=args.fixed, epochs=args.epochs)
 

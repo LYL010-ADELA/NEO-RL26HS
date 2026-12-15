@@ -4,6 +4,8 @@
 #        python viz_many_streets.py Paris London
 #        python viz_many_streets.py --instances 5   (which multi-seed results to use for seeds/, default 20)
 #        python viz_many_streets.py --paper-settings         (the authors' code with the paper's settings, into plots_many_streets_paper_settings/)
+#        python viz_many_streets.py --fixed                  (the corrected code, neo_fixes.py, into plots_many_streets_fixed/)
+#        python viz_many_streets.py --fixed --epochs 400     (its 400-epoch runs; seeds/ files get an _epochs400 suffix)
 # Writes into plots_many_streets/:
 #   maps/city_maps.pdf                          street graph of every city, with start, goal and requested city center
 #   discovery/neo_discovery_all_cities.pdf      NEO: % of states discovered vs training steps, one line per city
@@ -38,6 +40,9 @@ from Many_Streets_Eval import METHODS as RUN_METHODS, METHOD_COLORS  # method ->
 EVAL_INTERVAL = 2000  # node counts are recorded every eval_interval training steps (run_training_on_env default)
 OUT_ROOT = 'plots_many_streets'
 PAPER = False  # --paper-settings: results of Many_Streets_Eval.py --paper-settings (paper_settings.py, DEVIATIONS.md S1-S4)
+FIXED = False  # --fixed: results of Many_Streets_Eval.py --fixed (neo_fixes.py, bugs B1-B6 fixed; the code's own start/goal rule)
+EPOCHS = 125   # --epochs: training length of the runs to load (125 = the paper's and the code's)
+PAPER_EPOCHS = 125  # 250k steps / 2000: where the paper's curves end; marked in longer runs
 
 METHODS = {m: (RUN_METHODS[m][2], METHOD_COLORS[m]) for m in RUN_METHODS}  # method -> (label, color), paper colours
 # fixed color per city (follows the city, not its rank)
@@ -61,7 +66,7 @@ def load_results(cities, instances=1):
     results = {}
     for city in cities:
         for method, (option_name, num_options, _) in RUN_METHODS.items():
-            save_name = get_save_name(option_name, city, num_options=num_options, instances=instances, paper_settings=PAPER)
+            save_name = get_save_name(option_name, city, num_options=num_options, instances=instances, paper_settings=PAPER, fixed=FIXED, epochs=EPOCHS)
             if not os.path.exists(save_name):
                 continue
             with open(save_name, 'rb') as f:
@@ -229,6 +234,11 @@ def plot_curves_per_city(results, metric='states', subdir='discovery', suffix=''
                 ax.fill_between(x, np.clip(m - ci, 0, 100), np.clip(m + ci, 0, 100), color=color, alpha=0.18, linewidth=0)
         ax.set_title(city, loc='left')
         ax.set_ylim(0, 100) if metric == 'states' else ax.set_ylim(-3, 103)
+        if x[-1] > PAPER_EPOCHS * (EVAL_INTERVAL / 1000 if metric == 'states' else 1):
+            # longer runs than the paper's: mark where the paper (and the code) stop
+            ax.axvline(PAPER_EPOCHS * (EVAL_INTERVAL / 1000 if metric == 'states' else 1), color=TEXT_2, linestyle='--', linewidth=1)
+            if ax is axes.flat[0]:
+                ax.text(PAPER_EPOCHS * (EVAL_INTERVAL / 1000 if metric == 'states' else 1), 101, ' paper stops (125 epochs)', fontsize=8, color=TEXT_2, va='top')
     n = len(cities)
     for i, ax in enumerate(axes.flat[:n]):
         if i % axes.shape[1] == 0:
@@ -238,7 +248,7 @@ def plot_curves_per_city(results, metric='states', subdir='discovery', suffix=''
             ax.xaxis.set_tick_params(labelbottom=True)
     fig.tight_layout()
     method_legend(fig)
-    note = '' if metric == 'states' else 'reward: evaluation (epsilon = ' + ('0, as in the paper' if PAPER else '0.1, as in the original code') + ') every 2000 training steps (= 1 epoch), 100 if the goal is reached, else 0'
+    note = '' if metric == 'states' else 'reward: evaluation (epsilon = ' + ('0, as in the paper' if PAPER else '0, corrected code' if FIXED else '0.1, as in the original code') + ') every 2000 training steps (= 1 epoch), 100 if the goal is reached, else 0'
     if n_seeds > 1:
         note = ' · '.join(filter(None, [f'line: mean over {n_seeds} seeds (each seed has its own start and goal), band: 95% confidence interval', note]))
     if note:
@@ -351,9 +361,14 @@ if __name__ == '__main__' or INTERACTIVE:
     parser.add_argument('cities', nargs='*', default=list(CITIES))
     parser.add_argument('--instances', type=int, default=20, help='number of seeds of the multi-seed runs used in seeds/')
     parser.add_argument('--paper-settings', action='store_true', help="results of Many_Streets_Eval.py --paper-settings")
+    parser.add_argument('--fixed', action='store_true', help="results of Many_Streets_Eval.py --fixed")
+    parser.add_argument('--epochs', type=int, default=125, help='training length of the runs to load (Many_Streets_Eval.py --epochs)')
     args = parser.parse_args([] if INTERACTIVE else None)
+    EPOCHS = args.epochs
     if args.paper_settings:
         PAPER, OUT_ROOT = True, 'plots_many_streets_paper_settings'
+    if args.fixed:
+        FIXED, OUT_ROOT = True, 'plots_many_streets_fixed'
 
     results = load_results(args.cities)
     missing = [c for c in args.cities if c not in results]
@@ -371,7 +386,7 @@ if __name__ == '__main__' or INTERACTIVE:
 
     seed_results = load_results(args.cities, instances=args.instances)
     if seed_results:
-        suffix = f'_seeds{args.instances}'
+        suffix = f'_seeds{args.instances}' + ('' if EPOCHS == 125 else f'_epochs{EPOCHS}')
         plot_curves_per_city(seed_results, subdir='seeds', suffix=suffix)
         plot_curves_per_city(seed_results, metric='reward', subdir='seeds', suffix=suffix)
         plot_final_coverage(seed_results, subdir='seeds', suffix=suffix)
