@@ -28,8 +28,8 @@ How to run each version:
 | | As published | Corrected | As published + paper settings |
 |---|---|---|---|
 | NYC, one run | `run_nyc.py` or `run_fix_comparison.py --version original` | `run_fix_comparison.py --version fixed` | `run_fix_comparison.py --version paper_settings` |
-| 7 cities | `Many_Streets_Eval.py` | (not run) | `Many_Streets_Eval.py --paper-settings` (`PAPER_SETTINGS=1` in `run_many_streets.sh`) |
-| Plots, 7 cities | `viz_many_streets.py`, `plots_many_streets.py` → `plots_many_streets/` | — | the same with `--paper-settings` → `plots_many_streets_paper_settings/` |
+| 7 cities | `Many_Streets_Eval.py` | `Many_Streets_Eval.py --fixed` (`FIXED=1` in `run_many_streets.sh`); longer runs with `--epochs N` (`EPOCHS=N`, at most 425, DEVIATIONS.md D17) | `Many_Streets_Eval.py --paper-settings` (`PAPER_SETTINGS=1` in `run_many_streets.sh`) |
+| Plots, 7 cities | `viz_many_streets.py`, `plots_many_streets.py` → `plots_many_streets/` | the same with `--fixed` (and `--epochs N` in `viz_many_streets.py`) → `plots_many_streets_fixed/` | the same with `--paper-settings` → `plots_many_streets_paper_settings/` |
 
 ## 2. Software environments
 
@@ -67,6 +67,7 @@ Results are on `/work/cewallar/PhD_UZH/Reinforcement_Learning_NEO/` unless state
 | 4 | NYC fix comparison | as published, corrected, as published + paper settings | new `neo312` | `fix_comparison/{original,fixed,paper_settings}/`; copy in the repo: `results_psi/fix_comparison/` | `plots_fix_comparison/` | done |
 | 5 | NYC rerun (Yilin) | as published, corrected | server | `results/authors_env/`, `results/fix_comparison/fixed/` on Yilin's server; seeds 0–19, NEO variants 0–99 | `analysis/nyc/C3_AUTHORS_ENV.md`, `RUN_COMPARISON.md` | done |
 | 6 | NYC ablation, one bug fix at a time (Yilin) | `neo_ablation.py` | server | `results/ablation/` on Yilin's server; seeds 0–19 | `analysis/nyc/ABLATION.md` | done (eigen-options partly) |
+| 7 | 7 cities | corrected | new `neo312` | `many_streets_results/` (files `*_seeds20_fixed.pkl`: 125 epochs; `*_seeds20_fixed_epochs{200,300,400}.pkl`: longer runs, D17); 20 seeds | `plots_many_streets_fixed/seeds/` (`*_seeds20.pdf`; `*_epochs<N>.pdf` with a dashed line at epoch 125) | done |
 
 Every NYC run of sets 1, 4, 5 and 6, plus the old `fix_comparison_env_neo/`, is listed with its AUC, final coverage and "goal reached" in `analysis/nyc/all_runs_per_seed.csv` (`python export_per_seed.py`; each machine adds its own runs and keeps the others' rows).
 
@@ -94,8 +95,8 @@ The as-published runs go to the appendix, to show that the conclusions do not de
 |---|---|---|
 | C2, NYC reproduction | 4 `paper_settings` (`poster_fig_c2.py`: the paper's Fig. 3k next to ours) | 1, 4 `original` and 5: the authors' code as published, on three machines (NEO 49–54 everywhere) |
 | Bugs in the authors' code | 4: all three versions (`plots_fix_comparison/`); 6 for the effect of each bug alone | 5: corrected code on 100 tasks |
-| C3, one vs several eigenvectors | NYC: the per-machine table of seeds 0–19 (sets 1, 4, 5; authors' and corrected code; `analysis/nyc/RUN_COMPARISON.md` §1), because a single machine's 20 tasks can show either sign. Not the paper-settings runs: they keep the bugs | 5: 100 tasks on one machine; cities: 2 and 3 |
-| Extension, other cities | 3 (`plots_many_streets_paper_settings/`) | 2 (`plots_many_streets/`, as published) |
+| C3, one vs several eigenvectors | NYC: the per-machine table of seeds 0–19 (sets 1, 4, 5; authors' and corrected code; `analysis/nyc/RUN_COMPARISON.md` §1), because a single machine's 20 tasks can show either sign. Not the paper-settings runs: they keep the bugs | 5: 100 tasks on one machine; cities: 2, 3 and 7 |
+| Extension, other cities | 3 (`plots_many_streets_paper_settings/`) | 2 (`plots_many_streets/`, as published); 7 (`plots_many_streets_fixed/`, corrected code, 125 epochs and longer) |
 
 Figures per section: `REPORT_OUTLINE.md`.
 
@@ -112,6 +113,11 @@ NYC, frozen graph (set 4, `plots_fix_comparison/summary.md`). AUC = mean evaluat
 | NEO, final coverage | 86 % | 88 % | 77 % | – |
 
 7 cities, mean over cities (sets 2 and 3), as published → paper settings: NEO AUC 26 → 44 and coverage 81 → 66 %; NEO (first ev.) AUC 19 → 45 and coverage 78 → 64 %; SP-novelty AUC 2 → 2; Q-learning-novelty AUC 1.5 → 0.7.
+
+7 cities, corrected code (set 7), mean over cities, 125 → 400 epochs: NEO AUC 22.0 → 60.0 and coverage 83 → 92 %; NEO (first ev.) AUC 18.3 → 56.7 and 80 → 90 %; SP-novelty AUC 4.9 → 9.4 and 51 → 66 %; Q-learning-novelty AUC 1.4 → 1.4 and 15 → 33 %.
+- At 125 epochs NEO leads in every city, but in Paris only by 3 points (8.2 vs 5.0, and the 5.0 is the trivial seed of D16). NEO − NEO (first ev.) over all 140 tasks: +3.7 [−0.8, +8.1], Wilcoxon p = 0.04; NEO is higher in 6 of 7 cities. With the paper's settings (set 3) it was −1.8 [−5.5, +1.9], p = 0.21: as on NYC, fixing the bugs moves the comparison in favour of NEO, here only weakly.
+- At 125 epochs most cities are far from converged. Over the last 20 of 400 epochs, NEO reaches the goal in 100 % of the evaluations in New York, Zurich, Cape Town and London, 90 % in Beijing, 81 % in New Delhi and 60 % in Paris; NEO (first ev.) 55–100 %, SP-novelty 5–35 %, Q-learning-novelty 0–5 %.
+- NEO − NEO (first ev.), AUC over the whole run: +4.2 (p = 0.09) at 200, +7.7 (p = 0.004) at 300, +3.3 (p = 0.27) at 400 epochs. The baselines' runs are identical over the first 125 epochs in all four run lengths, NEO's are not (machine noise, section 2), so each run length is an independent replicate for NEO, and the spread of these numbers is mostly that noise.
 
 In short:
 - The paper's settings raise the evaluation return of both NEO variants: the evaluation has no random actions (S1), and the agent takes about 10 times fewer random options (S2).

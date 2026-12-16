@@ -1,7 +1,7 @@
 # Deviations from the original setup
 
 Every change relative to the authors' code (tag `upstream-original`, commit `bfa5aa1`) or to the paper's text, why we made it, and what it may change.
-Scope so far: C2 / C3 (NYC) and the many-cities extension (D10–D15). Numbers refer to [REPRODUCTION_PLAN.md](REPRODUCTION_PLAN.md) §3.
+Scope so far: C2 / C3 (NYC) and the many-cities extension (D10–D17). Numbers refer to [REPRODUCTION_PLAN.md](REPRODUCTION_PLAN.md) §3.
 Which code version, software environment and graph each result set uses: [RUN_VARIANTS.md](RUN_VARIANTS.md).
 Bugs we found in the authors' code are listed separately below (B1–B12). The as-published runs keep them; `neo_fixes.py` fixes B1–B6.
 
@@ -23,6 +23,7 @@ Bugs we found in the authors' code are listed separately below (B1–B12). The a
 | D14 | NEO (first ev.) in the many-cities runs | — | `hotspot_options` with 1 option per update, as `neo1` in `run_nyc.py` | C3 on all cities | — |
 | D15 | Many-cities result files | — | whole result dict incl. final agent (~30 MB each), stored on `/work` via `NEO_RESULTS_DIR` | home quota | none |
 | D16 | Degenerate tasks (both pipelines, from the code's start/goal rule, see D7) | — | kept | kept as published | the goal is the farthest node *reachable* from a random start, so a start inside a small one-way pocket gives a trivial task: in the 20-seed many-cities runs, **New Delhi seed 18** (3 reachable nodes, goal 2 hops away) and **Paris seed 11** (4 nodes, 2 hops). There every method reaches the goal in every evaluation (return 100) and discovers ≤ 4 states (≈ 0 % coverage), for all 4 methods alike. The method ranking is unaffected, but those two cities' means shift: return +4 to +5 for every method; coverage by −1/20 of the method's mean (−4 for NEO and NEO (first ev.), −1.5 to −0.6 for SP-novelty and Q-learning-novelty). Without these seeds the mean return in **Paris** is 0.3 (NEO) and 0 (all others), and in New Delhi 0.5 (SP-novelty) and 0 (Q-learning-novelty): their ≈ 5 is entirely the trivial seed. Report with and without these seeds, or require the start to lie in the largest strongly connected component |
+| D17 | Training length, corrected-code city runs only (set 7 of RUN_VARIANTS.md) | 250k steps = 125 epochs (paper and code) | 125 epochs as the main runs, plus separate runs of 200, 300 and 400 epochs (`Many_Streets_Eval.py --fixed --epochs N`); option updates continue every H = 5 × nodes steps | with the corrected code most cities are far from converged at 125 epochs | none on the first 125 epochs of the baselines (identical to the 125-epoch runs); NEO's runs differ between run lengths only by the machine noise of D4. At most 425 epochs: beyond 850k steps NEO would hold more than 64 options, where B7 (not fixed) shifts the option indices; 400 epochs = 15 updates = 60 options |
 
 ## Bugs in the authors' code
 

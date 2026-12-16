@@ -17,7 +17,7 @@ A reproduction of **NEO**: A. Theophilou and Ö. Şimşek, *Novel Exploration vi
 | **C1** · Theorem 3.3: from a frequently visited node, \|f\| increases along a path to a novel node | **Holds**, once the assumption f(v₀) ≠ 0 is added. Theorem 3.3 in the main text omits it (the appendix version, Theorem 8.1, has it); without it, the counterexample below breaks the statement. We re-derived the proof for any visit weights and for directed graphs. | the report, Section 3; [theory/counterexample_thm33.py](theory/counterexample_thm33.py) |
 | **C2** · On NYC, NEO beats Q-learning-novelty and SP-novelty (Fig. 3k) | **Partially.** NEO's lead matches the paper: 44.0 in the paper, 47–55 in our runs. The baselines do not: Q-learning-novelty scores 0.0 (paper 20.1) and SP-novelty 1.8 (paper 11.4). | [analysis/nyc/COMPARISON_WITH_PAPER.md](analysis/nyc/COMPARISON_WITH_PAPER.md) |
 | **C3** · Four eigenvectors beat one | **Inconclusive** with the authors' code: the sign changes with the machine. **Holds** once the bugs are fixed: +13.6 AUC over 100 tasks, p = 6·10⁻⁶. | [analysis/nyc/RUN_COMPARISON.md](analysis/nyc/RUN_COMPARISON.md), [C3_AUTHORS_ENV.md](analysis/nyc/C3_AUTHORS_ENV.md), [ABLATION.md](analysis/nyc/ABLATION.md) |
-| **Extension** · 6 more cities (Zurich, Beijing, Cape Town, New Delhi, London, Paris) | With the paper's settings (our main set), both NEO variants lead both baselines in all seven cities, Paris included. With the authors' code as published (its own settings: ε = 0.1 in evaluation, random start, goal farthest from it), NEO leads everywhere except Paris, where every method fails. | [plots_many_streets_paper_settings/](plots_many_streets_paper_settings/), [plots_many_streets/](plots_many_streets/) |
+| **Extension** · 6 more cities (Zurich, Beijing, Cape Town, New Delhi, London, Paris) | With the paper's settings (our main set), both NEO variants lead both baselines in all seven cities, Paris included. With the authors' code as published (its own settings: ε = 0.1 in evaluation, random start, goal farthest from it), NEO leads everywhere except Paris, where every method fails. With the corrected code (125 epochs), NEO leads in every city too (in Paris only by 3 points), and NEO beats NEO (first ev.) in 6 of 7; trained for 400 instead of 125 epochs, both NEO variants reach the goal in 55–100 % of evaluations, the baselines in 0–35 %. | [plots_many_streets_paper_settings/](plots_many_streets_paper_settings/), [plots_many_streets/](plots_many_streets/), [plots_many_streets_fixed/](plots_many_streets_fixed/) |
 | Eigen-options on NYC ("the solver would crash") | **Reproduced.** 4 of 5 seeds crash after 6–29 h. The crash is in ARPACK, not in the polar decomposition. | [analysis/nyc/ABLATION.md](analysis/nyc/ABLATION.md), §5 |
 | Code review | 12 bugs in the authors' code (B1–B12); B1–B6 are fixed in `neo_fixes.py`. Our own 16 deviations from the original setup (D1–D16) are listed with their reasons. | [DEVIATIONS.md](DEVIATIONS.md), [README_corrections.md](README_corrections.md) |
 
@@ -39,7 +39,7 @@ We therefore report NEO per machine: a laptop, a server and the PSI cluster ([RU
 | Bug fixes and their effect | [README_corrections.md](README_corrections.md), [plots_fix_comparison/](plots_fix_comparison/) |
 | Effect of each bug fix alone; eigen-options | [analysis/nyc/ABLATION.md](analysis/nyc/ABLATION.md) |
 | The paper's Fig. 3k, digitized | [paper/digitize_fig3k.py](paper/digitize_fig3k.py), [analysis/nyc/paper_fig3k.csv](analysis/nyc/paper_fig3k.csv) |
-| Other cities | [plots_many_streets_paper_settings/](plots_many_streets_paper_settings/) (paper settings), [plots_many_streets/](plots_many_streets/) (as published) |
+| Other cities | [plots_many_streets_paper_settings/](plots_many_streets_paper_settings/) (paper settings), [plots_many_streets/](plots_many_streets/) (as published), [plots_many_streets_fixed/](plots_many_streets_fixed/) (corrected code; also 200, 300 and 400 epochs, DEVIATIONS.md D17) |
 
 ## Three versions of the code
 
@@ -65,7 +65,7 @@ Settings of "as published + paper settings" ([DEVIATIONS.md](DEVIATIONS.md), S1�
 - **S3:** options start at Q = −0.00001.
 - **S4:** a random goal, with the start at the state farthest from it.
 
-The three versions on NYC, 20 seeds: [plots_fix_comparison/](plots_fix_comparison/) (`run_fix_comparison.sh`, `plot_fix_comparison.py`). Which version, environment and machine each result set uses: [RUN_VARIANTS.md](RUN_VARIANTS.md).
+The three versions on NYC, 20 seeds: [plots_fix_comparison/](plots_fix_comparison/) (`run_fix_comparison.sh`, `plot_fix_comparison.py`). The seven cities: as published in [plots_many_streets/](plots_many_streets/), corrected in [plots_many_streets_fixed/](plots_many_streets_fixed/), paper settings in [plots_many_streets_paper_settings/](plots_many_streets_paper_settings/) (`run_many_streets.sh`, `viz_many_streets.py`). Which version, environment and machine each result set uses: [RUN_VARIANTS.md](RUN_VARIANTS.md).
 
 ## Data
 

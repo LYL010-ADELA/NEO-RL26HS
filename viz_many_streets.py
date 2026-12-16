@@ -163,9 +163,12 @@ def label_line_ends(ax, ends, min_gap):
         ax.annotate(text, (x, y), xytext=(6, 0), textcoords='offset points', va='center', fontsize=9, color=TEXT)
 
 
-def method_legend(fig, y=1.0):
+def method_legend(fig, y=1.0, paper_end=False):
+    # paper_end: add the dashed line that marks where the paper stops (runs longer than 125 epochs)
     handles = [Line2D([], [], color=c, label=l) for l, c in METHODS.values()]
-    fig.legend(handles=handles, loc='lower center', ncol=len(METHODS), bbox_to_anchor=(0.5, y))
+    if paper_end:
+        handles.append(Line2D([], [], color=TEXT_2, linestyle='--', linewidth=1, label=f'paper stops ({PAPER_EPOCHS} epochs = {PAPER_EPOCHS * EVAL_INTERVAL // 1000}k steps)'))
+    fig.legend(handles=handles, loc='lower center', ncol=len(handles), bbox_to_anchor=(0.5, y))
 
 
 def save(fig, subdir, name):
@@ -217,6 +220,7 @@ def plot_curves_per_city(results, metric='states', subdir='discovery', suffix=''
     cities = list(results)
     fig, axes = grid_axes(len(cities), 3.4, 2.8, sharex=True, sharey=True)
     n_seeds = 1
+    paper_end = False  # set when the runs are longer than the paper's 125 epochs
     for ax, city in zip(axes.flat, cities):
         G = city_graph(results[city])
         for method, (label, color) in METHODS.items():
@@ -237,8 +241,7 @@ def plot_curves_per_city(results, metric='states', subdir='discovery', suffix=''
         if x[-1] > PAPER_EPOCHS * (EVAL_INTERVAL / 1000 if metric == 'states' else 1):
             # longer runs than the paper's: mark where the paper (and the code) stop
             ax.axvline(PAPER_EPOCHS * (EVAL_INTERVAL / 1000 if metric == 'states' else 1), color=TEXT_2, linestyle='--', linewidth=1)
-            if ax is axes.flat[0]:
-                ax.text(PAPER_EPOCHS * (EVAL_INTERVAL / 1000 if metric == 'states' else 1), 101, ' paper stops (125 epochs)', fontsize=8, color=TEXT_2, va='top')
+            paper_end = True
     n = len(cities)
     for i, ax in enumerate(axes.flat[:n]):
         if i % axes.shape[1] == 0:
@@ -247,7 +250,7 @@ def plot_curves_per_city(results, metric='states', subdir='discovery', suffix=''
             ax.set_xlabel('Training steps (thousands)' if metric == 'states' else 'Epoch')
             ax.xaxis.set_tick_params(labelbottom=True)
     fig.tight_layout()
-    method_legend(fig)
+    method_legend(fig, paper_end=paper_end)
     note = '' if metric == 'states' else 'reward: evaluation (epsilon = ' + ('0, as in the paper' if PAPER else '0, corrected code' if FIXED else '0.1, as in the original code') + ') every 2000 training steps (= 1 epoch), 100 if the goal is reached, else 0'
     if n_seeds > 1:
         note = ' · '.join(filter(None, [f'line: mean over {n_seeds} seeds (each seed has its own start and goal), band: 95% confidence interval', note]))
